@@ -153,7 +153,7 @@ text
 - [x] Task 4.2: Update the CLI tests, accessibility audit, and demo deployment workflows (plus visual-regression.yml) to use root pnpm installation and targeted workspace filters.
   - Verification Gate: Execute each targeted workspace filter locally and confirm exit code zero across tests, audit, and production build.
 
-- [ ]Task 4.3: Run the standalone example and playbook verification scripts to confirm that excluding those directories from the workspace preserved their independent health checks.
+- [x] Task 4.3: Run the standalone example and playbook verification scripts to confirm that excluding those directories from the workspace preserved their independent health checks.
   - Verification Gate: Execute both verification scripts and confirm zero regressions across examples and playbooks.
 
 - [ ]Task 4.4: Document the three-step contributor setup (enabling Corepack, installing at root, and building via Turborepo) in the contributor guide and repository overview.

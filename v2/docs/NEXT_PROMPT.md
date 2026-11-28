@@ -29,9 +29,9 @@ Follow `v2/v2/docs/PRD_MONOREPO.md` strictly with zero-drama, human-in-the-loop 
 
 Never emit full HTTP/HTTPS URLs inside code blocks meant for existing files. Use deterministic single-line Node commands to mutate existing files in place and verify with git diff.
 
-## Immediate Next Micro-Task: Phase 4 — Task 4.3
+## Immediate Next Micro-Task: Phase 4 — Task 4.4
 
-- Task 4.3: Run the standalone example and playbook verification scripts to confirm that excluding those directories from the workspace preserved their independent health checks.
-- Verification Gate: Run node v2/scripts/verify-examples.mjs && node v2/scripts/verify-playbooks.mjs and confirm zero regressions across examples and playbooks.
+- Task 4.4: Document the three-step contributor setup (installing/activating pnpm@12.23.0, installing at root via pnpm install, and building via Turborepo) in the contributor guide and repository overview.
+- Verification Gate: Review updated Markdown guides against a fresh checkout walkthrough and confirm zero leftover npm-workspace/tarball instructions in repo-level docs.
 
-Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 4.3, verify it, and obtain human approval before proceeding.
+Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 4.4, verify it, and obtain human approval before proceeding.
