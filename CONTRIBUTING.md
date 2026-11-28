@@ -6,8 +6,34 @@ For deep-dive component implementation rules (WAI-ARIA APG patterns, Lit propert
 
 ## Prerequisites
 
-- **Node.js v22** (see `.nvmrc`; run `nvm use` if you use nvm)
+- **Node.js v22+** (see `.nvmrc`; run `nvm use` if you use nvm)
+- **pnpm v12** (pinned via `packageManager: "pnpm@12.23.0"` in root `package.json`; install globally with `npm install -g pnpm@12`)
 - Familiarity with the AgnosticUI CLI: see the [Installation docs](https://www.agnosticui.com/installation)
+
+## Monorepo Quick Start (3 Steps)
+
+All 13 canonical `v2/` packages are managed as a **pnpm workspace** orchestrated by **Turborepo** (`turbo.json`). Consumer test projects (`v2/examples/**` and `v2/playbooks/**`) are intentionally excluded from the workspace so they remain realistic standalone projects.
+
+```bash
+# 1. Install pnpm v12 (once)
+npm install -g pnpm@12
+
+# 2. Install and link all workspace packages at the repository root
+pnpm install
+
+# 3. Build all packages in topological order (cached via Turborepo)
+pnpm build
+```
+
+Common root commands:
+
+```bash
+pnpm build       # Topological build across all workspaces (FULL TURBO when cached)
+pnpm test        # Run test suites across workspaces
+pnpm lint        # Run linters across workspaces
+pnpm typecheck   # Run TypeScript typechecking across workspaces
+pnpm dev:site    # Start VitePress docs dev server at http://localhost:8000
+```
 
 ## Repo Structure
 
@@ -33,8 +59,7 @@ v2/
 `v2/lib` is the heart of AgnosticUI. New components can be scaffolded automatically via:
 
 ```bash
-cd v2/lib
-npm run scaffold -- MyComponent
+pnpm --filter agnosticui-core scaffold MyComponent
 ```
 
 Each component follows a consistent three-layer structure:
@@ -111,18 +136,17 @@ Full theming documentation: [Theming](https://www.agnosticui.com/theming)
 - `v2/a2ui/renderers/lit/agnosticui-catalog.json` & `v2/a2ui/renderers/lit/SKILL.md`
 - `v2/site/docs/public/a2ui/v1/catalog.json`
 
-**Do not edit those generated files by hand.** If you modify a component's public props in `v2/lib` or update catalog generation rules, re-run codegen from the repository root (`generate-catalog.ts` imports `@a2ui/web_core` from `renderers/lit`, so all three packages require dependencies installed):
+**Do not edit those generated files by hand.** If you modify a component's public props in `v2/lib` or update catalog generation rules, re-run codegen from the repository root:
 
 ```bash
-(cd v2/lib && npm ci)
-(cd v2/a2ui/renderers/lit && npm ci)
-(cd v2/a2ui/catalog && npm ci && npm run generate && npm run check)
+pnpm --filter @agnosticui/a2ui-catalog generate
+pnpm --filter @agnosticui/a2ui-catalog check
 ```
 
-To regenerate, verify zero drift, and build/pack all three renderers in one step:
+To regenerate, verify zero drift, and build/test all three renderers in topological order:
 
 ```bash
-(cd v2/a2ui/catalog && npm run rebuild:all)
+pnpm --filter @agnosticui/a2ui-catalog rebuild:all
 ```
 
 The `Check Codegen Consistency` workflow (`.github/workflows/check-codegen.yml`) enforces zero drift on every push and PR.
@@ -130,11 +154,10 @@ The `Check Codegen Consistency` workflow (`.github/workflows/check-codegen.yml`)
 ### Renderer & Support Center Studio Verification
 
 ```bash
-(cd v2/a2ui/renderers/lit && npm test && npm run typecheck && npm run build)
-(cd v2/a2ui/renderers/react && npm ci && npm test && npm run typecheck && npm run build)
-(cd v2/a2ui/renderers/vue && npm ci && npm test && npm run typecheck && npm run build)
-(cd v2/a2ui/demos/support-center/shared && npm ci && npm run typecheck && npm test)
-(cd v2/a2ui/demos/support-center/lit && npm ci && npm run build)
+pnpm --filter "./v2/a2ui/renderers/*" build
+pnpm --filter "./v2/a2ui/renderers/*" test
+pnpm --filter "./v2/a2ui/demos/support-center/*" typecheck
+pnpm --filter "./v2/a2ui/demos/support-center/*" build
 ```
 
 ## v2/mcp-server: Model Context Protocol Server
@@ -142,11 +165,9 @@ The `Check Codegen Consistency` workflow (`.github/workflows/check-codegen.yml`)
 `v2/mcp-server/` exposes AgnosticUI component schemas (`v2/lib/custom-elements.json`), Style Dictionary tokens, skin overrides, and A2UI `v1.0` wire stream validation (`generate_streamed_layout`) over stdio JSON-RPC:
 
 ```bash
-cd v2/mcp-server
-npm ci
-npm run typecheck
-npm test
-npm run build
+pnpm --filter @agnosticui/mcp-server typecheck
+pnpm --filter @agnosticui/mcp-server test
+pnpm --filter @agnosticui/mcp-server build
 ```
 
 ## v2/site: Documentation Site
@@ -154,19 +175,15 @@ npm run build
 The docs site is a **VitePress** project at `v2/site/docs/` (custom theme components live in `v2/site/docs/.vitepress/theme/components/`):
 
 ```bash
-cd v2/site
-npm ci
-npm run docs:dev       # local dev server at http://localhost:8000
-npm run docs:build     # production static build check
+pnpm dev:site                               # local dev server at http://localhost:8000
+pnpm --filter agnosticui-website build      # production static build check
 ```
 
-To sync updated tokens/skins or test a locally packed `agnosticui-core` tarball in VitePress:
+`agnosticui-website` links directly to `agnosticui-core` via pnpm `workspace:^` (no `npm pack` or `.tgz` tarball needed). To sync updated tokens/skins or clear VitePress's cache after structural export changes:
 
 ```bash
-cd v2/site
-npm run sync-tokens
-# or update the tarball version in package.json's reinstall:lib script and run:
-npm run reinstall:lib
+pnpm --filter agnosticui-website sync-tokens
+pnpm --filter agnosticui-website refresh:lib   # clears VitePress cache AND syncs tokens
 ```
 
 ## v2/playbooks: AI-Prompt Page Templates
@@ -181,41 +198,40 @@ npm run reinstall:lib
 The CLI (`v2/cli/`) scaffolds and updates components in consumer projects (`init`, `add`, `remove`, `list`, `sync`, `storybook`, `playbook`, `context`):
 
 ```bash
-cd v2/cli
-npm ci
-npm run lint
-npm run typecheck
-npm test
-npm run build
+pnpm --filter agnosticui-cli typecheck
+pnpm --filter agnosticui-cli test
+pnpm --filter agnosticui-cli build
 ```
 
 ## Component Development Cycle
 
 Open two terminals.
 
-### Terminal 1: Build and pack `v2/lib`
+### Step 1: Build `v2/lib` in the workspace
+
+Internal workspace consumers (`v2/site`, `v2/a2ui/**`) pick up `v2/lib` changes automatically via `workspace:^`:
 
 ```bash
-cd v2/lib
-npm run lint
-npm run typecheck
-npm run test
-npm run build
-npm pack
-# produces agnosticui-core-2.x.x-alpha.x.tgz in v2/lib/
+pnpm --filter agnosticui-core lint
+pnpm --filter agnosticui-core typecheck
+pnpm --filter agnosticui-core test
+pnpm --filter agnosticui-core build
 ```
 
-### Terminal 2: Install into an example and spot-check
+### Step 2: Spot-check CLI ejection in a standalone example
+
+`v2/examples/*` are intentionally excluded from the pnpm workspace so they behave like standalone consumer projects:
 
 ```bash
+(cd v2/lib && npm pack)  # prints exact tarball filename, e.g. agnosticui-core-2.0.0-alpha.33.tgz
 cd v2/examples/react-test   # or vue-test / lit-test
-npm install /path/to/v2/lib/agnosticui-core-2.x.x-alpha.x.tgz
-npx agnosticui-cli sync
+npm install ../../lib/agnosticui-core-2.0.0-alpha.33.tgz
+npx agnosticui-cli sync --tarball ../../lib/agnosticui-core-2.0.0-alpha.33.tgz
 npx agnosticui-cli add <ComponentName> --force
 npm run dev
 ```
 
-`v2/examples` is the official spot-check environment. Restore `package.json` and `package-lock.json` in `v2/examples/*` before committing so temporary tarball paths are never committed.
+Restore `package.json` and `package-lock.json` in `v2/examples/*` (and remove the temporary `.tgz` in `v2/lib/`) before committing.
 
 ### Playwright E2E & Visual Regression
 
@@ -277,8 +293,8 @@ Pass `--fix` to `verify-examples.mjs` or `verify-playbooks.mjs` to auto-correct 
 
 ## PR Checklist
 
-- [ ] `npm run lint && npm run typecheck && npm run test` pass in `v2/lib`
-- [ ] `(cd v2/a2ui/catalog && npm run check)` passes with zero drift when `v2/lib` interfaces or A2UI catalog files change
+- [ ] `pnpm lint && pnpm typecheck && pnpm test` pass across the monorepo (or `pnpm --filter agnosticui-core ...` for library-only changes)
+- [ ] `pnpm --filter @agnosticui/a2ui-catalog check` passes with zero drift when `v2/lib` interfaces or A2UI catalog files change
 - [ ] Component renders correctly in both light and dark modes (`data-theme="dark"`) in at least one `v2/examples` project
 - [ ] `node v2/scripts/verify-examples.mjs` passes
 - [ ] `node v2/scripts/verify-playbooks.mjs` and `node v2/scripts/validate-playbook-schemas.mjs` pass if playbook files or schemas changed

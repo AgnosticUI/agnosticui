@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "generate": "tsx scripts/generate-catalog.ts",
-    "check": "tsx scripts/check-codegen.ts",
-    "rebuild:all": "npm run generate && npm run check && (cd ../renderers/lit && npm test && npm run build && npm pack) && (cd ../renderers/react && npm run build && npm pack) && (cd ../renderers/vue && npm run build && npm pack)"
+    "check": "pnpm --filter agnosticui-core build && tsx scripts/check-codegen.ts",
+    "rebuild:all": "pnpm generate && pnpm check && pnpm --filter \"../renderers/*\" build && pnpm --filter \"../renderers/*\" test"
   },
   "dependencies": {
     "@a2ui/web_core": "^0.15.0",

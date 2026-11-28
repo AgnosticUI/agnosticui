@@ -77,6 +77,33 @@ const COMMON_TYPES_SCHEMA = {
       type: "object",
       additionalProperties: true,
     },
+    DataBinding: {
+      $ref: "#/$defs/PathBinding",
+    },
+    FunctionCall: {
+      type: "object",
+      properties: {
+        "@call": { type: "string", minLength: 1 },
+      },
+      required: ["@call"],
+      additionalProperties: true,
+    },
+    DynamicStringList: {
+      anyOf: [
+        { type: "array", items: { type: "string" } },
+        { $ref: "#/$defs/PathBinding" },
+        { $ref: "#/$defs/FunctionCall" },
+      ],
+    },
+    DynamicValue: {
+      anyOf: [
+        { type: "string" },
+        { type: "number" },
+        { type: "boolean" },
+        { type: "array" },
+        { type: "object" },
+      ],
+    },
   },
 };
 

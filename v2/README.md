@@ -57,10 +57,18 @@ Components are copied into your project — you own them, AI tools can read them
 ### Develop locally
 
 ```bash
-cd v2/lib && npm install && npm run build && npm pack
-cd ../examples/react-test   # or vue-test / lit-test
-npm install /path/to/v2/lib/agnosticui-core-2.x.x-alpha.x.tgz
-npx agnosticui-cli sync && npx agnosticui-cli add <ComponentName> --force
+npm install -g pnpm@12   # install pnpm v12 (once)
+pnpm install             # install & link all 13 canonical v2 workspace packages
+pnpm build               # build all packages in topological order via Turborepo
+```
+
+To spot-check CLI ejection inside a standalone example (`v2/examples/*`, excluded from the workspace):
+
+```bash
+(cd v2/lib && npm pack)
+cd v2/examples/react-test   # or vue-test / lit-test
+npm install ../../lib/agnosticui-core-2.0.0-alpha.33.tgz
+npx agnosticui-cli sync --tarball ../../lib/agnosticui-core-2.0.0-alpha.33.tgz && npx agnosticui-cli add <ComponentName> --force
 npm run dev
 ```
 

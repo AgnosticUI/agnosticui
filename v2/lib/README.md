@@ -108,4 +108,14 @@ import { ReactAccordion } from 'agnosticui-core/react';
 1. **Core First**: Implement behavior in `_Component.ts`
 2. **Test Thoroughly**: Ensure accessibility compliance
 3. **Wrap Frameworks**: Create framework-specific adapters
-5. **Theme via Tokens**: Customize using `--ag-*` design tokens
+4. **Theme via Tokens**: Customize using `--ag-*` design tokens
+
+### Monorepo Workspace Commands
+
+From the repository root:
+
+```bash
+pnpm --filter agnosticui-core build      # Rebuilds @agnosticui/theme-registry tokens + library bundle
+pnpm --filter agnosticui-core test       # Runs Vitest suite
+pnpm --filter agnosticui-core typecheck  # Runs TypeScript type-checking
+```

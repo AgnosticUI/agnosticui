@@ -798,12 +798,12 @@
     }
   },
   "scripts": {
-    "sync-tokens": "npm run --prefix ../theme-registry rebuild && mkdir -p src/styles && cp ../theme-registry/dist/ag-tokens.css src/styles/ag-tokens.css && cp ../theme-registry/dist/ag-tokens-dark.css src/styles/ag-tokens-dark.css",
+    "sync-tokens": "pnpm --filter @agnosticui/theme-registry run rebuild && mkdir -p src/styles && cp ../theme-registry/dist/ag-tokens.css src/styles/ag-tokens.css && cp ../theme-registry/dist/ag-tokens-dark.css src/styles/ag-tokens-dark.css",
     "copy-styles": "mkdir -p dist/styles && cp src/styles/ag-tokens.css dist/styles/ag-tokens.css && cp src/styles/ag-tokens-dark.css dist/styles/ag-tokens-dark.css && npm run build:motion-utilities",
     "prebuild": "npm run sync-tokens",
     "build": "vite build && npm run copy-styles",
     "build:no-sync": "vite build && npm run copy-styles",
-    "build:motion-utilities": "npx tsx ../scripts/build-motion-utilities.mjs",
+    "build:motion-utilities": "tsx ../scripts/build-motion-utilities.mjs",
     "dev": "vite build",
     "test": "vitest run",
     "test:visual:preview": "vite tests/visual/preview --config tests/visual/preview/vite.config.ts --port 4173 --host 0.0.0.0",
@@ -824,6 +824,7 @@
     "focus-trap": "^7.6.5"
   },
   "devDependencies": {
+    "@agnosticui/theme-registry": "workspace:^",
     "@playwright/test": "^1.64.1",
     "@rlevin/uirig": "^0.4.3",
     "@sveltejs/vite-plugin-svelte": "^6.2.0",
@@ -852,7 +853,8 @@
     "vite": "^7.1.5",
     "vite-plugin-dts": "^3.9.1",
     "vitest": "^3.2.4",
-    "vue": "^3.5.22"
+    "vue": "^3.5.22",
+    "tsx": "^4.21.0"
   },
   "peerDependencies": {
     "lit": "^3.3.1",

@@ -39,7 +39,7 @@ function assertIdenticalFiles(paths: string[], label: string): void {
 }
 
 console.log('[check-codegen] Regenerating A2UI v1.0 catalog, SKILL.md & Lit wrappers...');
-run('npx', ['tsx', 'scripts/generate-catalog.ts'], CATALOG_ROOT);
+run('pnpm', ['exec', 'tsx', 'scripts/generate-catalog.ts'], CATALOG_ROOT);
 
 assertIdenticalFiles(
   [

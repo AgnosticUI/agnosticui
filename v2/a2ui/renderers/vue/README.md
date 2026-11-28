@@ -34,10 +34,9 @@ onMounted(() => {
 
 ## Local Development Workflow
 
-`@agnosticui/a2ui-vue` depends on compiled types and runtime re-exports from `@agnosticui/a2ui-lit` (`../lit/dist`). Always build `renderers/lit` first when testing or building from the **repository root**:
+`@agnosticui/a2ui-vue` links directly to `@agnosticui/a2ui-lit` and `agnosticui-core` via pnpm `workspace:^`. Use `...` in pnpm filter to build upstream workspace dependencies automatically:
 
 ```bash
-# Build lit first, then test, build, and pack vue
-(cd v2/a2ui/renderers/lit && npm test && npm run build) && \
-(cd v2/a2ui/renderers/vue && npm test && npm run build && npm pack)
+pnpm --filter @agnosticui/a2ui-vue... build
+pnpm --filter @agnosticui/a2ui-vue test
 ```

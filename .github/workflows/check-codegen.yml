@@ -17,26 +17,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: pnpm
 
-      - name: Install dependencies (v2/lib)
-        run: npm ci
-        working-directory: v2/lib
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
 
-      - name: Install dependencies (v2/a2ui/catalog)
-        run: npm ci
-        working-directory: v2/a2ui/catalog
-
-      - name: Install dependencies (v2/a2ui/renderers/lit)
-        run: npm ci
-        working-directory: v2/a2ui/renderers/lit
+      - name: Build agnosticui-core
+        run: pnpm --filter agnosticui-core build
 
       - name: Check for Committed A2UI v1.0 Codegen Drift
         run: |
-          if ! npm run check; then
+          if ! pnpm --filter @agnosticui/a2ui-catalog check; then
             echo ""
             echo "========================================================================"
             echo " ❌ A2UI v1.0 CODEGEN DRIFT DETECTED!"
@@ -46,19 +44,16 @@ jobs:
             echo ""
             echo "Please run these exact steps locally from the repository root to synchronize:"
             echo ""
-            echo "  (cd v2/lib && npm ci)"
-            echo "  (cd v2/a2ui/renderers/lit && npm ci)"
-            echo "  (cd v2/a2ui/catalog && npm ci && npm run generate && npm run check)"
+            echo "  pnpm install --frozen-lockfile"
+            echo "  pnpm --filter @agnosticui/a2ui-catalog rebuild:all"
             echo ""
             echo "Once completed, add, commit, and push the updated files to your PR branch."
             echo "========================================================================"
             echo ""
             exit 1
           fi
-        working-directory: v2/a2ui/catalog
 
       - name: Verify @agnosticui/a2ui-lit Tests and Build
         run: |
-          npm test
-          npm run build
-        working-directory: v2/a2ui/renderers/lit
+          pnpm --filter @agnosticui/a2ui-lit test
+          pnpm --filter @agnosticui/a2ui-lit build

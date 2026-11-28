@@ -24,39 +24,29 @@ jobs:
     name: Build & Deploy Lit Studio
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: v2/a2ui/demos/support-center/lit
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
           persist-credentials: false
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js 22
         uses: actions/setup-node@v5
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: |
-            v2/a2ui/renderers/lit/package-lock.json
-            v2/a2ui/demos/support-center/shared/package-lock.json
-            v2/a2ui/demos/support-center/lit/package-lock.json
+          cache: pnpm
 
-      - name: Install Lit renderer dependencies
-        working-directory: v2/a2ui/renderers/lit
-        run: npm ci
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
 
-      - name: Install shared dependencies & run tests + typecheck
-        working-directory: v2/a2ui/demos/support-center/shared
-        run: npm ci && npm run typecheck && npm test
+      - name: Typecheck & build production bundle (including workspace dependencies)
+        run: pnpm --filter @agnosticui/a2ui-demo-support-center-lit... build
 
-      - name: Install Lit Studio dependencies
-        run: npm ci
-
-      - name: Typecheck & build production bundle
-        run: npm run build
+      - name: Run shared tests & typecheck
+        run: pnpm --filter @agnosticui/a2ui-demo-support-center-shared typecheck && pnpm --filter @agnosticui/a2ui-demo-support-center-shared test
 
       - name: Deploy to Netlify Production
         env:
@@ -70,5 +60,5 @@ jobs:
           npx --yes netlify-cli deploy \
             --prod \
             --no-build \
-            --dir=./dist \
+            --dir=./v2/a2ui/demos/support-center/lit/dist \
             --message="Deploy A2UI Support Center Studio (${GITHUB_SHA})"

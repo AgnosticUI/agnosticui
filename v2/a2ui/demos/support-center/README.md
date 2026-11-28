@@ -14,32 +14,25 @@ v2/a2ui/demos/support-center/
 
 ## Quick Start (From Repository Root)
 
-If the renderer tarballs are already built, start any studio directly:
+All demo workspaces link directly to local packages via pnpm `workspace:^` (no `.tgz` tarballs or `npm pack` needed). On a fresh checkout, build workspace dependencies once (`pnpm build` at root or `pnpm --filter @agnosticui/a2ui-demo-support-center-lit... build`), then start any studio directly:
 
 ```bash
 # Lit
-(cd v2/a2ui/demos/support-center/lit && npm install && npm run dev)
+pnpm --filter @agnosticui/a2ui-demo-support-center-lit dev
 
 # React 19
-(cd v2/a2ui/demos/support-center/react && npm install && npm run dev)
+pnpm --filter @agnosticui/a2ui-demo-support-center-react dev
 
 # Vue 3
-(cd v2/a2ui/demos/support-center/vue && npm install && npm run dev)
+pnpm --filter @agnosticui/a2ui-demo-support-center-vue dev
 ```
 
-## Regenerating Catalog & Packing Renderers
+## Regenerating Catalog & Building Renderers
 
 Whenever you modify `v2/lib` props, `codegen.config.ts`, or `generate-catalog.ts`, run the all-in-one rebuild script from the **repository root**:
 
 ```bash
-(cd v2/a2ui/catalog && npm run rebuild:all)
+pnpm --filter @agnosticui/a2ui-catalog rebuild:all
 ```
 
-Then reinstall the updated tarball in whichever demo you are testing (`lit`, `react`, or `vue`):
-
-```bash
-# Example for Lit (swap `lit` for `react` or `vue` as needed)
-(cd v2/a2ui/demos/support-center/lit && rm -rf node_modules package-lock.json && npm install && npm run dev)
-```
-
-> **Note:** Running `rm -rf node_modules package-lock.json && npm install` ensures npm picks up the newly packed `.tgz` tarballs and avoids the `npm/cli#4828` missing `@rolldown/binding-*` issue.
+Because all demo apps consume the workspace renderers via `workspace:^`, changes built in `v2/lib` or `v2/a2ui/renderers/*` are immediately reflected without reinstalling dependencies.

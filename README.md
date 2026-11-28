@@ -228,7 +228,13 @@ _💡 AgnosticUI utilizes a custom-built CLI engine that dynamically wraps stand
 
 ## Contributing
 
-AgnosticUI is open source and welcomes contributions. See [CONTRIBUTING.md](./CONTRIBUTING.md) for component authoring guidelines, the token system, and how to write Playbook entries.
+AgnosticUI is open source and welcomes contributions. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the pnpm + Turborepo monorepo setup, component authoring guidelines, the token system, and how to write Playbook entries:
+
+```bash
+npm install -g pnpm@12   # install pnpm v12 (once)
+pnpm install             # install & link all v2 workspace packages
+pnpm build               # topological build across all workspaces
+```
 
 ---
 
