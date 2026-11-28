@@ -1,13 +1,13 @@
 # Next Session Prompt — AgnosticUI Monorepo Migration (Issue #535)
 
-Follow `docs/PRD_MONOREPO.md` strictly with zero-drama, human-in-the-loop verification gates:
+Follow `v2/docs/PRD_MONOREPO.md` strictly with zero-drama, human-in-the-loop verification gates:
 
 - Git Branch: Work exclusively on the active topic branch `task/pnpm_monorepo`. Verify `git branch --show-current` equals `task/pnpm_monorepo` before making any edits or commits.
 - Execute one micro-task at a time. Never batch multiple tasks or jump ahead without running the task's Verification Gate and receiving explicit human sign-off.
 - Output complete file blocks only when creating or updating configuration files (no partial diffs or placeholders).
 - Keep `v2/examples/*` and `v2/playbooks/**` strictly excluded from `pnpm-workspace.yaml` to prevent duplicate `"agnosticui-core"` workspace name collisions.
 - Redirect all CLI verification output to `~/Downloads/context.txt` using compact single-line commands.
-- Upon human sign-off of each task, mark its checkbox `- [x]` in `docs/PRD_MONOREPO.md` and commit cleanly to `task/pnpm_monorepo`.
+- Upon human sign-off of each task, mark its checkbox `- [x]` in `v2/docs/PRD_MONOREPO.md` and commit cleanly to `task/pnpm_monorepo`.
 
 ## Verified Baseline
 
@@ -23,15 +23,15 @@ Follow `docs/PRD_MONOREPO.md` strictly with zero-drama, human-in-the-loop verifi
   - `v2/a2ui/catalog`
   - `v2/a2ui/renderers/{lit,react,vue}`
   - `v2/a2ui/demos/support-center/{shared,lit,react,vue}`
-- Blueprint: `docs/PRD_MONOREPO.md`.
+- Blueprint: `v2/docs/PRD_MONOREPO.md`.
 
 ## URL Preservation Rule
 
 Never emit full HTTP/HTTPS URLs inside code blocks meant for existing files. Use deterministic single-line Node commands to mutate existing files in place and verify with git diff.
 
-## Immediate Next Micro-Task: Phase 1 — Task 1.3
+## Immediate Next Micro-Task: Phase 2 — Task 2.1
 
-- Task 1.3: Run root pnpm install to generate pnpm-lock.yaml, remove redundant per-package package-lock.json files inside the 13 workspace members (keeping v2/examples/* and v2/playbooks/** lockfiles untouched), and verify .githooks/pre-commit (prepare) still executes cleanly.
-- Verification Gate: Run pnpm why lit (confirm aligned Lit dependency resolution without duplicate incompatible runtime versions) and git hook run pre-commit (confirm check-catalog-id.mjs --staged passes).
+- Task 2.1: Link v2/lib (agnosticui-core) to @agnosticui/theme-registry ("workspace:^") and verify pnpm --filter agnosticui-core build rebuilds tokens and core components cleanly.
+- Verification Gate: Run pnpm --filter agnosticui-core build && pnpm --filter agnosticui-core test && pnpm --filter agnosticui-core typecheck.
 
-Execution reminder: Never edit or commit outside `task/pnpm_monorepo`. Complete Task 1.1, verify it, and obtain human approval before proceeding.
+Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 2.1, verify it, and obtain human approval before proceeding.

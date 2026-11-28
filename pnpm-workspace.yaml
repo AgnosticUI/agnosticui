@@ -14,3 +14,7 @@ packages:
   - "v2/a2ui/demos/support-center/vue"
   - "!v2/examples/**"
   - "!v2/playbooks/**"
+allowBuilds:
+  '@bundled-es-modules/glob': true
+  esbuild: true
+  style-dictionary: true
