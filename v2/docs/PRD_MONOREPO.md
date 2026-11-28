@@ -119,7 +119,7 @@ text
 
 - [x] Task 1.1: Verify pnpm@12.x availability (pnpm@12.23.0) and add "packageManager": "pnpm@12.23.0" to root package.json.
   - Verification Gate: Run `pnpm --version` and confirm zero errors on `node v2/scripts/check-catalog-id.mjs`.
-- [ ]Task 1.2: Create `pnpm-workspace.yaml` enumerating the exact 13 canonical workspace packages (`v2/theme-registry`, `v2/lib`, `v2/cli`, `v2/mcp-server`, `v2/site`, `v2/a2ui/catalog`, `v2/a2ui/renderers/*`, `v2/a2ui/demos/support-center/*`) and explicitly excluding `v2/examples/**` and `v2/playbooks/**`, plus create `.npmrc` for clean peer resolution.
+- [x] Task 1.2: Create pnpm-workspace.yaml enumerating the exact 13 canonical workspace packages (v2/theme-registry, v2/lib, v2/cli, v2/mcp-server, v2/site, v2/a2ui/catalog, v2/a2ui/renderers/*, v2/a2ui/demos/support-center/*) and explicitly excluding v2/examples/** and v2/playbooks/**, plus create .npmrc for clean peer resolution.
   - Verification Gate: Run `pnpm list -r --depth -1` and confirm all 13 packages are discovered with zero name conflicts (`ERR_PNPM_WORKSPACE_PKG_NAME_CONFLICT`).
 - [ ]Task 1.3: Run root `pnpm install` to generate `pnpm-lock.yaml`, remove redundant per-package `package-lock.json` files inside the 13 workspace members (keeping `v2/examples/*` and `v2/playbooks/**` lockfiles untouched), and verify `.githooks/pre-commit` (`prepare`) still executes cleanly.
   - Verification Gate: Run `pnpm why lit` (confirm aligned Lit dependency resolution without duplicate incompatible runtime versions) and `git hook run pre-commit` (confirm `check-catalog-id.mjs --staged` passes).

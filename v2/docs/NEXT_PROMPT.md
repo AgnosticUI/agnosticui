@@ -29,9 +29,9 @@ Follow `docs/PRD_MONOREPO.md` strictly with zero-drama, human-in-the-loop verifi
 
 Never emit full HTTP/HTTPS URLs inside code blocks meant for existing files. Use deterministic single-line Node commands to mutate existing files in place and verify with git diff.
 
-## Immediate Next Micro-Task: Phase 1 — Task 1.2
+## Immediate Next Micro-Task: Phase 1 — Task 1.3
 
-- Task 1.2: Create pnpm-workspace.yaml enumerating the exact 13 canonical workspace packages and explicitly excluding v2/examples/** and v2/playbooks/**, plus create .npmrc for clean peer resolution.
-- Verification Gate: Run pnpm list -r --depth -1 and confirm all 13 packages are discovered with zero name conflicts.
+- Task 1.3: Run root pnpm install to generate pnpm-lock.yaml, remove redundant per-package package-lock.json files inside the 13 workspace members (keeping v2/examples/* and v2/playbooks/** lockfiles untouched), and verify .githooks/pre-commit (prepare) still executes cleanly.
+- Verification Gate: Run pnpm why lit (confirm aligned Lit dependency resolution without duplicate incompatible runtime versions) and git hook run pre-commit (confirm check-catalog-id.mjs --staged passes).
 
 Execution reminder: Never edit or commit outside `task/pnpm_monorepo`. Complete Task 1.1, verify it, and obtain human approval before proceeding.
