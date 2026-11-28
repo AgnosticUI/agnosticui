@@ -12,7 +12,7 @@ on:
       - "v2/lib/tests/shared/**"
       - "v2/lib/vite.uirig.config.ts"
       - "v2/lib/package.json"
-      - "v2/lib/package-lock.json"
+      - "pnpm-lock.yaml"
       - ".github/workflows/uirig-audit.yml"
 
 permissions:
@@ -27,48 +27,45 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Initialize Node.js Environment
         uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: "npm"
-          cache-dependency-path: "v2/lib/package-lock.json"
+          cache: pnpm
 
-      - name: Install Runtime Dependencies
-        working-directory: v2/lib
-        run: npm ci
+      - name: Install Workspace Dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Cache Playwright Chromium Binary
         id: playwright-cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('v2/lib/package-lock.json') }}
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install Playwright Chromium & OS Dependencies
-        working-directory: v2/lib
         run: |
           if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
-            npx playwright install --with-deps chromium
+            pnpm --filter agnosticui-core exec playwright install --with-deps chromium
           else
-            npx playwright install-deps chromium
+            pnpm --filter agnosticui-core exec playwright install-deps chromium
           fi
 
       - name: Run UIRig Harness & Triage Unit Specs
-        working-directory: v2/lib
-        run: npx vitest run tests/uirig tests/shared/component-registry.spec.ts
+        run: pnpm --filter agnosticui-core exec vitest run tests/uirig tests/shared/component-registry.spec.ts
 
       - name: Build Production Bundle for Dist Audit
-        working-directory: v2/lib
-        run: npm run build:no-sync
+        run: pnpm --filter agnosticui-core build:no-sync
 
       - name: Run Diff-Scoped UIRig Dist Audit
         id: uirig-audit
-        working-directory: v2/lib
         continue-on-error: true
         run: |
           START_SECONDS=$SECONDS
-          npm run uirig:audit -- --dist --changed --base=${{ github.event.pull_request.base.sha }}
+          pnpm --filter agnosticui-core uirig:audit -- --dist --changed --base=${{ github.event.pull_request.base.sha }}
           ELAPSED=$((SECONDS - START_SECONDS))
           echo "UIRig diff-scoped dist audit completed in ${ELAPSED}s"
 

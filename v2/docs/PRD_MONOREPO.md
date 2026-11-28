@@ -150,7 +150,7 @@ text
 - [x] Task 4.1: Update the codegen drift workflow to install dependencies once at the repository root using frozen lockfile mode and run the catalog drift verification.
   - Verification Gate: Run the catalog drift check locally from a clean install and confirm zero untracked or modified generated files.
 
-- [ ]Task 4.2: Update the CLI tests, accessibility audit, and demo deployment workflows to use root pnpm installation and targeted workspace filters.
+- [x] Task 4.2: Update the CLI tests, accessibility audit, and demo deployment workflows (plus visual-regression.yml) to use root pnpm installation and targeted workspace filters.
   - Verification Gate: Execute each targeted workspace filter locally and confirm exit code zero across tests, audit, and production build.
 
 - [ ]Task 4.3: Run the standalone example and playbook verification scripts to confirm that excluding those directories from the workspace preserved their independent health checks.
