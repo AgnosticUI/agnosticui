@@ -7,21 +7,20 @@ For deep-dive component implementation rules (WAI-ARIA APG patterns, Lit propert
 ## Prerequisites
 
 - **Node.js v22+** (see `.nvmrc`; run `nvm use` if you use nvm)
-- **pnpm v12** (pinned via `packageManager: "pnpm@12.23.0"` in root `package.json`; install globally with `npm install -g pnpm@12`)
-- Familiarity with the AgnosticUI CLI: see the [Installation docs](https://www.agnosticui.com/installation)
+- **pnpm v12** (pinned via `"packageManager": "pnpm@12.23.0"` in root `package.json`; install once via `npx get-pnpm` on Node 22.13+ or see the [pnpm Installation docs](https://pnpm.io/installation))
+- Familiarity with the AgnosticUI CLI: see the [Installation docs](https://agnosticui.com)
 
-## Monorepo Quick Start (3 Steps)
+## Monorepo Quick Start
 
 All 13 canonical `v2/` packages are managed as a **pnpm workspace** orchestrated by **Turborepo** (`turbo.json`). Consumer test projects (`v2/examples/**` and `v2/playbooks/**`) are intentionally excluded from the workspace so they remain realistic standalone projects.
 
-```bash
-# 1. Install pnpm v12 (once)
-npm install -g pnpm@12
+Once you have Node.js v22+ and pnpm v12 installed (see Prerequisites above), run:
 
-# 2. Install and link all workspace packages at the repository root
+```bash
+# Install and link all workspace packages at the repository root
 pnpm install
 
-# 3. Build all packages in topological order (cached via Turborepo)
+# Build all packages in topological order (cached via Turborepo)
 pnpm build
 ```
 
