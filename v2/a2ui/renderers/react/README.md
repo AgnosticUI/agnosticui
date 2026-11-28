@@ -29,24 +29,13 @@ export function SupportPanel({ messages }: { messages: A2uiWireMessage[] }) {
 
 ## Local Development Workflow
 
-`@agnosticui/a2ui-react` depends on compiled types and runtime re-exports from `@agnosticui/a2ui-lit` (`../lit/dist`). Always build `renderers/lit` first when testing or building from the **repository root**:
+`@agnosticui/a2ui-react` links directly to `@agnosticui/a2ui-lit` and `agnosticui-core` via pnpm `workspace:^`. Use `...` in pnpm filter to build upstream workspace dependencies automatically:
 
 ```bash
-# Build lit first, then test and build react
-(cd v2/a2ui/renderers/lit && npm test && npm run build) && \
-(cd v2/a2ui/renderers/react && npm test && npm run build)
+pnpm --filter @agnosticui/a2ui-react... build
+pnpm --filter @agnosticui/a2ui-react test
 ```
 
 ### Monorepo Deduplication (`vitest.shared.mts`)
 
-Vitest uses `v2/a2ui/vitest.shared.mts` (`sharedA2uiResolve(['react', 'react-dom'])`) so `lit` and `@lit-labs/signals` resolve to a single runtime instance across `file:../lit` during local test runs.
-
-### Updating `agnosticui-core` Local Tarball
-
-If you modify components in `v2/lib`, rebuild and re-pack `v2/lib`, then reinstall in both `lit` and `react`:
-
-```bash
-(cd v2/lib && npm run build && npm pack)
-(cd v2/a2ui/renderers/lit && npm install && npm run build)
-(cd v2/a2ui/renderers/react && npm install && npm test && npm run build)
-```
+Vitest uses `v2/a2ui/vitest.shared.mts` (`sharedA2uiResolve(['react', 'react-dom'])`) so `lit` and `@lit-labs/signals` resolve to a single runtime instance across workspace packages during local test runs.
