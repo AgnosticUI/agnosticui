@@ -44,5 +44,8 @@
       "cache": false,
       "persistent": true
     }
-  }
+  },
+  "globalDependencies": [
+    "v2/scripts/build-motion-utilities.mjs"
+  ]
 }

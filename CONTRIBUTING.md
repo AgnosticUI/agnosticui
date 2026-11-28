@@ -59,7 +59,7 @@ v2/
 `v2/lib` is the heart of AgnosticUI. New components can be scaffolded automatically via:
 
 ```bash
-pnpm --filter agnosticui-core scaffold -- MyComponent
+pnpm --filter agnosticui-core scaffold MyComponent
 ```
 
 Each component follows a consistent three-layer structure:
@@ -223,10 +223,10 @@ pnpm --filter agnosticui-core build
 `v2/examples/*` are intentionally excluded from the pnpm workspace so they behave like standalone consumer projects:
 
 ```bash
-(cd v2/lib && npm pack)  # produces agnosticui-core-2.x.x-alpha.x.tgz
+(cd v2/lib && npm pack)  # prints exact tarball filename, e.g. agnosticui-core-2.0.0-alpha.33.tgz
 cd v2/examples/react-test   # or vue-test / lit-test
-npm install ../../lib/agnosticui-core-2.x.x-alpha.x.tgz
-npx agnosticui-cli sync
+npm install ../../lib/agnosticui-core-2.0.0-alpha.33.tgz
+npx agnosticui-cli sync --tarball ../../lib/agnosticui-core-2.0.0-alpha.33.tgz
 npx agnosticui-cli add <ComponentName> --force
 npm run dev
 ```

@@ -67,8 +67,8 @@ To spot-check CLI ejection inside a standalone example (`v2/examples/*`, exclude
 ```bash
 (cd v2/lib && npm pack)
 cd v2/examples/react-test   # or vue-test / lit-test
-npm install ../../lib/agnosticui-core-2.x.x-alpha.x.tgz
-npx agnosticui-cli sync && npx agnosticui-cli add <ComponentName> --force
+npm install ../../lib/agnosticui-core-2.0.0-alpha.33.tgz
+npx agnosticui-cli sync --tarball ../../lib/agnosticui-core-2.0.0-alpha.33.tgz && npx agnosticui-cli add <ComponentName> --force
 npm run dev
 ```
 

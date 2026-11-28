@@ -14,7 +14,7 @@ v2/a2ui/demos/support-center/
 
 ## Quick Start (From Repository Root)
 
-All demo workspaces link directly to local packages via pnpm `workspace:^` (no `.tgz` tarballs or `npm pack` needed). Start any studio directly:
+All demo workspaces link directly to local packages via pnpm `workspace:^` (no `.tgz` tarballs or `npm pack` needed). On a fresh checkout, build workspace dependencies once (`pnpm build` at root or `pnpm --filter @agnosticui/a2ui-demo-support-center-lit... build`), then start any studio directly:
 
 ```bash
 # Lit

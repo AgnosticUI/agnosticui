@@ -82,6 +82,10 @@ const COMMON_TYPES_SCHEMA = {
     },
     FunctionCall: {
       type: "object",
+      properties: {
+        "@call": { type: "string", minLength: 1 },
+      },
+      required: ["@call"],
       additionalProperties: true,
     },
     DynamicStringList: {

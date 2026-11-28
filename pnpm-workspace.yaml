@@ -18,3 +18,8 @@ allowBuilds:
   '@bundled-es-modules/glob': true
   esbuild: true
   style-dictionary: true
+
+publicHoistPattern:
+  - "*types*"
+  - "lit"
+  - "@lit/*"

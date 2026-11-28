@@ -65,7 +65,7 @@ jobs:
         continue-on-error: true
         run: |
           START_SECONDS=$SECONDS
-          pnpm --filter agnosticui-core uirig:audit -- --dist --changed --base=${{ github.event.pull_request.base.sha }}
+          pnpm --filter agnosticui-core uirig:audit --dist --changed --base=${{ github.event.pull_request.base.sha }}
           ELAPSED=$((SECONDS - START_SECONDS))
           echo "UIRig diff-scoped dist audit completed in ${ELAPSED}s"
 
