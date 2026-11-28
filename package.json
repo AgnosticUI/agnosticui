@@ -31,5 +31,8 @@
     "url": "https://github.com/roblevintennis/agnosticui/issues"
   },
   "homepage": "https://github.com/roblevintennis/agnosticui#readme",
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.23.0",
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  }
 }

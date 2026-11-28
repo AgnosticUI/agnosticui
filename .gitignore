@@ -21,3 +21,4 @@ tsconfig.app.tsbuildinfo
 v2/site/.uirig/
 # Local Netlify folder
 .netlify
+.turbo

@@ -137,7 +137,7 @@ text
 
 ### Phase 3: Lightweight Turborepo Pipeline (`turbo.json`)
 
-- [ ]Task 3.1: Install turbo as a root dev dependency and create turbo.json with topological build, test, lint, and typecheck tasks, plus uncached check-codegen.
+- [x] Task 3.1: Install turbo as a root dev dependency and create turbo.json with topological build, test, lint, and typecheck tasks, plus uncached check-codegen.
   - Verification Gate: Run `pnpm turbo run build` from the root and confirm topological execution order completes without errors.
 
 - [ ]Task 3.2: Run a second consecutive `pnpm turbo run build` to verify local task caching hits FULL TURBO under 2 seconds, and add root convenience scripts (build, test, lint, dev:site) to root package.json.

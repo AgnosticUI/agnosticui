@@ -29,9 +29,9 @@ Follow `v2/v2/docs/PRD_MONOREPO.md` strictly with zero-drama, human-in-the-loop 
 
 Never emit full HTTP/HTTPS URLs inside code blocks meant for existing files. Use deterministic single-line Node commands to mutate existing files in place and verify with git diff.
 
-## Immediate Next Micro-Task: Phase 3 — Task 3.1
+## Immediate Next Micro-Task: Phase 3 — Task 3.2
 
-- Task 3.1: Install turbo at workspace root (pnpm add -Dw turbo) and inspect all workspace scripts to prepare turbo.json task graph.
-- Verification Gate: Run pnpm turbo --version and confirm Turborepo resolves cleanly at workspace root.
+- Task 3.2: Add root convenience scripts (build, test, lint, typecheck, dev:site) to root package.json and verify two consecutive pnpm build passes hit cached outputs in under 2 seconds with FULL TURBO.
+- Verification Gate: Run pnpm build twice and confirm the second pass hits cached outputs in under 2 seconds with FULL TURBO.
 
-Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 3.1, verify it, and obtain human approval before proceeding.
+Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 3.2, verify it, and obtain human approval before proceeding.
