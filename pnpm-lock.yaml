@@ -213,11 +213,11 @@ importers:
         specifier: ^0.15.0
         version: 0.15.0
       '@agnosticui/a2ui-lit':
-        specifier: ^2.0.0-alpha.6
-        version: 2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3)
+        specifier: workspace:^
+        version: link:../../../renderers/lit
       agnosticui-core:
-        specifier: ^2.0.0-alpha.33
-        version: 2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3))
+        specifier: workspace:^
+        version: link:../../../../lib
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -244,14 +244,14 @@ importers:
         specifier: ^0.15.0
         version: 0.15.0
       '@agnosticui/a2ui-lit':
-        specifier: ^2.0.0-alpha.6
-        version: 2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3)
+        specifier: workspace:^
+        version: link:../../../renderers/lit
       '@agnosticui/a2ui-react':
-        specifier: ^2.0.0-alpha.6
-        version: 2.0.0-alpha.6(@a2ui/lit@0.15.0(signal-polyfill@0.2.3))(@a2ui/web_core@0.15.0)(@agnosticui/a2ui-lit@2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3))(@types/react@19.3.3)(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: workspace:^
+        version: link:../../../renderers/react
       agnosticui-core:
-        specifier: ^2.0.0-alpha.33
-        version: 2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3))
+        specifier: workspace:^
+        version: link:../../../../lib
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -293,8 +293,8 @@ importers:
         specifier: ^0.15.0
         version: 0.15.0
       '@agnosticui/a2ui-lit':
-        specifier: ^2.0.0-alpha.4
-        version: 2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3)
+        specifier: workspace:^
+        version: link:../../../renderers/lit
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -321,14 +321,14 @@ importers:
         specifier: ^0.15.0
         version: 0.15.0
       '@agnosticui/a2ui-lit':
-        specifier: ^2.0.0-alpha.6
-        version: 2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3)
+        specifier: workspace:^
+        version: link:../../../renderers/lit
       '@agnosticui/a2ui-vue':
-        specifier: ^2.0.0-alpha.6
-        version: 2.0.0-alpha.6(@a2ui/lit@0.15.0(signal-polyfill@0.2.3))(@a2ui/web_core@0.15.0)(@agnosticui/a2ui-lit@2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3))(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(vue@3.5.46(typescript@5.9.3))
+        specifier: workspace:^
+        version: link:../../../renderers/vue
       agnosticui-core:
-        specifier: ^2.0.0-alpha.33
-        version: 2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3))
+        specifier: workspace:^
+        version: link:../../../../lib
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -697,33 +697,6 @@ packages:
 
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
-
-  '@agnosticui/a2ui-lit@2.0.0-alpha.6':
-    resolution: {integrity: sha512-NRPU4yO037Eo0er2FwLtPwMQj8a835yJ4uMplD4jDvfdMQz5UoSbh7hWHtEmojwzaTuBWi9oppeIy8ovn+oiuQ==}
-    peerDependencies:
-      agnosticui-core: '>=2.0.0-alpha.33'
-      lit: ^3.0.0
-
-  '@agnosticui/a2ui-react@2.0.0-alpha.6':
-    resolution: {integrity: sha512-kJjZCFu5jOshNDMzJPHXFSCX6age39fFM658x3rFYy7GEA7Eql1seNooqbvufxqttukRWKT42yS1lurSl2Blbw==}
-    peerDependencies:
-      '@a2ui/lit': ^0.15.0
-      '@a2ui/web_core': ^0.15.0
-      '@agnosticui/a2ui-lit': '>=2.0.0-alpha.6'
-      agnosticui-core: '>=2.0.0-alpha.33'
-      lit: ^3.0.0
-      react: '>=18'
-      react-dom: '>=18'
-
-  '@agnosticui/a2ui-vue@2.0.0-alpha.6':
-    resolution: {integrity: sha512-9vOhaQQDrGAmb1GN00+acLkYIQNsjpzi8d0ZTfNTLMTXlhoWQcC4f6nJESHEcdvUtD4hy2QJ0/4NhHRQKcx/SA==}
-    peerDependencies:
-      '@a2ui/lit': ^0.15.0
-      '@a2ui/web_core': ^0.15.0
-      '@agnosticui/a2ui-lit': '>=2.0.0-alpha.6'
-      agnosticui-core: '>=2.0.0-alpha.33'
-      lit: ^3.0.0
-      vue: '>=3'
 
   '@algolia/abtesting@1.31.0':
     resolution: {integrity: sha512-6ii6y4Anj91i/O9RqHndwgAXzE7XPn9VJt7JhW5fM0u3DSKFzP8vX02GR5m41BIojGmItF3w9kDbqorLPl5gwQ==}
@@ -2428,15 +2401,6 @@ packages:
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
     engines: {node: '>= 14'}
-
-  agnosticui-core@2.0.0-alpha.33:
-    resolution: {integrity: sha512-UZm53wOF/I0kj590sJNiCoffLEG03lowQzv1TH4jIL+PNdQFkuKkd4RhuJOURFKDzfPRrEN8WW4HHj74Af3CPw==}
-    peerDependencies:
-      lit: ^3.3.1
-      react: '>=18'
-      react-dom: '>=18'
-      svelte: '>=4'
-      vue: '>=3'
 
   ajv-formats@3.0.1:
     resolution: {integrity: sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGUue/pEyLBW8VGKKucTPgqeks4fIU1DA4yowQ==}
@@ -4734,39 +4698,6 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@agnosticui/a2ui-lit@2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3)':
-    dependencies:
-      '@a2ui/lit': 0.15.0(signal-polyfill@0.2.3)
-      '@a2ui/web_core': 0.15.0
-      agnosticui-core: 2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3))
-      lit: 3.3.3
-      zod: 3.25.76
-    transitivePeerDependencies:
-      - '@a2ui/markdown-it'
-      - signal-polyfill
-
-  '@agnosticui/a2ui-react@2.0.0-alpha.6(@a2ui/lit@0.15.0(signal-polyfill@0.2.3))(@a2ui/web_core@0.15.0)(@agnosticui/a2ui-lit@2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3))(@types/react@19.3.3)(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@a2ui/lit': 0.15.0(signal-polyfill@0.2.3)
-      '@a2ui/web_core': 0.15.0
-      '@agnosticui/a2ui-lit': 2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3)
-      '@lit/react': 1.0.8(@types/react@19.3.3)
-      agnosticui-core: 2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3))
-      lit: 3.3.3
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-    transitivePeerDependencies:
-      - '@types/react'
-
-  '@agnosticui/a2ui-vue@2.0.0-alpha.6(@a2ui/lit@0.15.0(signal-polyfill@0.2.3))(@a2ui/web_core@0.15.0)(@agnosticui/a2ui-lit@2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3))(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(vue@3.5.46(typescript@5.9.3))':
-    dependencies:
-      '@a2ui/lit': 0.15.0(signal-polyfill@0.2.3)
-      '@a2ui/web_core': 0.15.0
-      '@agnosticui/a2ui-lit': 2.0.0-alpha.6(agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)))(lit@3.3.3)(signal-polyfill@0.2.3)
-      agnosticui-core: 2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3))
-      lit: 3.3.3
-      vue: 3.5.46(typescript@5.9.3)
-
   '@algolia/abtesting@1.31.0':
     dependencies:
       '@algolia/client-common': 5.65.0
@@ -6492,19 +6423,6 @@ snapshots:
   acorn@8.19.0: {}
 
   agent-base@7.1.4: {}
-
-  agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@5.9.3)):
-    dependencies:
-      '@floating-ui/dom': 1.8.0
-      '@lit/react': 1.0.8(@types/react@19.3.3)
-      focus-trap: 7.8.0
-      lit: 3.3.3
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      svelte: 5.59.2(@typescript-eslint/types@8.74.0)
-      vue: 3.5.46(typescript@5.9.3)
-    transitivePeerDependencies:
-      - '@types/react'
 
   ajv-formats@3.0.1:
     dependencies:

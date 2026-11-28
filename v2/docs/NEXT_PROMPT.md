@@ -29,9 +29,9 @@ Follow `v2/v2/docs/PRD_MONOREPO.md` strictly with zero-drama, human-in-the-loop 
 
 Never emit full HTTP/HTTPS URLs inside code blocks meant for existing files. Use deterministic single-line Node commands to mutate existing files in place and verify with git diff.
 
-## Immediate Next Micro-Task: Phase 2 — Task 2.4
+## Immediate Next Micro-Task: Phase 3 — Task 3.1
 
-- Task 2.4: Link v2/a2ui/demos/support-center/{shared,lit,react,vue} to local workspace packages via "workspace:^", update their README.md files for workspace development, remove any checked-in *.tgz tarballs in v2/a2ui/** or v2/site/**, and verify all 4 demo workspaces typecheck and build cleanly.
-- Verification Gate: Run pnpm --filter "./v2/a2ui/demos/support-center/*" typecheck && pnpm --filter "./v2/a2ui/demos/support-center/*" build.
+- Task 3.1: Install turbo at workspace root (pnpm add -Dw turbo) and inspect all workspace scripts to prepare turbo.json task graph.
+- Verification Gate: Run pnpm turbo --version and confirm Turborepo resolves cleanly at workspace root.
 
-Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 2.4, verify it, and obtain human approval before proceeding.
+Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 3.1, verify it, and obtain human approval before proceeding.

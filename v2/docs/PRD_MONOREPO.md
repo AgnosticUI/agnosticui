@@ -132,7 +132,7 @@ text
   - Verification Gate: Run `pnpm --filter agnosticui-website build` and verify in dev mode (`pnpm --filter agnosticui-website docs:dev`) that a change rebuilt in `v2/lib` reflects in VitePress without `npm pack`.
 - [x] Task 2.3: Link @agnosticui/a2ui-lit, @agnosticui/a2ui-react, and @agnosticui/a2ui-vue to internal workspace dependencies via "workspace:^" (replacing published alpha ranges for internal packages), update their README.md files for workspace development, and verify topological build + tests across all 3 renderers.
   - Verification Gate: Run `pnpm --filter "./v2/a2ui/renderers/*" build && pnpm --filter "./v2/a2ui/renderers/*" test`.
-- [ ]Task 2.4: Link `v2/a2ui/demos/support-center/{shared,lit,react,vue}` to local workspace packages via `"workspace:^"` update their `README.md` files for workspace development, and verify all 4 demo workspaces typecheck and build cleanly.
+- [x] Task 2.4: Link v2/a2ui/demos/support-center/{shared,lit,react,vue} to local workspace packages via "workspace:^", update their README.md files for workspace development, and verify all 4 demo workspaces typecheck and build cleanly.
   - Verification Gate: Run `pnpm --filter "./v2/a2ui/demos/support-center/*" typecheck && pnpm --filter "./v2/a2ui/demos/support-center/*" build`.
 
 ### Phase 3: Lightweight Turborepo Pipeline (`turbo.json`)
