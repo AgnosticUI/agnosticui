@@ -17,7 +17,12 @@
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
     "check:catalog-id": "node v2/scripts/check-catalog-id.mjs",
-    "skins:bundle": "node v2/skins/build-bundle.js"
+    "skins:bundle": "node v2/skins/build-bundle.js",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "dev:site": "pnpm --filter agnosticui-website docs:dev"
   },
   "keywords": [
     "ui components",

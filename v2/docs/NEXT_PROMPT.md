@@ -29,9 +29,9 @@ Follow `v2/v2/docs/PRD_MONOREPO.md` strictly with zero-drama, human-in-the-loop 
 
 Never emit full HTTP/HTTPS URLs inside code blocks meant for existing files. Use deterministic single-line Node commands to mutate existing files in place and verify with git diff.
 
-## Immediate Next Micro-Task: Phase 3 — Task 3.2
+## Immediate Next Micro-Task: Phase 4 — Task 4.1
 
-- Task 3.2: Add root convenience scripts (build, test, lint, typecheck, dev:site) to root package.json and verify two consecutive pnpm build passes hit cached outputs in under 2 seconds with FULL TURBO.
-- Verification Gate: Run pnpm build twice and confirm the second pass hits cached outputs in under 2 seconds with FULL TURBO.
+- Task 4.1: Update GitHub Actions workflows in .github/workflows/*.yml to use pnpm/action-setup, pnpm install --frozen-lockfile, and pnpm turbo run ... (replacing per-directory npm ci loops while keeping pnpm-lock.yaml cache enabled).
+- Verification Gate: Validate workflow YAML syntax and run the exact CI command chain locally (pnpm install --frozen-lockfile && pnpm turbo run build test lint && pnpm --filter @agnosticui/a2ui-catalog check).
 
-Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 3.2, verify it, and obtain human approval before proceeding.
+Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 4.1, verify it, and obtain human approval before proceeding.
