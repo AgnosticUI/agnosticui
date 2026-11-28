@@ -6,7 +6,7 @@
   "author": "Rob Levin",
   "license": "MIT",
   "scripts": {
-    "sync-tokens": "pnpm --filter @agnosticui/theme-registry rebuild && cp ../theme-registry/dist/ag-tokens.css ./docs/public/ag-tokens.css && cp ../theme-registry/dist/ag-tokens-dark.css ./docs/public/ag-tokens-dark.css && cp ../lib/src/styles/table.css ./docs/public/table.css && cp ../skins/skins-bundle.css ./docs/public/skins-bundle.css && cp ../lib/dist/styles/motion-utilities.css ./docs/public/motion-utilities.css",
+    "sync-tokens": "pnpm --filter @agnosticui/theme-registry run rebuild && cp ../theme-registry/dist/ag-tokens.css ./docs/public/ag-tokens.css && cp ../theme-registry/dist/ag-tokens-dark.css ./docs/public/ag-tokens-dark.css && cp ../lib/src/styles/table.css ./docs/public/table.css && cp ../skins/skins-bundle.css ./docs/public/skins-bundle.css && cp ../lib/dist/styles/motion-utilities.css ./docs/public/motion-utilities.css",
     "clear:cache": "rm -rf docs/.vitepress/cache",
     "docs:dev": "vitepress dev docs --port 8000",
     "docs:build": "vitepress build docs",
