@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "generate": "tsx scripts/generate-catalog.ts",
-    "check": "tsx scripts/check-codegen.ts",
+    "check": "pnpm --filter agnosticui-core build && tsx scripts/check-codegen.ts",
     "rebuild:all": "pnpm generate && pnpm check && pnpm --filter \"./v2/a2ui/renderers/*\" build && pnpm --filter \"./v2/a2ui/renderers/*\" test"
   },
   "dependencies": {
