@@ -1,29 +1,22 @@
 # AgnosticUI v2 Docs Site
 
 ## Workflow
-Generally, I make a change to the v2/lib and do:
 
-### In lib/
-```shell
-npm run build && npm pack
-```
+`agnosticui-website` links directly to `agnosticui-core` via pnpm `workspace:^` (no `npm pack` or `.tgz` tarball needed). When you make a change in `v2/lib`:
 
-### In site/
 ```shell
-npm run reinstall:lib # Clears cache and reinstalls local package
-npm run docs:dev
+pnpm --filter agnosticui-core build
+pnpm --filter agnosticui-website docs:dev
 ```
 
 ## Important: Vitepress Cache
 
-When you rebuild the `lib/` package and reinstall it in `site/` with the **same version number** (e.g., `0.0.1`), Vitepress caches the old module files and won't pick up your changes. You **must** clear the cache:
+`vite.optimizeDeps.exclude: ['agnosticui-core']` is configured in `docs/.vitepress/config.mts` so VitePress treats `agnosticui-core` as workspace source rather than pre-bundling a cached copy. If you ever hit stale metadata after structural export changes, clear the cache and sync tokens:
 
 ```shell
-npm run clear:cache        # Just clear cache
-npm run reinstall:lib      # Clear cache AND reinstall (recommended)
+pnpm --filter agnosticui-website clear:cache   # Just clear cache
+pnpm --filter agnosticui-website refresh:lib   # Clear cache AND sync tokens
 ```
-
-**Why?** Vitepress aggressively caches dependencies in `docs/.vitepress/cache` based on package version, not file modification times. Without clearing the cache, you'll see stale imports and 404s even after reinstalling.
 
 ## Component Page Creation
 
@@ -71,8 +64,7 @@ AgnosticUI is a **framework-agnostic** component library. Each component documen
      "import": "./dist/components/{ComponentName}/lit/index.js"
    }
    ```
-3. The lib must be built and packed: `cd v2/lib && npm run build && npm pack`
-5. The site must have the latest package: `cd v2/site && npm run reinstall:lib`
+3. The lib must be built: `pnpm --filter agnosticui-core build`
 
 ### Step-by-Step Guide
 
@@ -200,18 +192,15 @@ npm install lucide-vue-next
 #### 5. Test the Component Page
 
 ```shell
-cd v2/site
-npm run reinstall:lib  # Clear cache and reinstall
-npm run docs:dev       # Start dev server
+pnpm --filter agnosticui-website docs:dev       # Start dev server
 ```
 
-Visit `http://localhost:5173/components/{component-name}.html`
+Visit `http://localhost:8000/components/{component-name}`
 
 ### Common Issues & Solutions
 
 #### Import errors / 404s after rebuild
-- **Solution**: Run `npm run reinstall:lib` to clear Vitepress cache
-- **Why**: Vitepress caches modules by version number, not file timestamps
+- **Solution**: Run `pnpm --filter agnosticui-core build` (and `pnpm --filter agnosticui-website clear:cache` if VitePress cached old exports)
 
 #### "Failed to resolve component: ComponentName"
 - **Solution**: Register the component in the `components` object

@@ -648,8 +648,8 @@ importers:
         specifier: ^1.11.0
         version: 1.11.1
       agnosticui-core:
-        specifier: file:../lib/agnosticui-core-2.0.0-alpha.33.tgz
-        version: file:v2/lib/agnosticui-core-2.0.0-alpha.33.tgz(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@7.0.2))
+        specifier: workspace:^
+        version: link:../lib
       lucide-vue-next:
         specifier: ^0.545.0
         version: 0.545.0(vue@3.5.46(typescript@7.0.2))
@@ -671,7 +671,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       vitepress:
         specifier: latest
-        version: 1.6.4(@algolia/client-search@5.65.0)(@types/node@26.6.11)(@types/react@19.3.3)(change-case@5.4.4)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)(typescript@7.0.2)
+        version: 1.6.4(@algolia/client-search@5.65.0)(@types/node@26.6.11)(change-case@5.4.4)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)(typescript@7.0.2)
       vue:
         specifier: ^3.5.22
         version: 3.5.46(typescript@7.0.2)
@@ -2431,16 +2431,6 @@ packages:
 
   agnosticui-core@2.0.0-alpha.33:
     resolution: {integrity: sha512-UZm53wOF/I0kj590sJNiCoffLEG03lowQzv1TH4jIL+PNdQFkuKkd4RhuJOURFKDzfPRrEN8WW4HHj74Af3CPw==}
-    peerDependencies:
-      lit: ^3.3.1
-      react: '>=18'
-      react-dom: '>=18'
-      svelte: '>=4'
-      vue: '>=3'
-
-  agnosticui-core@file:v2/lib/agnosticui-core-2.0.0-alpha.33.tgz:
-    resolution: {integrity: sha512-PhzZjZChizH8l2uUrBE3+WfTP67n3jFQHGZg58/71+59mTCtUXR5C7jee/7lCJ5/22GyM3H3ZKSs8yiMWidOgw==, tarball: file:v2/lib/agnosticui-core-2.0.0-alpha.33.tgz}
-    version: 2.0.0-alpha.33
     peerDependencies:
       lit: ^3.3.1
       react: '>=18'
@@ -5080,9 +5070,9 @@ snapshots:
 
   '@docsearch/css@3.8.2': {}
 
-  '@docsearch/js@3.8.2(@algolia/client-search@5.65.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)':
+  '@docsearch/js@3.8.2(@algolia/client-search@5.65.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)':
     dependencies:
-      '@docsearch/react': 3.8.2(@algolia/client-search@5.65.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
+      '@docsearch/react': 3.8.2(@algolia/client-search@5.65.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
       preact: 10.29.8
     transitivePeerDependencies:
       - '@algolia/client-search'
@@ -5092,14 +5082,13 @@ snapshots:
       - react-dom
       - search-insights
 
-  '@docsearch/react@3.8.2(@algolia/client-search@5.65.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)':
+  '@docsearch/react@3.8.2(@algolia/client-search@5.65.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)':
     dependencies:
       '@algolia/autocomplete-core': 1.17.7(@algolia/client-search@5.65.0)(algoliasearch@5.65.0)(search-insights@2.17.3)
       '@algolia/autocomplete-preset-algolia': 1.17.7(@algolia/client-search@5.65.0)(algoliasearch@5.65.0)
       '@docsearch/css': 3.8.2
       algoliasearch: 5.65.0
     optionalDependencies:
-      '@types/react': 19.3.3
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       search-insights: 2.17.3
@@ -6529,19 +6518,6 @@ snapshots:
       - '@types/react'
 
   agnosticui-core@2.0.0-alpha.33(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@7.0.2)):
-    dependencies:
-      '@floating-ui/dom': 1.8.0
-      '@lit/react': 1.0.8(@types/react@19.3.3)
-      focus-trap: 7.8.0
-      lit: 3.3.3
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      svelte: 5.59.2(@typescript-eslint/types@8.74.0)
-      vue: 3.5.46(typescript@7.0.2)
-    transitivePeerDependencies:
-      - '@types/react'
-
-  agnosticui-core@file:v2/lib/agnosticui-core-2.0.0-alpha.33.tgz(@types/react@19.3.3)(lit@3.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vue@3.5.46(typescript@7.0.2)):
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@lit/react': 1.0.8(@types/react@19.3.3)
@@ -8661,10 +8637,10 @@ snapshots:
     optionalDependencies:
       vite: 7.3.8(@types/node@26.6.11)(tsx@4.23.15)(yaml@2.9.1)
 
-  vitepress@1.6.4(@algolia/client-search@5.65.0)(@types/node@26.6.11)(@types/react@19.3.3)(change-case@5.4.4)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)(typescript@7.0.2):
+  vitepress@1.6.4(@algolia/client-search@5.65.0)(@types/node@26.6.11)(change-case@5.4.4)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)(typescript@7.0.2):
     dependencies:
       '@docsearch/css': 3.8.2
-      '@docsearch/js': 3.8.2(@algolia/client-search@5.65.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
+      '@docsearch/js': 3.8.2(@algolia/client-search@5.65.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
       '@iconify-json/simple-icons': 1.2.104
       '@shikijs/core': 2.5.0
       '@shikijs/transformers': 2.5.0
