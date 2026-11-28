@@ -523,6 +523,9 @@ importers:
         specifier: ^7.6.5
         version: 7.8.0
     devDependencies:
+      '@agnosticui/theme-registry':
+        specifier: workspace:^
+        version: link:../theme-registry
       '@playwright/test':
         specifier: ^1.64.1
         version: 1.65.1
@@ -595,6 +598,9 @@ importers:
       svelte:
         specifier: ^5.39.3
         version: 5.59.2(@typescript-eslint/types@8.74.0)
+      tsx:
+        specifier: ^4.21.0
+        version: 4.23.15
       typescript:
         specifier: ^5.9.2
         version: 5.9.3

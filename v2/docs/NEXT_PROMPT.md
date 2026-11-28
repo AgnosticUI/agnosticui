@@ -29,9 +29,9 @@ Follow `v2/v2/docs/PRD_MONOREPO.md` strictly with zero-drama, human-in-the-loop 
 
 Never emit full HTTP/HTTPS URLs inside code blocks meant for existing files. Use deterministic single-line Node commands to mutate existing files in place and verify with git diff.
 
-## Immediate Next Micro-Task: Phase 2 — Task 2.1
+## Immediate Next Micro-Task: Phase 2 — Task 2.2
 
-- Task 2.1: Link v2/lib (agnosticui-core) to @agnosticui/theme-registry ("workspace:^") and verify pnpm --filter agnosticui-core build rebuilds tokens and core components cleanly.
-- Verification Gate: Run pnpm --filter agnosticui-core build && pnpm --filter agnosticui-core test && pnpm --filter agnosticui-core typecheck.
+- Task 2.2: Replace "agnosticui-core": "file:../lib/agnosticui-core-2.0.0-alpha.33.tgz" in v2/site/package.json with "agnosticui-core": "workspace:^", add "build": "vitepress build docs" to v2/site/package.json, configure vite.optimizeDeps.exclude: ['agnosticui-core'] in v2/site/docs/.vitepress/config.*, and update v2/site/README.md to remove tarball/pack instructions.
+- Verification Gate: Run pnpm --filter agnosticui-website build and verify dev mode (pnpm --filter agnosticui-website docs:dev) reflects rebuilt v2/lib changes without npm pack.
 
-Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 2.1, verify it, and obtain human approval before proceeding.
+Execution reminder: Never edit or commit outside task/pnpm_monorepo. Complete Task 2.2, verify it, and obtain human approval before proceeding.
