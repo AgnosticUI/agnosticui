@@ -198,7 +198,6 @@ pnpm --filter agnosticui-website refresh:lib   # clears VitePress cache AND sync
 The CLI (`v2/cli/`) scaffolds and updates components in consumer projects (`init`, `add`, `remove`, `list`, `sync`, `storybook`, `playbook`, `context`):
 
 ```bash
-pnpm --filter agnosticui-cli lint
 pnpm --filter agnosticui-cli typecheck
 pnpm --filter agnosticui-cli test
 pnpm --filter agnosticui-cli build

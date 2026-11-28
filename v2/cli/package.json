@@ -18,7 +18,6 @@
     "dev": "tsc --watch",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [
