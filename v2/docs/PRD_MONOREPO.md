@@ -156,7 +156,7 @@ text
 - [x] Task 4.3: Run the standalone example and playbook verification scripts to confirm that excluding those directories from the workspace preserved their independent health checks.
   - Verification Gate: Execute both verification scripts and confirm zero regressions across examples and playbooks.
 
-- [ ]Task 4.4: Document the three-step contributor setup (enabling Corepack, installing at root, and building via Turborepo) in the contributor guide and repository overview.
+- [x] Task 4.4: Document the three-step contributor setup (installing/activating pnpm@12.23.0, installing at root, and building via Turborepo) in the contributor guide and repository overview.
   - Verification Gate: Review both Markdown guides against a fresh checkout walkthrough and obtain final sign-off.
 
 ### Phase 5: Final Acceptance Criteria
