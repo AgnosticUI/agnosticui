@@ -29,8 +29,10 @@ Follow `v2/v2/docs/PRD_MONOREPO.md` strictly with zero-drama, human-in-the-loop 
 
 Never emit full HTTP/HTTPS URLs inside code blocks meant for existing files. Use deterministic single-line Node commands to mutate existing files in place and verify with git diff.
 
-## Immediate Next Micro-Task: Phase 5 — Final Acceptance Criteria Sign-Off
+## Status: COMPLETE — All Phases (1–5) Signed Off
 
-- Phase 5: Verify Criteria 5.1–5.7 end-to-end (frozen lockfile install, topological & FULL TURBO cached builds, workspace:^ semver resolution on pack, CI workflows, example/playbook health, and contributor docs) and mark all Phase 5 criteria complete.
+All tasks across Phases 1–4 and all 7 Final Acceptance Criteria (Criteria 5.1–5.7) in `v2/docs/PRD_MONOREPO.md` are verified and signed off on branch `task/pnpm_monorepo`.
 
-Execution reminder: Never edit or commit outside task/pnpm_monorepo.
+### Ready for PR / Merge
+- Branch: `task/pnpm_monorepo` -> `master`
+- Root commands: `pnpm install --frozen-lockfile`, `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm dev:site`
