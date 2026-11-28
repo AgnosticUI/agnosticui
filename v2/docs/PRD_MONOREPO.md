@@ -147,7 +147,7 @@ text
 
 > Execution Dependency: Phase 4 cannot begin until all Phase 3 verification gates have passed, including successful topological builds and the second-run cache verification.
 
-- [ ]Task 4.1: Update the codegen drift workflow to install dependencies once at the repository root using frozen lockfile mode and run the catalog drift verification.
+- [x] Task 4.1: Update the codegen drift workflow to install dependencies once at the repository root using frozen lockfile mode and run the catalog drift verification.
   - Verification Gate: Run the catalog drift check locally from a clean install and confirm zero untracked or modified generated files.
 
 - [ ]Task 4.2: Update the CLI tests, accessibility audit, and demo deployment workflows to use root pnpm installation and targeted workspace filters.
