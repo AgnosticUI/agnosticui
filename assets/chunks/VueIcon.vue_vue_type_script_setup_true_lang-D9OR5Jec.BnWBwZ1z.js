@@ -1,0 +1,1 @@
+import"./Icon.CkXn3lZO.js";import{d as t,o as l,c as s,r as n,K as a}from"./framework.Bi7GqjPr.js";const p=[".size",".type",".noFill"],c=t({__name:"VueIcon",props:{size:{default:"16"},type:{default:""},noFill:{type:Boolean}},setup(e){return(o,r)=>(l(),s("ag-icon",a({".size":e.size,".type":e.type,".noFill":e.noFill},o.$attrs),[n(o.$slots,"default")],48,p))}});export{c as m};

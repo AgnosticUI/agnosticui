@@ -1,0 +1,1 @@
+import"./VisuallyHidden.BmaALBCm.js";import{d as o,o as l,c as n,r as t}from"./framework.Bi7GqjPr.js";const i=o({__name:"VueVisuallyHidden",setup(a){return(e,r)=>(l(),n("ag-visually-hidden",null,[t(e.$slots,"default")]))}});export{i as p};

@@ -1,0 +1,1 @@
+import{z as r}from"./property-DWxJJOKy.CE5BF6tB.js";function e(t="id"){return`${t}-${Math.random().toString(36).substring(2,11)}`}function i(t){return r({...t,state:!0,attribute:!1})}export{i as n,e as t};
