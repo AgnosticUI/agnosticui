@@ -275,6 +275,8 @@ Form with FACE-based validation across all three frameworks:
 Each example logs `form.elements`, the `validateAll` result, and the final `FormData`
 entries to the console so you can see FACE working in real time.
 
+**Live Onboarding Desk Demo (React):** [https://ai-onboarding-desk.vercel.app/](https://ai-onboarding-desk.vercel.app/) a live showcase of dual-layer validation combining client FACE constraints, Server Actions, and PostgreSQL persistence.
+
 ---
 
 ## Further Reading

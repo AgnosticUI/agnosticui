@@ -32,6 +32,10 @@ const openLiveStudio = () => {
   window.open('https://a2ui-support-center-demo.netlify.app', '_blank', 'noopener,noreferrer')
 }
 
+const openOnboardingDemo = () => {
+  window.open('https://ai-onboarding-desk.vercel.app', '_blank', 'noopener,noreferrer')
+}
+
 onMounted(() => {
   window.addEventListener('scroll', handleScroll)
   handleScroll()
@@ -96,9 +100,21 @@ onUnmounted(() => {
     shape="capsule"
     size="lg"
     class="jumbo-button"
+    @click="openOnboardingDemo"
+  >
+    Live A2UI Onboarding Desk Demo (React) ↗
+  </VueButtonFx>
+  <VueButtonFx
+    fx="pulse-wobble"
+    fx-speed="xl"
+    variant="secondary"
+    bordered
+    shape="capsule"
+    size="lg"
+    class="jumbo-button"
     @click="openLiveStudio"
   >
-    Live A2UI Studio ↗
+    Live A2UI Support Center Demo (Lit) ↗
   </VueButtonFx>
 </div>
 
