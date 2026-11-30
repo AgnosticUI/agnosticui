@@ -84,7 +84,7 @@ onUnmounted(() => {
   <VueButtonFx
     fx="pulse-wobble"
     fx-speed="xl"
-    variant="secondary"
+    variant="monochrome"
     bordered
     shape="capsule"
     size="lg"
@@ -96,7 +96,7 @@ onUnmounted(() => {
   <VueButtonFx
     fx="pulse-wobble"
     fx-speed="xl"
-    variant="secondary"
+    variant="monochrome"
     bordered
     shape="capsule"
     size="lg"
