@@ -70,18 +70,6 @@ onUnmounted(() => {
 
 <div class="hero-buttons">
   <VueButtonFx
-    fx="jelly"
-    fx-ease="spring-lg"
-    fx-speed="xl"
-    variant="primary"
-    shape="capsule"
-    size="lg"
-    class="jumbo-button"
-    @click="() => router.go('/components/button')"
-  >
-    Show me the components!
-  </VueButtonFx>
-  <VueButtonFx
     fx="pulse-wobble"
     fx-speed="xl"
     variant="monochrome"
@@ -91,7 +79,7 @@ onUnmounted(() => {
     class="jumbo-button"
     @click="openOnboardingDemo"
   >
-    Live A2UI Onboarding Desk Demo (React) ↗
+    Onboarding Desk (React & A2UI) ↗
   </VueButtonFx>
   <VueButtonFx
     fx="pulse-wobble"
@@ -103,7 +91,20 @@ onUnmounted(() => {
     class="jumbo-button"
     @click="openLiveStudio"
   >
-    Live A2UI Support Center Demo (Lit) ↗
+    Support Center (Lit & A2UI) ↗
+  </VueButtonFx>
+  <VueButtonFx
+    fx="jelly"
+    fx-ease="spring-lg"
+    fx-speed="xl"
+    variant="primary"
+    bordered
+    shape="capsule"
+    size="lg"
+    class="jumbo-button"
+    @click="() => router.go('/components/button')"
+  >
+    Show me the components!
   </VueButtonFx>
 </div>
 
