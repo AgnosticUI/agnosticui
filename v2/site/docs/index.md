@@ -84,17 +84,6 @@ onUnmounted(() => {
   <VueButtonFx
     fx="pulse-wobble"
     fx-speed="xl"
-    variant="monochrome"
-    shape="capsule"
-    size="lg"
-    class="jumbo-button"
-    @click="() => router.go('/docs/a2ui')"
-  >
-    Explore A2UI v1.0 →
-  </VueButtonFx>
-  <VueButtonFx
-    fx="pulse-wobble"
-    fx-speed="xl"
     variant="secondary"
     bordered
     shape="capsule"
