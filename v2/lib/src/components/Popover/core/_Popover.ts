@@ -1,5 +1,5 @@
-import { LitElement, html, css } from 'lit';
-import { property, query, state } from 'lit/decorators.js';
+import { LitElement, html, css } from "lit";
+import { property, query, state } from "lit/decorators.js";
 import {
   computePosition,
   autoUpdate,
@@ -8,10 +8,10 @@ import {
   offset,
   arrow,
   size,
-  type Placement
-} from '@floating-ui/dom';
-import '../../shared/CloseButton/CloseButton';
-import { NAV_BUTTON_STYLES } from '../../../styles/nav-button-styles';
+  type Placement,
+} from "@floating-ui/dom";
+import "../../shared/CloseButton/CloseButton";
+import { NAV_BUTTON_STYLES } from "../../../styles/nav-button-styles";
 
 /**
  * Event detail for show event
@@ -63,7 +63,7 @@ export interface PopoverProps {
    * Interaction type for triggering the popover
    * @default 'click'
    */
-  triggerType?: 'click' | 'hover' | 'focus';
+  triggerType?: "click" | "hover" | "focus";
   /** Match the popover's width to the trigger element */
   matchTriggerWidth?: boolean;
   /** Whether to show the close button in the header */
@@ -93,7 +93,10 @@ export class Popover extends LitElement implements PopoverProps {
       /* Define with fallback only — never hard-code the value */
       --ag-popover-min-width: var(--ag-popover-min-width, 200px);
       --ag-popover-max-width: var(--ag-popover-max-width, 400px);
-      --ag-popover-arrow-size: var(--ag-popover-arrow-size, var(--ag-space-2, 8px));
+      --ag-popover-arrow-size: var(
+        --ag-popover-arrow-size,
+        var(--ag-space-2, 8px)
+      );
     }
 
     #popover {
@@ -240,22 +243,22 @@ export class Popover extends LitElement implements PopoverProps {
   @property({ type: Boolean, reflect: true })
   declare disabled: boolean;
 
-  @property({ type: String, attribute: 'trigger-type' })
-  declare triggerType: 'click' | 'hover' | 'focus';
+  @property({ type: String, attribute: "trigger-type" })
+  declare triggerType: "click" | "hover" | "focus";
 
-  @property({ type: Boolean, attribute: 'match-trigger-width' })
+  @property({ type: Boolean, attribute: "match-trigger-width" })
   declare matchTriggerWidth: boolean;
 
-  @property({ type: Boolean, attribute: 'show-close-button' })
+  @property({ type: Boolean, attribute: "show-close-button" })
   declare showCloseButton: boolean;
 
-  @property({ type: Boolean, attribute: 'show-header' })
+  @property({ type: Boolean, attribute: "show-header" })
   declare showHeader: boolean;
 
-  @property({ type: String, attribute: 'close-label' })
+  @property({ type: String, attribute: "close-label" })
   declare closeLabel: string;
 
-  @property({ type: Boolean, attribute: 'trap-focus' })
+  @property({ type: Boolean, attribute: "trap-focus" })
   declare trapFocus: boolean;
 
   @property({ attribute: false })
@@ -267,10 +270,10 @@ export class Popover extends LitElement implements PopoverProps {
   @state()
   private _open: boolean = false;
 
-  @query('#popover')
+  @query("#popover")
   popoverElement: HTMLElement | undefined;
 
-  @query('#arrow')
+  @query("#arrow")
   arrowElement: HTMLElement | undefined;
 
   @query('slot[name="trigger"]')
@@ -284,16 +287,16 @@ export class Popover extends LitElement implements PopoverProps {
   constructor() {
     super();
     // Initialize default values using constructor to avoid class field shadowing
-    this.placement = 'bottom';
+    this.placement = "bottom";
     this.distance = 8;
     this.skidding = 0;
     this.arrow = true;
     this.disabled = false;
-    this.triggerType = 'click';
+    this.triggerType = "click";
     this.matchTriggerWidth = false;
     this.showCloseButton = true;
     this.showHeader = true;
-    this.closeLabel = 'Close popover';
+    this.closeLabel = "Close popover";
     this.trapFocus = false;
   }
 
@@ -326,8 +329,8 @@ export class Popover extends LitElement implements PopoverProps {
   private _setupARIA() {
     const triggerElement = this.triggerElement;
     if (triggerElement) {
-      triggerElement.setAttribute('aria-expanded', 'false');
-      triggerElement.setAttribute('aria-haspopup', 'dialog');
+      triggerElement.setAttribute("aria-expanded", "false");
+      triggerElement.setAttribute("aria-haspopup", "dialog");
     }
   }
 
@@ -335,7 +338,7 @@ export class Popover extends LitElement implements PopoverProps {
   private get triggerElement(): HTMLElement | null {
     if (this._triggerSlot) {
       const assigned = this._triggerSlot.assignedElements({ flatten: true });
-      return assigned[0] as HTMLElement || null;
+      return (assigned[0] as HTMLElement) || null;
     }
     return null;
   }
@@ -353,8 +356,8 @@ export class Popover extends LitElement implements PopoverProps {
   }
 
   private _updateSlotStates() {
-    this.toggleAttribute('has-header', this._hasHeader);
-    this.toggleAttribute('has-content', this._hasContentSlot);
+    this.toggleAttribute("has-header", this._hasHeader);
+    this.toggleAttribute("has-content", this._hasContentSlot);
   }
 
   /**
@@ -366,13 +369,15 @@ export class Popover extends LitElement implements PopoverProps {
       this._updateSlotStates();
     });
 
-    const contentSlots = this.querySelectorAll('[slot="title"], [slot="content"]');
-    contentSlots.forEach(slot => {
+    const contentSlots = this.querySelectorAll(
+      '[slot="title"], [slot="content"]',
+    );
+    contentSlots.forEach((slot) => {
       // Limit observation depth to prevent performance issues
       this._contentObserver?.observe(slot, {
         childList: true,
         subtree: false, // Changed from true to false to limit depth
-        characterData: true
+        characterData: true,
       });
     });
   }
@@ -393,22 +398,25 @@ export class Popover extends LitElement implements PopoverProps {
     super.updated(changedProperties);
 
     // Handle disabled state changes properly
-    if (changedProperties.has('disabled') && this.disabled && this._open) {
+    if (changedProperties.has("disabled") && this.disabled && this._open) {
       this.hide();
     }
 
     // Update event listeners when trigger type changes
-    if (changedProperties.has('triggerType')) {
+    if (changedProperties.has("triggerType")) {
       this._removeTriggerListeners();
       this._addTriggerListeners();
     }
 
     // Update slot states when relevant properties change
-    if (changedProperties.has('showCloseButton') || changedProperties.has('showHeader')) {
+    if (
+      changedProperties.has("showCloseButton") ||
+      changedProperties.has("showHeader")
+    ) {
       this._updateSlotStates();
     }
 
-    if (changedProperties.has('_open')) {
+    if (changedProperties.has("_open")) {
       this._updateARIA();
 
       if (this._open) {
@@ -423,10 +431,10 @@ export class Popover extends LitElement implements PopoverProps {
           this._startPositioning();
         });
 
-        const showEvent = new CustomEvent<PopoverShowEventDetail>('show', {
+        const showEvent = new CustomEvent<PopoverShowEventDetail>("show", {
           detail: { visible: true },
           bubbles: true,
-          composed: true
+          composed: true,
         });
         this.dispatchEvent(showEvent);
 
@@ -438,10 +446,10 @@ export class Popover extends LitElement implements PopoverProps {
         this._removePopoverListeners();
         this._clearHoverTimeout();
 
-        const hideEvent = new CustomEvent<PopoverHideEventDetail>('hide', {
+        const hideEvent = new CustomEvent<PopoverHideEventDetail>("hide", {
           detail: { visible: false },
           bubbles: true,
-          composed: true
+          composed: true,
         });
         this.dispatchEvent(hideEvent);
 
@@ -452,7 +460,7 @@ export class Popover extends LitElement implements PopoverProps {
     }
 
     // Update popover styles when matchTriggerWidth changes
-    if (changedProperties.has('matchTriggerWidth')) {
+    if (changedProperties.has("matchTriggerWidth")) {
       this._updatePopoverStyles();
     }
   }
@@ -463,32 +471,35 @@ export class Popover extends LitElement implements PopoverProps {
 
     // If matchTriggerWidth is disabled, ensure we don't have fixed width
     if (!this.matchTriggerWidth) {
-      popoverElement.style.width = '';
+      popoverElement.style.width = "";
     }
   }
 
   private _updateARIA() {
     const triggerElement = this.triggerElement;
     if (triggerElement) {
-      triggerElement.setAttribute('aria-expanded', this._open ? 'true' : 'false');
+      triggerElement.setAttribute(
+        "aria-expanded",
+        this._open ? "true" : "false",
+      );
     }
   }
 
   private _handleTriggerClick = () => {
-    if (!this.disabled && this.triggerElement && this.triggerType === 'click') {
+    if (!this.disabled && this.triggerElement && this.triggerType === "click") {
       this.toggle();
     }
   };
 
   private _handleTriggerMouseEnter = () => {
-    if (!this.disabled && this.triggerType === 'hover') {
+    if (!this.disabled && this.triggerType === "hover") {
       this._clearHoverTimeout();
       this.show();
     }
   };
 
   private _handleTriggerMouseLeave = () => {
-    if (this.triggerType === 'hover') {
+    if (this.triggerType === "hover") {
       this._clearHoverTimeout();
       this._hoverTimeout = window.setTimeout(() => {
         this.hide();
@@ -497,13 +508,13 @@ export class Popover extends LitElement implements PopoverProps {
   };
 
   private _handleTriggerFocus = () => {
-    if (!this.disabled && this.triggerType === 'focus') {
+    if (!this.disabled && this.triggerType === "focus") {
       this.show();
     }
   };
 
   private _handleTriggerBlur = () => {
-    if (this.triggerType === 'focus') {
+    if (this.triggerType === "focus") {
       // Use timeout to allow focus to move to popover content
       this._clearHoverTimeout();
       this._hoverTimeout = window.setTimeout(() => {
@@ -518,7 +529,7 @@ export class Popover extends LitElement implements PopoverProps {
   };
 
   private _handleKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && this._open) {
+    if (event.key === "Escape" && this._open) {
       this.hide();
       event.stopPropagation();
     }
@@ -528,7 +539,8 @@ export class Popover extends LitElement implements PopoverProps {
     if (!this._open || this.disabled) return;
 
     const path = event.composedPath();
-    const isInsidePopover = this.popoverElement && path.includes(this.popoverElement);
+    const isInsidePopover =
+      this.popoverElement && path.includes(this.popoverElement);
     const isTrigger = this.triggerElement && path.includes(this.triggerElement);
 
     if (!isInsidePopover && !isTrigger) {
@@ -540,16 +552,22 @@ export class Popover extends LitElement implements PopoverProps {
     const triggerElement = this.triggerElement;
     if (triggerElement && !this.disabled) {
       switch (this.triggerType) {
-        case 'click':
-          triggerElement.addEventListener('click', this._handleTriggerClick);
+        case "click":
+          triggerElement.addEventListener("click", this._handleTriggerClick);
           break;
-        case 'hover':
-          triggerElement.addEventListener('mouseenter', this._handleTriggerMouseEnter);
-          triggerElement.addEventListener('mouseleave', this._handleTriggerMouseLeave);
+        case "hover":
+          triggerElement.addEventListener(
+            "mouseenter",
+            this._handleTriggerMouseEnter,
+          );
+          triggerElement.addEventListener(
+            "mouseleave",
+            this._handleTriggerMouseLeave,
+          );
           break;
-        case 'focus':
-          triggerElement.addEventListener('focus', this._handleTriggerFocus);
-          triggerElement.addEventListener('blur', this._handleTriggerBlur);
+        case "focus":
+          triggerElement.addEventListener("focusin", this._handleTriggerFocus);
+          triggerElement.addEventListener("focusout", this._handleTriggerBlur);
           break;
       }
     }
@@ -558,38 +576,56 @@ export class Popover extends LitElement implements PopoverProps {
   private _removeTriggerListeners() {
     const triggerElement = this.triggerElement;
     if (triggerElement) {
-      triggerElement.removeEventListener('click', this._handleTriggerClick);
-      triggerElement.removeEventListener('mouseenter', this._handleTriggerMouseEnter);
-      triggerElement.removeEventListener('mouseleave', this._handleTriggerMouseLeave);
-      triggerElement.removeEventListener('focus', this._handleTriggerFocus);
-      triggerElement.removeEventListener('blur', this._handleTriggerBlur);
+      triggerElement.removeEventListener("click", this._handleTriggerClick);
+      triggerElement.removeEventListener(
+        "mouseenter",
+        this._handleTriggerMouseEnter,
+      );
+      triggerElement.removeEventListener(
+        "mouseleave",
+        this._handleTriggerMouseLeave,
+      );
+      triggerElement.removeEventListener("focusin", this._handleTriggerFocus);
+      triggerElement.removeEventListener("focusout", this._handleTriggerBlur);
     }
   }
 
   private _addPopoverListeners() {
     // Add hover listeners to popover to prevent hiding when hovering over popover
-    if (this.triggerType === 'hover' && this.popoverElement) {
-      this.popoverElement.addEventListener('mouseenter', this._handleTriggerMouseEnter);
-      this.popoverElement.addEventListener('mouseleave', this._handleTriggerMouseLeave);
+    if (this.triggerType === "hover" && this.popoverElement) {
+      this.popoverElement.addEventListener(
+        "mouseenter",
+        this._handleTriggerMouseEnter,
+      );
+      this.popoverElement.addEventListener(
+        "mouseleave",
+        this._handleTriggerMouseLeave,
+      );
     }
 
-    this.addEventListener('keydown', this._handleKeyDown);
+    this.addEventListener("keydown", this._handleKeyDown);
 
     // Use capture phase to ensure we catch outside clicks
     this._clickOutsideHandler = this._handleClickOutside.bind(this);
-    document.addEventListener('click', this._clickOutsideHandler, true);
+    document.addEventListener("click", this._clickOutsideHandler, true);
   }
 
   private _removePopoverListeners() {
     if (this.popoverElement) {
-      this.popoverElement.removeEventListener('mouseenter', this._handleTriggerMouseEnter);
-      this.popoverElement.removeEventListener('mouseleave', this._handleTriggerMouseLeave);
+      this.popoverElement.removeEventListener(
+        "mouseenter",
+        this._handleTriggerMouseEnter,
+      );
+      this.popoverElement.removeEventListener(
+        "mouseleave",
+        this._handleTriggerMouseLeave,
+      );
     }
 
-    this.removeEventListener('keydown', this._handleKeyDown);
+    this.removeEventListener("keydown", this._handleKeyDown);
 
     if (this._clickOutsideHandler) {
-      document.removeEventListener('click', this._clickOutsideHandler, true);
+      document.removeEventListener("click", this._clickOutsideHandler, true);
     }
   }
 
@@ -632,8 +668,8 @@ export class Popover extends LitElement implements PopoverProps {
             if (this.popoverElement) {
               this.popoverElement.style.width = `${rects.reference.width}px`;
             }
-          }
-        })
+          },
+        }),
       );
     }
 
@@ -653,16 +689,18 @@ export class Popover extends LitElement implements PopoverProps {
             maxHeight: `${availableHeight}px`,
           });
         },
-      })
+      }),
     );
 
     // Optional: Arrow middleware to dynamically position the arrow along the edge.
     // Padding ensures the arrow doesn't overflow the popover's rounded corners.
     if (this.arrow && this.arrowElement) {
-      middleware.push(arrow({
-        element: this.arrowElement,
-        padding: 5 // Adjust this value if arrow placement near corners needs tweaking.
-      }));
+      middleware.push(
+        arrow({
+          element: this.arrowElement,
+          padding: 5, // Adjust this value if arrow placement near corners needs tweaking.
+        }),
+      );
     }
 
     try {
@@ -672,7 +710,7 @@ export class Popover extends LitElement implements PopoverProps {
         {
           placement: this.placement,
           middleware,
-        }
+        },
       );
 
       // Apply computed position to the popover.
@@ -689,14 +727,18 @@ export class Popover extends LitElement implements PopoverProps {
         const { x: arrowX, y: arrowY } = middlewareData.arrow;
 
         // Determine the main side of the placement (e.g., 'top', 'bottom').
-        const side = placement.split('-')[0] as 'top' | 'right' | 'bottom' | 'left';
+        const side = placement.split("-")[0] as
+          | "top"
+          | "right"
+          | "bottom"
+          | "left";
 
         // Map to the static side (opposite side where the arrow is attached).
         const staticSide = {
-          top: 'bottom',
-          right: 'left',
-          bottom: 'top',
-          left: 'right'
+          top: "bottom",
+          right: "left",
+          bottom: "top",
+          left: "right",
         }[side];
 
         // Apply styles to the arrow:
@@ -706,10 +748,10 @@ export class Popover extends LitElement implements PopoverProps {
         //   Note: For rotated square arrows, this may leave a small gap (~0.207 * size) due to the diagonal protrusion.
         //   If no gap is desired, adjust to `-${this.arrowElement.offsetWidth / Math.sqrt(2)}px`, but test for overlaps.
         Object.assign(this.arrowElement.style, {
-          left: arrowX != null ? `${arrowX}px` : '',
-          top: arrowY != null ? `${arrowY}px` : '',
-          right: '',
-          bottom: '',
+          left: arrowX != null ? `${arrowX}px` : "",
+          top: arrowY != null ? `${arrowY}px` : "",
+          right: "",
+          bottom: "",
           [staticSide]: `-${this.arrowElement.offsetWidth / 2}px`,
         });
       }
@@ -747,14 +789,30 @@ export class Popover extends LitElement implements PopoverProps {
     // We do NOT want to steal focus if the user has already moved it elsewhere
     // (e.g. tabbing to the next menu item)
     const activeElement = this._getActiveElement();
-    const popoverElement = this.shadowRoot?.getElementById('popover');
+    const popoverElement = this.shadowRoot?.getElementById("popover");
 
     const isFocusOnBody = activeElement === document.body;
-    const isFocusInPopover = popoverElement?.contains(activeElement) || activeElement === popoverElement;
-    const isFocusOnTrigger = this.triggerElement === activeElement;
+    const isFocusInPopover =
+      popoverElement?.contains(activeElement) ||
+      activeElement === popoverElement;
+    const isFocusOnTrigger = Boolean(
+      this.triggerElement &&
+      (this.triggerElement === activeElement ||
+        (activeElement && this.triggerElement.contains(activeElement))),
+    );
 
-    if (this.triggerElement && (isFocusOnBody || isFocusInPopover || isFocusOnTrigger)) {
-      this.triggerElement.focus();
+    if (
+      this.triggerElement &&
+      (isFocusOnBody || isFocusInPopover || isFocusOnTrigger)
+    ) {
+      const focusTarget = this.triggerElement.matches(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      )
+        ? this.triggerElement
+        : this.triggerElement.querySelector<HTMLElement>(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          );
+      focusTarget?.focus();
     }
   }
 
@@ -788,37 +846,50 @@ export class Popover extends LitElement implements PopoverProps {
         part="ag-popover"
         role="dialog"
         aria-modal="false"
-        aria-labelledby=${this._hasTitleSlot ? 'popover-title' : undefined}
-        aria-label=${!this._hasTitleSlot ? 'Popover' : undefined}
+        aria-labelledby=${this._hasTitleSlot ? "popover-title" : undefined}
+        aria-label=${!this._hasTitleSlot ? "Popover" : undefined}
         ?data-show=${this._open}
       >
-        ${this._hasHeader ? html`
-          <header part="ag-popover-header" class="popover-header">
-            ${this._hasTitleSlot ? html`
-              <h3 id="popover-title" class="popover-title">
-                <slot name="title" @slotchange=${this._updateSlotStates}></slot>
-              </h3>
-            ` : html`<div class="popover-title"></div>`}
-
-            ${this.showCloseButton ? html`
-              <div class="popover-close-wrapper">
-                <ag-close-button
-                  part="ag-popover-close"
-                  label=${this.closeLabel}
-                  @close-button-click=${this._handleCloseButtonClick}
-                ></ag-close-button>
+        ${this._hasHeader
+          ? html`
+              <header part="ag-popover-header" class="popover-header">
+                ${this._hasTitleSlot
+                  ? html`
+                      <h3 id="popover-title" class="popover-title">
+                        <slot
+                          name="title"
+                          @slotchange=${this._updateSlotStates}
+                        ></slot>
+                      </h3>
+                    `
+                  : html`<div class="popover-title"></div>`}
+                ${this.showCloseButton
+                  ? html`
+                      <div class="popover-close-wrapper">
+                        <ag-close-button
+                          part="ag-popover-close"
+                          label=${this.closeLabel}
+                          @close-button-click=${this._handleCloseButtonClick}
+                        ></ag-close-button>
+                      </div>
+                    `
+                  : ""}
+              </header>
+            `
+          : ""}
+        ${this._hasContentSlot
+          ? html`
+              <div part="ag-popover-body" class="popover-body">
+                <slot
+                  name="content"
+                  @slotchange=${this._updateSlotStates}
+                ></slot>
               </div>
-            ` : ''}
-          </header>
-        ` : ''}
-
-        ${this._hasContentSlot ? html`
-          <div part="ag-popover-body" class="popover-body">
-            <slot name="content" @slotchange=${this._updateSlotStates}></slot>
-          </div>
-        ` : ''}
-        
-        ${this.arrow ? html`<div id="arrow" part="ag-popover-arrow"></div>` : ''}
+            `
+          : ""}
+        ${this.arrow
+          ? html`<div id="arrow" part="ag-popover-arrow"></div>`
+          : ""}
       </div>
     `;
   }
