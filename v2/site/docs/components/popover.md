@@ -2,7 +2,6 @@
 
 <AlphaWarning />
 
-
 A popover is a floating element that displays rich content in a panel anchored to a trigger element. Unlike tooltips which show brief hints, popovers can contain interactive content like forms, buttons, and complex layouts.
 
 ## Examples
@@ -35,25 +34,34 @@ import reactCode from '../examples/PopoverReactExamples.jsx?raw'
 
 ::: tip
 The framework examples below `import` AgnosticUI as an `npm` package. Alternatively, you can use the **CLI for complete control, AI/LLM visibility, and full code ownership**:
+
 ```bash
 npx ag init --framework FRAMEWORK # react, vue, lit, svelte, etc.
 npx ag add Popover
 ```
+
 The CLI copies source code directly into your project, giving you full visibility and control. After running `npx ag add`, you'll receive exact import instructions.
 :::
 
 ::: details Vue
+
 ```vue
 <template>
   <section>
+    <!-- Using Vue 3 named template slots -->
     <VuePopover>
-      <button slot="trigger">Open Popover</button>
-      <span slot="title">Popover Title</span>
-      <div slot="content">
+      <template #trigger>
+        <button>Open Popover</button>
+      </template>
+      <template #title>
+        <span>Popover Title</span>
+      </template>
+      <template #content>
         <p>This is the popover content.</p>
-      </div>
+      </template>
     </VuePopover>
 
+    <!-- Or using direct slot attributes -->
     <VuePopover trigger-type="hover">
       <VueButton slot="trigger">Hover Me</VueButton>
       <span slot="title">Hover Popover</span>
@@ -63,40 +71,54 @@ The CLI copies source code directly into your project, giving you full visibilit
     </VuePopover>
 
     <VuePopover placement="right">
-      <VueButton slot="trigger">Right Placement</VueButton>
-      <span slot="title">Positioned Right</span>
-      <div slot="content">
+      <template #trigger>
+        <VueButton>Right Placement</VueButton>
+      </template>
+      <template #title>
+        <span>Positioned Right</span>
+      </template>
+      <template #content>
         <p>This popover appears to the right of the trigger.</p>
-      </div>
+      </template>
     </VuePopover>
 
     <VuePopover>
-      <VueButton slot="trigger">User Profile</VueButton>
-      <span slot="title">John Doe</span>
-      <div slot="content">
+      <template #trigger>
+        <VueButton>User Profile</VueButton>
+      </template>
+      <template #title>
+        <span>John Doe</span>
+      </template>
+      <template #content>
         <div style="display: flex; flex-direction: column; gap: 12px;">
           <div>User profile information...</div>
           <VueButton variant="primary">View Profile</VueButton>
         </div>
-      </div>
+      </template>
     </VuePopover>
 
-    <VuePopover
-      @show="handleShow"
-      @hide="handleHide"
-    >
-      <VueButton slot="trigger">With Events</VueButton>
-      <span slot="title">Event Tracking</span>
-      <div slot="content">
+    <VuePopover @show="handleShow" @hide="handleHide">
+      <template #trigger>
+        <VueButton>With Events</VueButton>
+      </template>
+      <template #title>
+        <span>Event Tracking</span>
+      </template>
+      <template #content>
         <p>Events fire when popover shows and hides.</p>
-      </div>
+      </template>
     </VuePopover>
+
     <VuePopover :show-close-button="false">
-      <VueButton slot="trigger">No Close Button</VueButton>
-      <span slot="title">Title Only</span>
-      <div slot="content">
+      <template #trigger>
+        <VueButton>No Close Button</VueButton>
+      </template>
+      <template #title>
+        <span>Title Only</span>
+      </template>
+      <template #content>
         <p>Click outside to close this popover.</p>
-      </div>
+      </template>
     </VuePopover>
   </section>
 </template>
@@ -121,12 +143,19 @@ export default {
 };
 </script>
 ```
+
 :::
 
 ::: details React
+
 ```tsx
-import { ReactPopover, PopoverTrigger, PopoverTitle, PopoverContent } from 'agnosticui-core/popover/react';
-import { ReactButton } from 'agnosticui-core/button/react';
+import {
+  ReactPopover,
+  PopoverTrigger,
+  PopoverTitle,
+  PopoverContent,
+} from "agnosticui-core/popover/react";
+import { ReactButton } from "agnosticui-core/button/react";
 
 export default function PopoverExample() {
   const handleShow = () => {
@@ -183,17 +212,16 @@ export default function PopoverExample() {
           <span>John Doe</span>
         </PopoverTitle>
         <PopoverContent>
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
             <div>User profile information...</div>
             <ReactButton variant="primary">View Profile</ReactButton>
           </div>
         </PopoverContent>
       </ReactPopover>
 
-      <ReactPopover
-        onShow={handleShow}
-        onHide={handleHide}
-      >
+      <ReactPopover onShow={handleShow} onHide={handleHide}>
         <PopoverTrigger>
           <ReactButton>With Events</ReactButton>
         </PopoverTrigger>
@@ -219,15 +247,17 @@ export default function PopoverExample() {
   );
 }
 ```
+
 :::
 
 ::: details Lit (Web Components)
-```typescript
-import { LitElement, html, css } from 'lit';
-import { customElement } from 'lit/decorators.js';
-import 'agnosticui-core/popover';
 
-@customElement('popover-example')
+```typescript
+import { LitElement, html, css } from "lit";
+import { customElement } from "lit/decorators.js";
+import "agnosticui-core/popover";
+
+@customElement("popover-example")
 export class PopoverExample extends LitElement {
   static styles = css`
     :host {
@@ -242,16 +272,16 @@ export class PopoverExample extends LitElement {
 
   firstUpdated() {
     // Set up event listeners for popover in the shadow DOM
-    const popover = this.shadowRoot?.querySelector('#event-popover');
+    const popover = this.shadowRoot?.querySelector("#event-popover");
 
-    popover?.addEventListener('show', (e: Event) => {
+    popover?.addEventListener("show", (e: Event) => {
       const customEvent = e as CustomEvent;
-      console.log('Popover shown', customEvent.detail);
+      console.log("Popover shown", customEvent.detail);
     });
 
-    popover?.addEventListener('hide', (e: Event) => {
+    popover?.addEventListener("hide", (e: Event) => {
       const customEvent = e as CustomEvent;
-      console.log('Popover hidden', customEvent.detail);
+      console.log("Popover hidden", customEvent.detail);
     });
   }
 
@@ -318,31 +348,33 @@ export class PopoverExample extends LitElement {
 
 ## Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
+
+| **Prop** | **Type** | **Default** | **Description** |
+| --- | --- | --- | --- |
 | `placement` | `'top' \| 'top-start' \| 'top-end' \| 'right' \| 'right-start' \| 'right-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'left' \| 'left-start' \| 'left-end'` | `'bottom'` | Placement of the popover relative to the trigger element |
 | `distance` | `number` | `8` | Distance in pixels between the popover and trigger element |
 | `skidding` | `number` | `0` | Offset in pixels along the alignment axis |
 | `arrow` | `boolean` | `true` | Whether to show an arrow pointing to the trigger element |
 | `disabled` | `boolean` | `false` | Prevents the popover from opening |
 | `triggerType` | `'click' \| 'hover' \| 'focus'` | `'click'` | How to trigger the popover (click, hover, or focus) |
-| `matchTriggerWidth` | `boolean` | `false` | Makes the popover's width match the trigger element's width |
-| `showCloseButton` | `boolean` | `true` | Whether to show a close button (×) in the popover header |
-| `closeLabel` | `string` | `'Close popover'` | Accessible label for the close button (for screen readers) |
-| `trapFocus` | `boolean` | `false` | Whether to trap keyboard focus within the popover when open |
+| `matchTriggerWidth` | `boolean` | `false`           | Makes the popover's width match the trigger element's width |
+| `showCloseButton`   | `boolean` | `true`            | Whether to show a close button (×) in the popover header    |
+| `closeLabel`        | `string`  | `'Close popover'` | Accessible label for the close button (for screen readers)  |
+| `trapFocus`         | `boolean` | `false`           | Whether to trap keyboard focus within the popover when open |
 
 ## Events
 
-| Event | Framework | Detail | Description |
-|-------|-----------|--------|-------------|
-| `show` | Vue: `@show`<br>React: `onShow`<br>Lit: `@show` or `.onShow` | `{ visible: boolean }` | Fired when the popover becomes visible. The `visible` property will be `true`. |
-| `hide` | Vue: `@hide`<br>React: `onHide`<br>Lit: `@hide` or `.onHide` | `{ visible: boolean }` | Fired when the popover becomes hidden. The `visible` property will be `false`. |
+| **Event** | **Framework**                                          | **Detail**             | **Description**                                                                |
+| --------- | ------------------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------ |
+| `show`    | Vue: `@show` React: `onShow` Lit: `@show` or `.onShow` | `{ visible: boolean }` | Fired when the popover becomes visible. The `visible` property will be `true`. |
+| `hide`    | Vue: `@hide` React: `onHide` Lit: `@hide` or `.onHide` | `{ visible: boolean }` | Fired when the popover becomes hidden. The `visible` property will be `false`. |
 
 ### Event Patterns
 
 AgnosticUI Popover supports **three event handling patterns**:
 
 1. **addEventListener** (Lit/Vanilla JS):
+
 ```javascript
 const popover = document.querySelector("ag-popover");
 popover.addEventListener("show", (e) => {
@@ -354,6 +386,7 @@ popover.addEventListener("hide", (e) => {
 ```
 
 2. **Callback properties** (Lit/Vanilla JS):
+
 ```javascript
 const popover = document.querySelector("ag-popover");
 popover.onShow = (e) => {
@@ -365,28 +398,31 @@ popover.onHide = (e) => {
 ```
 
 3. **Framework bindings** (Vue/React):
+
 ```vue
 <VuePopover @show="handleShow" @hide="handleHide">
 </VuePopover>
 ```
+
 ```tsx
-<ReactPopover onShow={handleShow} onHide={handleHide}>
-</ReactPopover>
+<ReactPopover onShow={handleShow} onHide={handleHide}></ReactPopover>
 ```
 
 ### Event Handling Examples
 
 **Vue:**
+
 ```vue
-<VuePopover
-  @show="handleShow"
-  @hide="handleHide"
->
-  <button slot="trigger">Toggle Popover</button>
-  <span slot="title">Event Example</span>
-  <div slot="content">
+<VuePopover @show="handleShow" @hide="handleHide">
+  <template #trigger>
+    <VueButton>Toggle Popover</VueButton>
+  </template>
+  <template #title>
+    <span>Event Example</span>
+  </template>
+  <template #content>
     <p>Popover content</p>
-  </div>
+  </template>
 </VuePopover>
 
 <script>
@@ -404,13 +440,14 @@ export default {
 ```
 
 **React:**
+
 ```tsx
 <ReactPopover
   onShow={(e) => console.log("Popover opened", e.detail.visible)}
   onHide={(e) => console.log("Popover closed", e.detail.visible)}
 >
   <PopoverTrigger>
-    <button>Toggle Popover</button>
+    <ReactButton>Toggle Popover</ReactButton>
   </PopoverTrigger>
   <PopoverTitle>
     <span>Event Example</span>
@@ -422,9 +459,18 @@ export default {
 ```
 
 **Lit:**
+
 ```html
+<ag-popover id="my-popover">
+  <button slot="trigger">Toggle Popover</button>
+  <span slot="title">Event Example</span>
+  <div slot="content">
+    <p>Popover content</p>
+  </div>
+</ag-popover>
+
 <script>
-  const popover = document.querySelector("ag-popover");
+  const popover = document.querySelector("#my-popover");
   popover.addEventListener("show", (e) => {
     console.log("Popover opened", e.detail.visible);
   });
@@ -432,41 +478,39 @@ export default {
     console.log("Popover closed", e.detail.visible);
   });
 </script>
-
-<ag-popover id="my-popover"></ag-popover>
-<script>
-  const popover = document.querySelector("#my-popover");
-  popover.onShow = (e) => console.log("Popover opened", e.detail.visible);
-  popover.onHide = (e) => console.log("Popover closed", e.detail.visible);
-</script>
 ```
 
 ## Slots
 
 ### Vue
-- **slot="trigger"**: The trigger element that opens the popover when interacted with
-- **slot="title"**: Optional title text displayed in the popover header
-- **slot="content"**: The main content of the popover
+
+Supports both Vue 3 named `<template #slotname>` slots and direct `slot="slotname"` attributes:
+
+- **`#trigger` / `slot="trigger"`**: The trigger element that opens the popover when interacted with
+- **`#title` / `slot="title"`**: Optional title text displayed in the popover header
+- **`#content` / `slot="content"`**: The main content of the popover
 
 ### React
-- **PopoverTrigger**: Component wrapper for the trigger element
-- **PopoverTitle**: Component wrapper for the title content
-- **PopoverContent**: Component wrapper for the main content
+
+- **`PopoverTrigger`**: Component wrapper for the trigger element
+- **`PopoverTitle`**: Component wrapper for the title content
+- **`PopoverContent`**: Component wrapper for the main content
 
 ### Lit
-- **slot="trigger"**: The trigger element that opens the popover
-- **slot="title"**: Optional title displayed in the popover header
-- **slot="content"**: The main content of the popover
+
+- **`slot="trigger"`**: The trigger element that opens the popover
+- **`slot="title"`**: Optional title displayed in the popover header
+- **`slot="content"`**: The main content of the popover
 
 ## CSS Shadow Parts
 
 Shadow Parts allow you to style internal elements of the popover from outside the shadow DOM using the `::part()` CSS selector.
 
-| Part | Description |
-|------|-------------|
-| `ag-popover` | The main popover container element that displays the content |
-| `ag-popover-arrow` | The arrow element that points to the trigger element |
-| `ag-popover-close` | The close button element inside the popover header |
+| **Part**           | **Description**                                              |
+| ------------------ | ------------------------------------------------------------ |
+| `ag-popover`       | The main popover container element that displays the content |
+| `ag-popover-arrow` | The arrow element that points to the trigger element         |
+| `ag-popover-close` | The close button element inside the popover header           |
 
 ### Customization Example
 
@@ -533,12 +577,14 @@ The Popover implements the [WAI-ARIA Dialog Pattern](https://www.w3.org/WAI/ARIA
 ## When to Use Popover vs Tooltip
 
 **Use Popover when:**
+
 - You need to display rich, interactive content (forms, buttons, lists)
 - Content is complex or requires user interaction
 - You want to include formatted text, images, or multiple sections
 - The content is important enough to require explicit user action to dismiss
 
 **Use Tooltip when:**
+
 - You need to show brief, non-interactive hints or labels
 - Content is simple text (1-2 sentences maximum)
 - Information is supplementary and not critical
@@ -546,7 +592,7 @@ The Popover implements the [WAI-ARIA Dialog Pattern](https://www.w3.org/WAI/ARIA
 
 ## Positioning with Floating UI
 
-The Popover uses [@floating-ui/dom](https://floating-ui.com/) for intelligent positioning:
+The Popover uses [@floating-ui/dom](https://floating-ui.com) for intelligent positioning:
 
 - **Automatic overflow prevention**: Popover flips to the opposite side if there's not enough space
 - **Viewport awareness**: Shifts position to stay within the viewport bounds
@@ -557,6 +603,7 @@ The Popover uses [@floating-ui/dom](https://floating-ui.com/) for intelligent po
 ### Placement Options
 
 The `placement` prop accepts these values:
+
 - **Basic**: `top`, `right`, `bottom`, `left`
 - **Start aligned**: `top-start`, `right-start`, `bottom-start`, `left-start`
 - **End aligned**: `top-end`, `right-end`, `bottom-end`, `left-end`
