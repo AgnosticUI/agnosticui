@@ -348,14 +348,15 @@ export class PopoverExample extends LitElement {
 
 ## Props
 
-| **Prop**            | **Type**  | **Default**       | **Description**                                             |
-| ------------------- | --------- | ----------------- | ----------------------------------------------------------- | --------- | --------------------------------------------------- | ----------- | -------- | -------------- | ------------ | ------ | ------------ | ----------- | ---------- | -------------------------------------------------------- |
-| `placement`         | `'top'    | 'top-start'       | 'top-end'                                                   | 'right'   | 'right-start'                                       | 'right-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end'` | `'bottom'` | Placement of the popover relative to the trigger element |
-| `distance`          | `number`  | `8`               | Distance in pixels between the popover and trigger element  |
-| `skidding`          | `number`  | `0`               | Offset in pixels along the alignment axis                   |
-| `arrow`             | `boolean` | `true`            | Whether to show an arrow pointing to the trigger element    |
-| `disabled`          | `boolean` | `false`           | Prevents the popover from opening                           |
-| `triggerType`       | `'click'  | 'hover'           | 'focus'`                                                    | `'click'` | How to trigger the popover (click, hover, or focus) |
+
+| **Prop** | **Type** | **Default** | **Description** |
+| --- | --- | --- | --- |
+| `placement` | `'top' \| 'top-start' \| 'top-end' \| 'right' \| 'right-start' \| 'right-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'left' \| 'left-start' \| 'left-end'` | `'bottom'` | Placement of the popover relative to the trigger element |
+| `distance` | `number` | `8` | Distance in pixels between the popover and trigger element |
+| `skidding` | `number` | `0` | Offset in pixels along the alignment axis |
+| `arrow` | `boolean` | `true` | Whether to show an arrow pointing to the trigger element |
+| `disabled` | `boolean` | `false` | Prevents the popover from opening |
+| `triggerType` | `'click' \| 'hover' \| 'focus'` | `'click'` | How to trigger the popover (click, hover, or focus) |
 | `matchTriggerWidth` | `boolean` | `false`           | Makes the popover's width match the trigger element's width |
 | `showCloseButton`   | `boolean` | `true`            | Whether to show a close button (×) in the popover header    |
 | `closeLabel`        | `string`  | `'Close popover'` | Accessible label for the close button (for screen readers)  |
@@ -550,7 +551,7 @@ ag-popover::part(ag-popover-close) {
 
 ## Accessibility
 
-The Popover implements the [WAI-ARIA Dialog Pattern](https://w3.org) for non-modal overlays:
+The Popover implements the [WAI-ARIA Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) for non-modal overlays:
 
 - Uses `role="dialog"` and `aria-modal="false"` for proper screen reader announcement
 - Trigger element has `aria-expanded` and `aria-haspopup` attributes

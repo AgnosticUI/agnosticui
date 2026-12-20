@@ -91,12 +91,7 @@ export class Popover extends LitElement implements PopoverProps {
       position: relative;
 
       /* Define with fallback only — never hard-code the value */
-      --ag-popover-min-width: var(--ag-popover-min-width, 200px);
-      --ag-popover-max-width: var(--ag-popover-max-width, 400px);
-      --ag-popover-arrow-size: var(
-        --ag-popover-arrow-size,
-        var(--ag-space-2, 8px)
-      );
+      --ag-popover-arrow-size: var(--ag-space-2, 8px);
     }
 
     #popover {
@@ -106,8 +101,9 @@ export class Popover extends LitElement implements PopoverProps {
       border: var(--ag-border-width-1) solid var(--ag-border);
       border-radius: var(--ag-radius-md);
       box-shadow: var(--ag-shadow-lg);
-      min-inline-size: var(--ag-popover-min-width);
-      max-inline-size: var(--ag-popover-max-width);
+      min-inline-size: var(--ag-popover-min-width, 200px);
+      max-inline-size: var(--ag-popover-max-width, 400px);
+
       opacity: 0;
       transform: scale(0.95);
       transition:
@@ -133,11 +129,10 @@ export class Popover extends LitElement implements PopoverProps {
     }
 
     #arrow {
-      /* Base styles for the arrow: a rotated square with borders for the visible edges. */
       position: absolute;
       background: var(--ag-background-primary);
-      width: var(--ag-popover-arrow-size);
-      height: var(--ag-popover-arrow-size);
+      width: var(--ag-popover-arrow-size, var(--ag-space-2, 8px));
+      height: var(--ag-popover-arrow-size, var(--ag-space-2, 8px));
       border: var(--ag-border-width-1) solid transparent;
       transform: rotate(45deg);
       z-index: -1;
@@ -327,10 +322,10 @@ export class Popover extends LitElement implements PopoverProps {
    * @remarks Slot 'trigger' is required; missing it logs a warning and prevents opening.
    */
   private _setupARIA() {
-    const triggerElement = this.triggerElement;
-    if (triggerElement) {
-      triggerElement.setAttribute("aria-expanded", "false");
-      triggerElement.setAttribute("aria-haspopup", "dialog");
+    const target = this._interactiveTriggerElement;
+    if (target) {
+      target.setAttribute("aria-expanded", "false");
+      target.setAttribute("aria-haspopup", "dialog");
     }
   }
 
@@ -341,6 +336,15 @@ export class Popover extends LitElement implements PopoverProps {
       return (assigned[0] as HTMLElement) || null;
     }
     return null;
+  }
+
+  private get _interactiveTriggerElement(): HTMLElement | null {
+    const trigger = this.triggerElement;
+    if (!trigger) return null;
+    const selector =
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    if (trigger.matches(selector)) return trigger;
+    return trigger.querySelector<HTMLElement>(selector) || trigger;
   }
 
   private get _hasTitleSlot(): boolean {
@@ -476,12 +480,9 @@ export class Popover extends LitElement implements PopoverProps {
   }
 
   private _updateARIA() {
-    const triggerElement = this.triggerElement;
-    if (triggerElement) {
-      triggerElement.setAttribute(
-        "aria-expanded",
-        this._open ? "true" : "false",
-      );
+    const target = this._interactiveTriggerElement;
+    if (target) {
+      target.setAttribute("aria-expanded", this._open ? "true" : "false");
     }
   }
 
@@ -509,16 +510,32 @@ export class Popover extends LitElement implements PopoverProps {
 
   private _handleTriggerFocus = () => {
     if (!this.disabled && this.triggerType === "focus") {
+      this._clearHoverTimeout();
       this.show();
     }
   };
 
-  private _handleTriggerBlur = () => {
+  private _handleTriggerBlur = (event: FocusEvent) => {
     if (this.triggerType === "focus") {
       // Use timeout to allow focus to move to popover content
       this._clearHoverTimeout();
       this._hoverTimeout = window.setTimeout(() => {
-        this.hide();
+        const nextFocus =
+          (event.relatedTarget as Element | null) || this._getActiveElement();
+        const isInTrigger = Boolean(
+          nextFocus &&
+          this.triggerElement &&
+          (this.triggerElement === nextFocus ||
+            this.triggerElement.contains(nextFocus)),
+        );
+        const isInPopover = Boolean(
+          nextFocus &&
+          (this.popoverElement?.contains(nextFocus) ||
+            this.contains(nextFocus)),
+        );
+        if (!isInTrigger && !isInPopover) {
+          this.hide();
+        }
       }, 100);
     }
   };
@@ -629,6 +646,13 @@ export class Popover extends LitElement implements PopoverProps {
     }
   }
 
+  private _cleanupPositioning() {
+    if (this._cleanup) {
+      this._cleanup();
+      this._cleanup = undefined;
+    }
+  }
+
   private _startPositioning() {
     const popoverElement = this.popoverElement;
     if (!popoverElement) return;
@@ -641,11 +665,6 @@ export class Popover extends LitElement implements PopoverProps {
     this._cleanup = autoUpdate(triggerElement, popoverElement, () => {
       this._updatePosition();
     });
-  }
-
-  private _cleanupPositioning() {
-    this._cleanup?.();
-    this._cleanup = undefined;
   }
 
   private async _updatePosition() {
@@ -846,40 +865,40 @@ export class Popover extends LitElement implements PopoverProps {
         part="ag-popover"
         role="dialog"
         aria-modal="false"
-        aria-labelledby=${this._hasTitleSlot ? "popover-title" : undefined}
-        aria-label=${!this._hasTitleSlot ? "Popover" : undefined}
+        aria-labelledby=${this._hasHeader && this._hasTitleSlot
+          ? "popover-title"
+          : undefined}
+        aria-label=${!(this._hasHeader && this._hasTitleSlot)
+          ? "Popover"
+          : undefined}
         ?data-show=${this._open}
       >
         ${this._hasHeader
           ? html`
-              <header part="ag-popover-header" class="popover-header">
+              <div class="popover-header" part="ag-popover-header">
                 ${this._hasTitleSlot
-                  ? html`
-                      <h3 id="popover-title" class="popover-title">
-                        <slot
-                          name="title"
-                          @slotchange=${this._updateSlotStates}
-                        ></slot>
-                      </h3>
-                    `
+                  ? html`<h3 id="popover-title" class="popover-title">
+                      <slot
+                        name="title"
+                        @slotchange=${this._updateSlotStates}
+                      ></slot>
+                    </h3>`
                   : html`<div class="popover-title"></div>`}
                 ${this.showCloseButton
-                  ? html`
-                      <div class="popover-close-wrapper">
-                        <ag-close-button
-                          part="ag-popover-close"
-                          label=${this.closeLabel}
-                          @close-button-click=${this._handleCloseButtonClick}
-                        ></ag-close-button>
-                      </div>
-                    `
+                  ? html`<div class="popover-close-wrapper">
+                      <ag-close-button
+                        part="ag-popover-close"
+                        label=${this.closeLabel}
+                        @close-button-click=${this._handleCloseButtonClick}
+                      ></ag-close-button>
+                    </div>`
                   : ""}
-              </header>
+              </div>
             `
           : ""}
         ${this._hasContentSlot
           ? html`
-              <div part="ag-popover-body" class="popover-body">
+              <div class="popover-body" part="ag-popover-body">
                 <slot
                   name="content"
                   @slotchange=${this._updateSlotStates}
