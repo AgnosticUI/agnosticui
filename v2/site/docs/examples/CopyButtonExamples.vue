@@ -1,4 +1,3 @@
-```vue
 <template>
   <section>
     <div class="mbe4">
@@ -7,7 +6,7 @@
 
     <div class="stacked-mobile mbe4">
       <VueCopyButton
-        text="https://agnosticui.com"
+        text="https://www.agnosticui.com/components/copybutton"
         label="Copy URL"
       />
     </div>
@@ -56,8 +55,19 @@
           </svg>
         </template>
       </VueCopyButton>
-    </div>
 
+      <VueCopyButton
+        text="Lucide Icons Example"
+        label="Lucide Projected Icons"
+      >
+        <template #icon-copy>
+          <Clipboard />
+        </template>
+        <template #icon-copied>
+          <Check />
+        </template>
+      </VueCopyButton>
+    </div>
     <div class="mbe4">
       <h2>Sizes & Variants</h2>
     </div>
@@ -158,7 +168,7 @@ export default {
   },
   data() {
     return {
-      inputValue: "https://agnosticui.com/components/copybutton",
+      inputValue: "https://www.agnosticui.com/components/copybutton",
     };
   },
 };

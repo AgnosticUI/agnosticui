@@ -30,6 +30,7 @@
     >
       <slot name="icon-error" />
     </span>
+    <slot />
   </ag-copy-button>
 </template>
 
