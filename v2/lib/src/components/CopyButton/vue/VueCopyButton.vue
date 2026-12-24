@@ -15,21 +15,25 @@
     <span
       v-if="$slots['icon-copy']"
       slot="icon-copy"
+      class="ag-vue-copy-icon-slot"
     >
       <slot name="icon-copy" />
     </span>
     <span
       v-if="$slots['icon-copied']"
       slot="icon-copied"
+      class="ag-vue-copy-icon-slot"
     >
       <slot name="icon-copied" />
     </span>
     <span
       v-if="$slots['icon-error']"
       slot="icon-error"
+      class="ag-vue-copy-icon-slot"
     >
       <slot name="icon-error" />
     </span>
+    <slot />
   </ag-copy-button>
 </template>
 
@@ -73,3 +77,20 @@ defineEmits<{
 
 const agComponent = ref<InstanceType<typeof AgCopyButton> | null>(null);
 </script>
+<style scoped>
+.ag-vue-copy-icon-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+}
+
+.ag-vue-copy-icon-slot :slotted(svg) {
+  width: 1em;
+  height: 1em;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  display: block;
+}
+</style>

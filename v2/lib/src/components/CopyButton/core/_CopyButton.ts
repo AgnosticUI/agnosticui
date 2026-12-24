@@ -82,6 +82,7 @@ export class AgCopyButton extends LitElement implements CopyButtonProps {
     /* Ensure slotted SVGs and fallback svgs size consistently to the IconButton's em-based icon box
        Use 1em so icons scale with the IconButton font-size and avoid layout shifts during cross-fade */
     .ag-icon-slot::slotted(svg),
+    .ag-icon-slot::slotted(span),
     .ag-icon-slot svg {
       width: 1em;
       height: 1em;

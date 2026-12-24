@@ -1,38 +1,40 @@
-# Session Continuity & Roadmap — `@rlevin/uirig` Dogfooding (`v2/lib`)
+Session Continuity & Roadmap — Vue 3 Named Template Slots (v2/lib & v2/site)
 
-- **Phase 1 Tracking Issue:** `AgnosticUI/agnosticui#528` (`https://github.com`, Closed)
-- **Merged Phase 1 PR:** `AgnosticUI/agnosticui#529` (`https://github.com`, Merged into `master` at `d6a0eab42`)
-- **Merged Phase 2 PR:** `AgnosticUI/agnosticui#530` (`https://github.com`, Merged into `master` at `f3c87d06b`)
-- **Active Branch:** `feat/uirig-phase3`
-- **Governing PRD:** `v2/lib/docs/uirig-dogfooding-prd.md`
-- **Last Checkpoint:** November 25, 2026 — **Completed Phase 3 (`Decorative & *Fx Variants`) `--dist` audit across all 32 remaining components (`57` total registry templates, `0` upstream bugs), fixed `CopyButton`, `EmptyState`, `Tag`, `Breadcrumb`, and `Divider` defects, and verified in `--dist`.**
+• Tracking Issue: AgnosticUI/agnosticui#542 (Open)
+• Completed Predecessors:
+	• AgnosticUI/agnosticui#540 & #541 (a1d9c4d — VuePopover reference implementation)
+	• Phase 1 PR (fix/542-vue-copy-button-named-slots — VueCopyButton pilot)
+• Active Branch: fix/542-vue-copy-button-named-slots (next branch: fix/542-vue-tag-named-slots)
+• Last Checkpoint: December 24, 2026 — Completed Phase 1 (VueCopyButton): added <slot /> legacy fallback, added .ag-icon-slot::slotted(span) sizing in _CopyButton.ts, added VueCopyButton.spec.ts, updated copybutton.md and CopyButtonExamples.vue, and verified via VitePress HITL click-check.
 
----
+Status Legend
 
-## Status Legend
-- ✅ **Completed** — Verified, audited, patched, and verified in `dist`
-- 🎯 **In Focus / Active** — Immediate next step
-- 🔜 **Next on Deck** — Immediate follow-up phase
-- 📥 **Backlog / Upcoming** — Deferred / conditional phase
+• ✅ Completed — Unit-tested, documented, HITL verified in VitePress, and ready/merged
+• 🎯 In Focus / Active — Immediate next step (PR #2 of #542)
+• 🔜 Next on Deck — Queued single-component PRs
+• 📥 Backlog / Upcoming — Remaining PRs (VueSidebar intentionally deprioritized to last)
 
----
+Multi-Phase Rollout Status (1 PR per Component / Family)
 
-## Multi-Phase Rollout Status (Aligned with PRD Section 3.1)
+1. Phase 0: VuePopover Reference — ✅ Completed (#541 / a1d9c4d): Guarded trigger, title, content wrappers with v-if="$slots.<name>", kept <slot /> fallback, resolved core ARIA/focus when wrapped, and added specs + docs.
+2. Phase 1: VueCopyButton Pilot — ✅ Completed (fix/542-vue-copy-button-named-slots): Added <slot /> fallback, added .ag-icon-slot::slotted(span) sizing in _CopyButton.ts, created VueCopyButton.spec.ts, and updated copybutton.md + CopyButtonExamples.vue.
+3. Phase 2: Broken Bare-Slot Tags (VueTag & VueTagFx) — 🎯 In Focus / Active (fix/542-vue-tag-named-slots): Replace bare <slot name="close" /> in both wrappers with v-if="$slots.close" + slot="close", audit _Tag.ts close slot styling/ARIA when wrapped in <span>, add specs, and update docs/examples.
+4. Phase 3: Unguarded & Invalid <slot slot="..."> Wrappers — 🔜 Next on Deck (4 separate PRs): VueHeader (logo), VueCollapsible (summary), VueImage (placeholder, error), and VueCard (media, header, footer).
+5. Phase 4: Audit & Spec Pass (VueInput, TimelineItem, VueMenu, VueContentPagination) — 📥 Backlog / Upcoming (4 separate PRs): Verify named slot projection, add missing <slot /> fallbacks, locate VueContentPagination, and add Vitest specs + VitePress examples.
+6. Phase 5: VueSidebar Navigation — 📥 Backlog / Upcoming (Final PR — Deprioritized): Fix 6 bare slots (ag-header, ag-header-start, ag-header-end, ag-header-toggle, ag-toggle-icon, ag-footer), audit _Sidebar.ts slot queries, and run responsive HITL check.
 
-| Rollout Phase | Status | Scope & Targets | Milestone & Evidence |
-| :--- | :--- | :--- | :--- |
-| **Phase 1 (MVP v1): FACE & Core Form Controls** | ✅ **Completed** *(PR `#529`)* | `14` components (`12` registry templates): `Button`, `IconButton`, `Input`, `Checkbox`, `Radio`, `Select`, `Combobox`, `Slider`, `Toggle`, `Fieldset`, `SelectionButton`, `SelectionButtonGroup`, `SelectionCard`, `SelectionCardGroup` | Audited across `light`/`dark` themes and `mobile`/`desktop` viewports; shipped WCAG 2.5.8 target size fixes (`Combobox`, `Slider`) and `+30%` text-expansion overflow fixes (`Select`, `Combobox`), verified via `--dist` and `v2/site` manual sanity check. |
-| **Gate 1: Quantitative ROI & Post-Mortem** | ✅ **Completed** *(GO)* | Evaluates Phase 1 metrics against PRD Section 3.2 thresholds | **GO:** `4` confirmed defects fixed, `< 45s` incremental CI overhead (`~10.6s/component`), `100%` auditable coverage. |
-| **Upgrade `@rlevin/uirig` to `^0.4.2` & Phase 2: Layout, Feedback, & Navigation** | ✅ **Completed** *(PR `#530`)* | Upstream `https://github.com`–`60` + `13` v2 components (`Card`, `Alert`, `Badge`, `Dialog`, `Drawer`, `Tabs`, `Menu`, `Popover`, `Tooltip`, `Toast`, `Header`, `Sidebar`, `Pagination`) | Upgraded `@rlevin/uirig@^0.4.2` (`playwright@1.64.1 deduped`), scoped runner to `#uirig-stage`, shipped `Badge`, `Pagination`, and `Sidebar` fixes, updated Linux Docker visual baselines, and merged PR `#530`. |
-| **Phase 3: Remaining Catalog & `*Fx` Variants** | ✅ **Completed** *(Branch `feat/uirig-phase3`)* | `32` components (`27` existing + `5` new templates: `AspectRatio`, `Loader`, `ScrollToButton`, `Spinner`, `TooltipFx` = `57` total templates): `Accordion`, `AspectRatio`, `Avatar`, `AvatarFx`, `BadgeFx`, `Breadcrumb`, `ButtonFx`, `Collapsible`, `CopyButton`, `Divider`, `EmptyState`, `Flex`, `Icon`, `IconButtonFx`, `Image`, `IntlFormatter`, `Kbd`, `Link`, `Loader`, `Mark`, `MessageBubble`, `Progress`, `ProgressRing`, `Rating`, `ScrollProgress`, `ScrollToButton`, `SkeletonLoader`, `Spinner`, `Tag`, `TagFx`, `Timeline`, `TooltipFx` | Audited all `32` components in `--dist` (`0` upstream bugs); shipped fixes for `CopyButton` (`visibility: hidden` on inactive slots), `EmptyState` (`--ag-space-6` WCAG 2.5.8 target size on fallback button), `Tag` (`--ag-space-6` target size on `.tag-remove-button`), `Breadcrumb` (removing `white-space: nowrap`), and `Divider` (`white-space: normal` on vertical divider content), re-verified via `--dist`. |
-| **Step 8 HITL & Phase 3 PR Merge (`feat/uirig-phase3`)** | 🎯 **In Focus / Active** | Mandatory `v2/site` tarball sanity check across `light`/`dark` themes and `desktop`/`mobile` viewports before merging PR | Run `npm pack` in `v2/lib`, install tarball into `v2/site`, verify audited Phase 3 components (`CopyButton`, `EmptyState`, `Tag`, `Breadcrumb`, `Divider`, etc.) across `light`/`dark` themes and `desktop`/`mobile` viewports, and confirm CI checks pass before merging PR. |
+Standard Per-PR Methodical Checklist
 
----
+1. Branch & Inspect: Cut fix/542-<component>-named-slots from master; inspect Vue<Component>.vue, core _<Component>.ts (querySelector, assignedElements, ::slotted(...)), existing .spec.ts, and v2/site/docs/components/<component>.md.
+2. TDD Loop (TEST -> RED -> IMPL -> GREEN): Verify legacy slot="..." fallback, test <template #<slotname>> projection, verify core DOM/CSS behavior when slotted elements are wrapped, and ensure eslint (/* eslint-disable-line vue/no-deprecated-slot-attribute */), typecheck, and test pass.
+3. Docs & Live VitePress Example: Update v2/site/docs/components/<component>.md and v2/site/docs/examples/<Component>Examples.vue to demonstrate <template #[slotname]>.
+4. Mandatory HITL Spot Check: Run pnpm --filter agnosticui-core build and pnpm --filter agnosticui-website docs:dev, then verify rendering and interactions across light and dark modes before opening the PR.
 
-## Copy-Pasteable Prompt for Next Session
+Copy-Pasteable Prompt for Next Session
 
-> Read `v2/lib/docs/NEXT_PROMPT.md` and `v2/lib/docs/uirig-dogfooding-prd.md` first.
-> All `57` visual components in `v2/lib` are now covered in `COMPONENT_REGISTRY` and audited across Phases 1 (`#529`), 2 (`#530`), and 3 (`feat/uirig-phase3`).
-> **Immediate Next Step (Mandatory Step 8 Verification Before Merge):**
-> 1. Run `npm pack` in `v2/lib`, install the tarball into `v2/site`, and manually verify the audited Phase 3 components (`CopyButton`, `EmptyState`, `Tag`, `Breadcrumb`, `Divider`, etc.) across both `light` and `dark` themes and `desktop` and `mobile` viewports.
-> 2. Confirm all GitHub Actions CI checks (`visual-regression.yml`, unit tests, build) are green on the Phase 3 PR (`feat/uirig-phase3` -> `master`), update any Linux Docker visual baselines if needed, and merge the PR.
+Read v2/lib/docs/NEXT_PROMPT.md first.
+Phase 0 (VuePopover, #541) and Phase 1 (VueCopyButton) are complete. We are now starting Phase 2 of Issue #542: VueTag and VueTagFx (close slot).
+Immediate Next Step:
+1. Ensure fix/542-vue-copy-button-named-slots is merged and cut fix/542-vue-tag-named-slots from master.
+2. Inspect VueTag.vue, VueTagFx.vue, _Tag.ts, _TagFx.ts, and v2/site/docs/components/tag.md.
+3. Run TDD (TEST -> RED -> IMPL -> GREEN) for <template #close> and legacy slot="close" in VueTag.spec.ts and VueTagFx.spec.ts, update docs/examples, and pause for my HITL verification (pnpm --filter agnosticui-core build and pnpm --filter agnosticui-website docs:dev).

@@ -88,6 +88,24 @@ The CLI copies source code directly into your project, giving you full visibilit
       text="Event handling example"
       label="Copy with event"
     />
+
+    <!-- Custom icons using Vue 3 named template slots -->
+    <VueCopyButton
+      text="Custom icons example"
+      label="Copy with custom icons"
+    >
+      <template #icon-copy>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+      </template>
+      <template #icon-copied>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </template>
+    </VueCopyButton>
   </section>
 </template>
 
@@ -106,7 +124,6 @@ export default {
 </script>
 ```
 :::
-
 ::: details React
 ```tsx
 import React from 'react';
@@ -141,13 +158,13 @@ The CopyButton allows you to provide custom SVG icons for both the copy and copi
   text="Both icons customized"
   label="Copy with custom icons"
 >
-  <svg slot="icon-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+  <svg slot="icon-copy" xmlns="http://w3.org" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
     <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1z" />
     <rect x="8" y="5" width="11" height="14" rx="2" ry="2" stroke="currentColor" fill="none" />
     <path d="M8 7h8" stroke="currentColor" />
   </svg>
 
-  <svg slot="icon-copied" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="#16A34A" stroke="none">
+  <svg slot="icon-copied" xmlns="http://w3.org" viewBox="0 0 24 24" width="20" height="20" fill="#16A34A" stroke="none">
     <circle cx="12" cy="12" r="10" />
     <path d="M9 12.5l2 2 4-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
@@ -160,20 +177,20 @@ You can use any SVG icon library with the custom icon slots:
 
 ```html
 <ag-copy-button text="Heroicons example" label="Copy">
-  <svg slot="icon-copy" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <svg slot="icon-copy" xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
   </svg>
-  <svg slot="icon-copied" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <svg slot="icon-copied" xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
   </svg>
 </ag-copy-button>
 
 <ag-copy-button text="Feather Icons example" label="Copy">
-  <svg slot="icon-copy" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <svg slot="icon-copy" xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
   </svg>
-  <svg slot="icon-copied" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <svg slot="icon-copied" xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
     <polyline points="22 4 12 14.01 9 11.01"></polyline>
   </svg>
@@ -187,18 +204,21 @@ You can use any SVG icon library with the custom icon slots:
 | `text` | `string` | `''` | **Required**. The text to copy to the clipboard. |
 | `label` | `string` | `'Copy to clipboard'` | Accessible label for the button (aria-label). Announced by screen readers. |
 | `successLabel` | `string` | `'Copied!'` | Label to show when the text has been successfully copied. |
+| `errorLabel` | `string` | `'Copy failed'` | Label to show when copying to the clipboard fails. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Size of the button. Controls button dimensions and icon size. |
 | `variant` | `'primary' \| 'secondary' \| 'success' \| 'warning' \| 'danger' \| 'ghost' \| 'monochrome'` | `'ghost'` | Visual style variant. Inherits from IconButton styling. |
 
 ## Slots
 
+In Vue, you can use either Vue 3 named `<template #slotname>` slots or direct `slot="slotname"` attributes:
+
 | Slot | Description |
 |------|-------------|
 | `icon-copy` | Custom SVG icon for the default copy state. Falls back to a copy icon if not provided. |
 | `icon-copied` | Custom SVG icon for the success/copied state. Falls back to checkmark icon if not provided. |
+| `icon-error` | Custom SVG icon for the error state. Falls back to an error icon if not provided. |
 
 > **Note:** If you provide custom icons, you must supply *both* the `icon-copy` and `icon-copied` slots together. Providing only one will throw a runtime error.
-
 ## Events
 
 | Event | Detail | Description |
@@ -319,10 +339,10 @@ Make sharing links easier:
       id="share-url"
       type="text"
       readonly
-      value="https://agnosticui.com/components/copybutton"
+      value="https://agnosticui.com"
     />
     <ag-copy-button
-      text="https://agnosticui.com/components/copybutton"
+      text="https://agnosticui.com"
       label="Copy share link"
       success-label="Link copied!"
       variant="primary"
