@@ -128,5 +128,31 @@ describe("VueCopyButton", () => {
     expect(styleText).toContain("::slotted(span)");
     wrapper.unmount();
   });
+  it("wraps named slot icons in .ag-vue-copy-icon-slot for nested SVG sizing and centering", async () => {
+    const Wrapper = defineComponent({
+      components: { VueCopyButton },
+      template: `
+        <VueCopyButton text="Size check" size="xs">
+          <template #icon-copy>
+            <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" /></svg>
+          </template>
+          <template #icon-copied>
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg>
+          </template>
+        </VueCopyButton>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const copyWrapper = wrapper.find('[slot="icon-copy"]');
+    const copiedWrapper = wrapper.find('[slot="icon-copied"]');
+    expect(copyWrapper.classes()).toContain("ag-vue-copy-icon-slot");
+    expect(copiedWrapper.classes()).toContain("ag-vue-copy-icon-slot");
+    expect(copyWrapper.find("svg").exists()).toBe(true);
+    expect(copiedWrapper.find("svg").exists()).toBe(true);
+    wrapper.unmount();
+  });
 
 });
