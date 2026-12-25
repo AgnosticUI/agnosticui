@@ -6,7 +6,7 @@ interface Props {
   markerAriaLabel?: string;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   markerAriaLabel: undefined,
 });
 </script>
@@ -16,20 +16,24 @@ const props = withDefaults(defineProps<Props>(), {
     <span
       v-if="$slots['ag-start']"
       slot="ag-start"
-    >
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="ag-start"></slot>
     </span>
     <span
       v-if="$slots['ag-marker']"
       slot="ag-marker"
-    >
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="ag-marker"></slot>
     </span>
     <span
       v-if="$slots['ag-end']"
       slot="ag-end"
-    >
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="ag-end"></slot>
     </span>
+    <slot />
   </ag-timeline-item>
 </template>

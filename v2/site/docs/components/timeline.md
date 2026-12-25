@@ -293,6 +293,8 @@ export default function TimelineExamples() {
 
 ### AgTimelineItem
 
+In Vue, you can use either Vue 3 named `<template #slotname>` slots or direct `slot="slotname"` attributes:
+
 | Slot | Description |
 | --------- | ----------------------------------------------------------- |
 | `ag-start` | Content positioned at the start (e.g., date, time, label) |
