@@ -1,5 +1,6 @@
 <template>
   <ag-input
+    ref="agInputRef"
     :name="name"
     .value="value"
     .labelHidden="labelHidden"
@@ -33,19 +34,29 @@
     v-bind="$attrs"
   >
     <template v-if="$slots['addon-left']">
-      <span slot="addon-left">
+      <span
+        ref="leftAddonRef"
+        slot="addon-left"
+        style="display: contents;"
+      ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
         <slot name="addon-left"></slot>
       </span>
     </template>
     <template v-if="$slots['addon-right']">
-      <span slot="addon-right">
+      <span
+        ref="rightAddonRef"
+        slot="addon-right"
+        style="display: contents;"
+      ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
         <slot name="addon-right"></slot>
       </span>
     </template>
+    <slot />
   </ag-input>
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted, onUpdated, ref } from "vue";
 import type { InputProps } from "../core/Input";
 import "../core/Input"; // Registers the ag-input web component
 
@@ -94,6 +105,54 @@ const emit = defineEmits<{
   blur: [event: FocusEvent];
   "update:value": [value: string];
 }>();
+
+const agInputRef = ref<HTMLElement | null>(null);
+const leftAddonRef = ref<HTMLElement | null>(null);
+const rightAddonRef = ref<HTMLElement | null>(null);
+let slotObserver: MutationObserver | null = null;
+
+const syncAddonSlotState = () => {
+  const shadowRoot = agInputRef.value?.shadowRoot;
+  if (!shadowRoot) return;
+  (["addon-left", "addon-right"] as const).forEach((name) => {
+    const slotEl = shadowRoot.querySelector(`slot[name="${name}"]`);
+    slotEl?.dispatchEvent(new Event("slotchange"));
+  });
+};
+
+const observeAddonChildren = () => {
+  slotObserver?.disconnect();
+  slotObserver = new MutationObserver(() => {
+    syncAddonSlotState();
+  });
+  const host = agInputRef.value;
+  if (!host) return;
+  host
+    .querySelectorAll('[slot="addon-left"], [slot="addon-right"]')
+    .forEach((el) => {
+      slotObserver?.observe(el, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+    });
+};
+
+onMounted(async () => {
+  await customElements.whenDefined("ag-input");
+  syncAddonSlotState();
+  observeAddonChildren();
+});
+
+onUpdated(() => {
+  syncAddonSlotState();
+  observeAddonChildren();
+});
+
+onUnmounted(() => {
+  slotObserver?.disconnect();
+  slotObserver = null;
+});
 
 // Event handlers - native events emit full event object
 const handleClick = (event: MouseEvent) => {
