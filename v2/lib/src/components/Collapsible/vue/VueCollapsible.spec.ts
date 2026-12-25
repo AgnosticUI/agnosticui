@@ -105,4 +105,43 @@ describe("VueCollapsible", () => {
     );
     wrapper.unmount();
   });
+
+  it("forwards Vue named #indicator slot to ag-collapsible shadow indicator outlet", async () => {
+    const Wrapper = defineComponent({
+      components: { VueCollapsible },
+      template: `
+        <VueCollapsible>
+          <template #summary>
+            <span>Summary</span>
+          </template>
+          <template #indicator>
+            <span data-testid="custom-indicator">+</span>
+          </template>
+          <p>Body</p>
+        </VueCollapsible>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agCollapsible = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agCollapsible.updateComplete;
+
+    const indicatorWrapper = agCollapsible.querySelector('[slot="indicator"]');
+    expect(indicatorWrapper).not.toBeNull();
+    expect(indicatorWrapper?.textContent).toContain("+");
+
+    const indicatorOutlet = agCollapsible.shadowRoot?.querySelector(
+      'slot[name="indicator"]',
+    );
+    expect(indicatorOutlet).toBeTruthy();
+    expect((indicatorOutlet as HTMLSlotElement).assignedElements()).toContain(
+      indicatorWrapper,
+    );
+    wrapper.unmount();
+  });
+
 });

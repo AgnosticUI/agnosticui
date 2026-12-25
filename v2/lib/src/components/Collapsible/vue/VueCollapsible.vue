@@ -17,6 +17,13 @@
     ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="summary"></slot>
     </span>
+    <span
+      v-if="$slots.indicator"
+      slot="indicator"
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
+      <slot name="indicator"></slot>
+    </span>
     <slot />
   </ag-collapsible>
 </template>
