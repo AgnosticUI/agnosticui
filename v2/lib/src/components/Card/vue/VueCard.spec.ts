@@ -145,4 +145,86 @@ describe("VueCard", () => {
     expect(agCard.variant).toBe("success");
     wrapper.unmount();
   });
+  it("applies default media styles to img/video inside #media template slot", async () => {
+    const Wrapper = defineComponent({
+      components: { VueCard },
+      template: `
+        <VueCard :has-media="true">
+          <template #media>
+            <img src="https://example.com" alt="Hero" />
+          </template>
+          <p>Body</p>
+        </VueCard>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agCard = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agCard.updateComplete;
+
+    const img = agCard.querySelector('[slot="media"] img') as HTMLImageElement;
+    expect(img).not.toBeNull();
+    expect(img.style.display).toBe("block");
+    expect(img.style.width).toBe("100%");
+    expect(img.style.height).toBe("auto");
+    expect(img.style.objectFit).toBe("cover");
+    wrapper.unmount();
+  });
+
+  it("recomputes header and footer visibility when children inside #header/#footer change dynamically", async () => {
+    const Wrapper = defineComponent({
+      components: { VueCard },
+      data() {
+        return {
+          showHeader: false,
+          showFooter: true,
+        };
+      },
+      template: `
+        <VueCard>
+          <template #header>
+            <h3 v-if="showHeader">Dynamic Header</h3>
+          </template>
+          <p>Body</p>
+          <template #footer>
+            <button v-if="showFooter" type="button">Dynamic Footer</button>
+          </template>
+        </VueCard>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agCard = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agCard.updateComplete;
+
+    expect(
+      agCard.shadowRoot?.querySelector(".card-header")?.classList.contains("empty"),
+    ).toBe(true);
+    expect(
+      agCard.shadowRoot?.querySelector(".card-footer")?.classList.contains("empty"),
+    ).toBe(false);
+
+    wrapper.vm.showHeader = true;
+    wrapper.vm.showFooter = false;
+    await nextTick();
+    await new Promise((r) => setTimeout(r, 0));
+    await agCard.updateComplete;
+
+    expect(
+      agCard.shadowRoot?.querySelector(".card-header")?.classList.contains("empty"),
+    ).toBe(false);
+    expect(
+      agCard.shadowRoot?.querySelector(".card-footer")?.classList.contains("empty"),
+    ).toBe(true);
+    wrapper.unmount();
+  });
+
 });
