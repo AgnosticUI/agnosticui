@@ -63,7 +63,7 @@ const ensureMediaDefaultStyles = () => {
   const style = document.createElement("style");
   style.setAttribute(MEDIA_STYLE_ATTR, "");
   style.textContent = `
-    :where(.ag-vue-card-media-slot) > :where(img, video) {
+    :where(.ag-vue-card-media-slot) :where(img, video) {
       display: block;
       width: 100%;
       height: auto;

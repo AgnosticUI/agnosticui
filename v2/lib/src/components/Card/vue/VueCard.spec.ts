@@ -146,13 +146,15 @@ describe("VueCard", () => {
     wrapper.unmount();
   });
 
-  it("provides overridable zero-specificity default media styles for img/video inside #media template slot", async () => {
+  it("provides overridable zero-specificity default media styles for direct and nested img/video inside #media template slot", async () => {
     const Wrapper = defineComponent({
       components: { VueCard },
       template: `
         <VueCard :has-media="true">
           <template #media>
-            <img src="https://example.com" alt="Hero" />
+            <div class="media-container">
+              <img src="https://example.com" alt="Hero" />
+            </div>
           </template>
           <p>Body</p>
         </VueCard>
@@ -171,16 +173,21 @@ describe("VueCard", () => {
     expect(mediaWrapper).not.toBeNull();
     expect(mediaWrapper.classList.contains("ag-vue-card-media-slot")).toBe(true);
 
-    const img = mediaWrapper.querySelector("img") as HTMLImageElement;
+    const img = mediaWrapper.querySelector(".media-container img") as HTMLImageElement;
     expect(img).not.toBeNull();
     expect(img.getAttribute("style")).toBeNull();
 
     const styleEl = document.head.querySelector("style[data-ag-vue-card-media]");
     expect(styleEl).not.toBeNull();
     expect(styleEl?.textContent).toContain(
-      ":where(.ag-vue-card-media-slot) > :where(img, video)",
+      ":where(.ag-vue-card-media-slot) :where(img, video)",
     );
-    expect(styleEl?.textContent).toContain("object-fit: cover");
+
+    const computed = window.getComputedStyle(img);
+    expect(computed.display).toBe("block");
+    expect(computed.width).toBe("100%");
+    expect(computed.height).toBe("auto");
+    expect(computed.objectFit).toBe("cover");
     wrapper.unmount();
   });
 
