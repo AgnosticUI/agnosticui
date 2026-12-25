@@ -560,6 +560,7 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
   private _mainContentRef?: HTMLElement;
   private _toggleIconObserver: MutationObserver | null = null;
   private _themeObserver: MutationObserver | null = null;
+  private _colorSchemeMedia: MediaQueryList | null = null;
 
   /**
    * Checks if the current viewport width is below the mobile breakpoint.
@@ -629,10 +630,7 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
   override disconnectedCallback() {
     super.disconnectedCallback();
     document.removeEventListener('keydown', this._handleKeydown);
-    this._toggleIconObserver?.disconnect();
-    this._toggleIconObserver = null;
-    this._themeObserver?.disconnect();
-    this._themeObserver = null;
+    this._cleanupToggleIconObservers();
   }
 
   override willUpdate(changedProperties: PropertyValues) {
@@ -659,6 +657,17 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
     super.updated(changedProperties);
     if (changedProperties.has('showHeaderToggle') && this.showHeaderToggle) {
       this._syncHeaderToggleIcon();
+    }
+  }
+
+  private _cleanupToggleIconObservers() {
+    this._toggleIconObserver?.disconnect();
+    this._toggleIconObserver = null;
+    this._themeObserver?.disconnect();
+    this._themeObserver = null;
+    if (this._colorSchemeMedia) {
+      this._colorSchemeMedia.removeEventListener('change', this._syncHeaderToggleIcon);
+      this._colorSchemeMedia = null;
     }
   }
 
@@ -833,10 +842,7 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
 
   private _syncHeaderToggleIcon = () => {
     if (!this.isConnected) {
-      this._toggleIconObserver?.disconnect();
-      this._toggleIconObserver = null;
-      this._themeObserver?.disconnect();
-      this._themeObserver = null;
+      this._cleanupToggleIconObservers();
       return;
     }
 
@@ -845,8 +851,7 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
       (el) => !iconSlot?.contains(el),
     );
 
-    this._toggleIconObserver?.disconnect();
-    this._themeObserver?.disconnect();
+    this._cleanupToggleIconObservers();
     if (assigned.length > 0) {
       this._toggleIconObserver = new MutationObserver(() => {
         this._syncHeaderToggleIcon();
@@ -866,12 +871,21 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
           this._syncHeaderToggleIcon();
         }
       });
-      for (let node: Element | null = this; node; node = node.parentElement) {
+      let node: Element | null = this;
+      while (node) {
         this._themeObserver.observe(node, { attributes: true });
+        if (node.parentElement) {
+          node = node.parentElement;
+        } else {
+          const root = node.getRootNode();
+          node = root instanceof ShadowRoot ? root.host : null;
+        }
       }
-    } else {
-      this._toggleIconObserver = null;
-      this._themeObserver = null;
+
+      if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        this._colorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+        this._colorSchemeMedia.addEventListener('change', this._syncHeaderToggleIcon);
+      }
     }
 
     const headerToggleBtn = this.shadowRoot?.querySelector('.header-toggle-button');

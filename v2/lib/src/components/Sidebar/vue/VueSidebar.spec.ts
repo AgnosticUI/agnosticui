@@ -397,4 +397,109 @@ describe("VueSidebar", () => {
     wrapper.unmount();
   });
 
+  it("walks theme observation across enclosing ShadowRoot hosts", async () => {
+    const shadowHost = document.createElement("div");
+    shadowHost.setAttribute("data-theme", "light");
+    document.body.appendChild(shadowHost);
+    const shadowRoot = shadowHost.attachShadow({ mode: "open" });
+
+    const mountTarget = document.createElement("div");
+    shadowRoot.appendChild(mountTarget);
+
+    const Wrapper = defineComponent({
+      components: { VueSidebar },
+      template: `
+        <VueSidebar :show-mobile-toggle="true" :show-header-toggle="true">
+          <template #ag-toggle-icon>
+            <svg width="18" height="18" viewBox="0 0 18 18">
+              <path d="M3 9h12" />
+            </svg>
+          </template>
+          <nav>Nav</nav>
+        </VueSidebar>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: mountTarget });
+    await nextTick();
+
+    const agSidebar = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agSidebar.updateComplete;
+
+    const headerToggleBtn = agSidebar.shadowRoot?.querySelector(".header-toggle-button");
+    const firstClone = headerToggleBtn?.querySelector("[data-cloned-toggle-icon]");
+    expect(firstClone).not.toBeNull();
+
+    // Mutate data-theme on the enclosing ShadowRoot host
+    shadowHost.setAttribute("data-theme", "dark");
+    await nextTick();
+    await new Promise((r) => setTimeout(r, 20));
+
+    const secondClone = headerToggleBtn?.querySelector("[data-cloned-toggle-icon]");
+    expect(secondClone).not.toBeNull();
+    expect(secondClone).not.toBe(firstClone);
+
+    wrapper.unmount();
+    shadowHost.remove();
+  });
+
+  it("refreshes cloned header toggle icon when prefers-color-scheme media query changes", async () => {
+    const listeners = new Set<() => void>();
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = ((query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addEventListener: (_event: string, cb: () => void) => listeners.add(cb),
+        removeEventListener: (_event: string, cb: () => void) => listeners.delete(cb),
+        addListener: (cb: () => void) => listeners.add(cb),
+        removeListener: (cb: () => void) => listeners.delete(cb),
+        dispatchEvent: () => true,
+      }) as unknown as MediaQueryList) as typeof window.matchMedia;
+
+    try {
+      const Wrapper = defineComponent({
+        components: { VueSidebar },
+        template: `
+          <VueSidebar :show-mobile-toggle="true" :show-header-toggle="true">
+            <template #ag-toggle-icon>
+              <svg width="18" height="18" viewBox="0 0 18 18">
+                <path d="M3 9h12" />
+              </svg>
+            </template>
+            <nav>Nav</nav>
+          </VueSidebar>
+        `,
+      });
+
+      const wrapper = mount(Wrapper, { attachTo: document.body });
+      await nextTick();
+
+      const agSidebar = wrapper.element as HTMLElement & {
+        updateComplete?: Promise<boolean>;
+      };
+      await agSidebar.updateComplete;
+
+      const headerToggleBtn = agSidebar.shadowRoot?.querySelector(".header-toggle-button");
+      const firstClone = headerToggleBtn?.querySelector("[data-cloned-toggle-icon]");
+      expect(firstClone).not.toBeNull();
+      expect(listeners.size).toBeGreaterThan(0);
+
+      [...listeners].forEach((cb) => cb());
+      await nextTick();
+
+      const secondClone = headerToggleBtn?.querySelector("[data-cloned-toggle-icon]");
+      expect(secondClone).not.toBeNull();
+      expect(secondClone).not.toBe(firstClone);
+
+      wrapper.unmount();
+      expect(listeners.size).toBe(0);
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
 });
