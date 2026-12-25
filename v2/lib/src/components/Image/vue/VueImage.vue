@@ -16,14 +16,20 @@
     @ag-error="handleError"
     v-bind="$attrs"
   >
-    <slot
-      name="placeholder"
+    <span
+      v-if="$slots.placeholder"
       slot="placeholder"
-    />
-    <slot
-      name="error"
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
+      <slot name="placeholder" />
+    </span>
+    <span
+      v-if="$slots.error"
       slot="error"
-    />
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
+      <slot name="error" />
+    </span>
     <slot />
   </ag-image>
 </template>

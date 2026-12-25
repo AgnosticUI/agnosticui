@@ -166,7 +166,6 @@ const reloadStyledImage = () => {
       class="reload-button"
     >Reload Image</button>
     <hr />
-
     <h2>Custom Placeholder Slot</h2>
     <p>Provide custom content to be displayed while the image is loading.</p>
     <VueImage
@@ -176,13 +175,12 @@ const reloadStyledImage = () => {
       :height="487"
       style="max-width: 100%; height: auto;"
     >
-      <div
-        slot="placeholder"
-        class="custom-placeholder"
-      >
-        <div class="placeholder-icon">📷</div>
-        <div>Loading beautiful scenery...</div>
-      </div>
+      <template #placeholder>
+        <div class="custom-placeholder">
+          <div class="placeholder-icon">📷</div>
+          <div>Loading beautiful scenery...</div>
+        </div>
+      </template>
     </VueImage>
     <button
       @click="reloadPlaceholderImage"
@@ -199,21 +197,20 @@ const reloadStyledImage = () => {
         aspectRatio="4/3"
         style="width: 100%;"
       >
-        <div
-          slot="error"
-          class="custom-error"
-        >
-          <div class="error-icon">
-            <VueIcon
-              size="64"
-              type="error"
-              :noFill="true"
-            >
-              <TriangleAlert />
-            </VueIcon>
+        <template #error>
+          <div class="custom-error">
+            <div class="error-icon">
+              <VueIcon
+                size="64"
+                type="error"
+                :noFill="true"
+              >
+                <TriangleAlert />
+              </VueIcon>
+            </div>
+            <h2 style="margin-top: 0;">Oops! The image could not be loaded.</h2>
           </div>
-          <h2 style="margin-top: 0;">Oops! The image could not be loaded.</h2>
-        </div>
+        </template>
       </VueImage>
     </div>
     <button
