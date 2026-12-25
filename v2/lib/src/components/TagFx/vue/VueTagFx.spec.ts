@@ -9,7 +9,7 @@ describe("VueTagFx", () => {
     await customElements.whenDefined("ag-tag-fx");
   });
 
-  it("forwards Vue named #close slot to ag-tag-fx", async () => {
+  it("forwards Vue named #close slot to ag-tag-fx shadow close outlet", async () => {
     const onClose = vi.fn();
     const Wrapper = defineComponent({
       components: { VueTagFx },
@@ -30,12 +30,20 @@ describe("VueTagFx", () => {
     await nextTick();
 
     const agTagFx = wrapper.element as HTMLElement;
-    const closeSlotWrapper = agTagFx.querySelector('[slot="close"]');
+    const closeSlotWrapper = agTagFx.querySelector('[slot="close"]') as HTMLElement | null;
     expect(closeSlotWrapper).not.toBeNull();
     expect(closeSlotWrapper?.classList.contains("ag-vue-tag-close-slot")).toBe(true);
+    expect(closeSlotWrapper?.style.padding).toBe("0px");
+    expect(closeSlotWrapper?.style.cursor).toBe("auto");
+
+    const closeOutlet = agTagFx.shadowRoot?.querySelector('slot[name="close"]');
+    expect(closeOutlet).not.toBeNull();
+    expect((closeOutlet as HTMLSlotElement).assignedElements()).toContain(closeSlotWrapper);
 
     const btn = closeSlotWrapper?.querySelector("button") as HTMLButtonElement;
     expect(btn).not.toBeNull();
+    expect(btn.style.padding).toBe("2px");
+    expect(btn.style.cursor).toBe("pointer");
     btn.click();
     expect(onClose).toHaveBeenCalledTimes(1);
   });
@@ -55,6 +63,11 @@ describe("VueTagFx", () => {
     await nextTick();
 
     const agTagFx = wrapper.element as HTMLElement;
-    expect(agTagFx.querySelector('[slot="close"]')?.textContent).toContain("✕");
+    const legacyButton = agTagFx.querySelector('button[slot="close"]');
+    expect(legacyButton?.textContent).toContain("✕");
+
+    const closeOutlet = agTagFx.shadowRoot?.querySelector('slot[name="close"]');
+    expect(closeOutlet).not.toBeNull();
+    expect((closeOutlet as HTMLSlotElement).assignedElements()).toContain(legacyButton);
   });
 });
