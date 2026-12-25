@@ -1,0 +1,73 @@
+import { describe, it, expect, beforeAll, vi } from "vitest";
+import { mount } from "@vue/test-utils";
+import { defineComponent, nextTick } from "vue";
+import VueTag from "./VueTag.vue";
+import "../core/Tag";
+
+describe("VueTag", () => {
+  beforeAll(async () => {
+    await customElements.whenDefined("ag-tag");
+  });
+
+  it("forwards Vue named #close slot to ag-tag shadow close outlet", async () => {
+    const onClose = vi.fn();
+    const Wrapper = defineComponent({
+      components: { VueTag },
+      setup() {
+        return { onClose };
+      },
+      template: `
+        <VueTag variant="success">
+          Active Task
+          <template #close>
+            <button type="button" aria-label="close" @click="onClose">✕</button>
+          </template>
+        </VueTag>
+      `,
+    });
+
+    const wrapper = mount(Wrapper);
+    await nextTick();
+
+    const agTag = wrapper.element as HTMLElement;
+    const closeSlotWrapper = agTag.querySelector('[slot="close"]') as HTMLElement | null;
+    expect(closeSlotWrapper).not.toBeNull();
+    expect(closeSlotWrapper?.classList.contains("ag-vue-tag-close-slot")).toBe(true);
+    expect(closeSlotWrapper?.style.padding).toBe("0px");
+    expect(closeSlotWrapper?.style.cursor).toBe("auto");
+
+    const closeOutlet = agTag.shadowRoot?.querySelector('slot[name="close"]');
+    expect(closeOutlet).not.toBeNull();
+    expect((closeOutlet as HTMLSlotElement).assignedElements()).toContain(closeSlotWrapper);
+
+    const btn = closeSlotWrapper?.querySelector("button") as HTMLButtonElement;
+    expect(btn).not.toBeNull();
+    expect(btn.style.padding).toBe("2px");
+    expect(btn.style.cursor).toBe("pointer");
+    btn.click();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('supports legacy slot="close" attribute', async () => {
+    const Wrapper = defineComponent({
+      components: { VueTag },
+      template: `
+        <VueTag variant="error">
+          Deletable
+          <button slot="close" type="button" aria-label="close">✕</button>
+        </VueTag>
+      `,
+    });
+
+    const wrapper = mount(Wrapper);
+    await nextTick();
+
+    const agTag = wrapper.element as HTMLElement;
+    const legacyButton = agTag.querySelector('button[slot="close"]');
+    expect(legacyButton?.textContent).toContain("✕");
+
+    const closeOutlet = agTag.shadowRoot?.querySelector('slot[name="close"]');
+    expect(closeOutlet).not.toBeNull();
+    expect((closeOutlet as HTMLSlotElement).assignedElements()).toContain(legacyButton);
+  });
+});

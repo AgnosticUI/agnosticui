@@ -13,12 +13,20 @@
     v-bind="$attrs"
   >
     <slot />
-    <slot name="close" />
+    <span
+      v-if="$slots.close"
+      ref="closeSlotRef"
+      slot="close"
+      class="ag-vue-tag-close-slot"
+      style="display: inline-flex; align-items: center; padding: 0; cursor: auto;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
+      <slot name="close" />
+    </span>
   </ag-tag-fx>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, onUpdated, ref } from "vue";
 import type { TagVariant, TagShape, TagRemoveEventDetail } from "../../Tag/core/Tag";
 import type { TagFx } from "../core/TagFx";
 import "../core/TagFx";
@@ -57,6 +65,33 @@ const emit = defineEmits<{
 }>();
 
 const agComponent = ref<InstanceType<typeof TagFx> | null>(null);
+const closeSlotRef = ref<HTMLElement | null>(null);
+
+const styleProjectedCloseControl = () => {
+  const wrapper = closeSlotRef.value;
+  if (!wrapper) return;
+  const button = wrapper.querySelector("button");
+  if (button) {
+    button.style.background = "transparent";
+    button.style.border = "none";
+    button.style.color = "inherit";
+    button.style.padding = "2px";
+    button.style.cursor = "pointer";
+    button.style.display = "inline-flex";
+    button.style.alignItems = "center";
+    button.style.font = "inherit";
+    button.style.lineHeight = "1";
+  }
+  const svg = wrapper.querySelector("svg");
+  if (svg) {
+    svg.style.width = "1em";
+    svg.style.height = "1em";
+    svg.style.display = "block";
+  }
+};
+
+onMounted(styleProjectedCloseControl);
+onUpdated(styleProjectedCloseControl);
 
 const handleRemove = (event: Event) => {
   const removeEvent = event as CustomEvent<TagRemoveEventDetail>;
