@@ -1,6 +1,5 @@
 <template>
   <ag-collapsible
-    ref="collapsibleRef"
     .open="open"
     .bordered="bordered"
     .shadow="shadow"
@@ -11,15 +10,25 @@
     .onToggle="internalOnToggle"
     v-bind="$attrs"
   >
-    <span slot="summary">
+    <span
+      v-if="$slots.summary"
+      slot="summary"
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="summary"></slot>
+    </span>
+    <span
+      v-if="$slots.indicator"
+      slot="indicator"
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
+      <slot name="indicator"></slot>
     </span>
     <slot />
   </ag-collapsible>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
 import type {
   CollapsibleProps,
   CollapsibleToggleEvent,
@@ -31,7 +40,7 @@ export interface VueCollapsibleProps
   extends Omit<CollapsibleProps, "onToggle"> {}
 
 // Define props with defaults
-const props = withDefaults(defineProps<VueCollapsibleProps>(), {
+withDefaults(defineProps<VueCollapsibleProps>(), {
   open: false,
   bordered: false,
   shadow: false,
@@ -47,14 +56,9 @@ const emit = defineEmits<{
   "update:open": [open: boolean];
 }>();
 
-// Template ref
-const collapsibleRef = ref<HTMLElement>();
-
 // Internal handler for onToggle prop
 const internalOnToggle = (event: CollapsibleToggleEvent) => {
   emit("toggle", event);
   emit("update:open", event.detail.open);
 };
-
-// No need for additional listeners since onToggle handles it
 </script>
