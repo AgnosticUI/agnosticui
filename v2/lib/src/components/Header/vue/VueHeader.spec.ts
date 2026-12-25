@@ -97,4 +97,36 @@ describe("VueHeader", () => {
     );
     wrapper.unmount();
   });
+    
+  it("reactively updates sticky and contentJustify properties on ag-header", async () => {
+    const wrapper = mount(VueHeader, {
+      attachTo: document.body,
+      props: {
+        sticky: false,
+        contentJustify: "between",
+      },
+    });
+    await nextTick();
+
+    const agHeader = wrapper.element as HTMLElement & {
+      sticky: boolean;
+      contentJustify: string;
+      updateComplete?: Promise<boolean>;
+    };
+    await agHeader.updateComplete;
+    expect(agHeader.sticky).toBe(false);
+    expect(agHeader.contentJustify).toBe("between");
+
+    await wrapper.setProps({
+      sticky: true,
+      contentJustify: "center",
+    });
+    await nextTick();
+    await agHeader.updateComplete;
+
+    expect(agHeader.sticky).toBe(true);
+    expect(agHeader.contentJustify).toBe("center");
+    wrapper.unmount();
+  });
+
 });
