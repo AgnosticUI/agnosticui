@@ -23,7 +23,6 @@ withDefaults(defineProps<Props>(), {
     <span
       v-if="$slots['ag-marker']"
       slot="ag-marker"
-      style="display: contents;"
     ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="ag-marker"></slot>
     </span>

@@ -29,11 +29,12 @@ describe("VueTimelineItem", () => {
     };
     await agItem.updateComplete;
 
-    const startWrapper = agItem.querySelector('[slot="ag-start"]');
-    const markerWrapper = agItem.querySelector('[slot="ag-marker"]');
-    const endWrapper = agItem.querySelector('[slot="ag-end"]');
+    const startWrapper = agItem.querySelector('[slot="ag-start"]') as HTMLElement;
+    const markerWrapper = agItem.querySelector('[slot="ag-marker"]') as HTMLElement;
+    const endWrapper = agItem.querySelector('[slot="ag-end"]') as HTMLElement;
     expect(startWrapper?.textContent).toContain("2026-01-01");
     expect(markerWrapper?.textContent).toContain("1");
+    expect(markerWrapper?.style.display).not.toBe("contents");
     expect(endWrapper?.textContent).toContain("Milestone reached");
 
     const startOutlet = agItem.shadowRoot?.querySelector('slot[name="ag-start"]');
