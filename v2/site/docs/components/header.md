@@ -207,6 +207,8 @@ export default function Example() {
 
 ## Slots
 
+In Vue, you can use either Vue 3 named `<template #logo>` slots or direct `slot="logo"` attributes:
+
 | Slot      | Description                                                               |
 | --------- | ------------------------------------------------------------------------- |
 | `logo`    | Content for the logo/brand area, typically a link with logo image or text |
