@@ -399,6 +399,8 @@ input.onFocus = (e) => console.log("focused");
 
 ## Slots
 
+In Vue, you can use either Vue 3 named `<template #slotname>` slots or direct `slot="slotname"` attributes:
+
 | Slot          | Description                                                                              |
 | ------------- | ---------------------------------------------------------------------------------------- |
 | `addon-left`  | Content to display on the left side of the input (automatically detected when provided)  |
