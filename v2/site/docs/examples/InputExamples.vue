@@ -295,6 +295,15 @@
           />
         </template>
       </VueInput>
+            <VueInput
+        v-model:value="addonBoth"
+        label="Legacy Direct Slot Attributes"
+        placeholder="100"
+        class="mbe2"
+      >
+        <span slot="addon-left">$</span>
+        <span slot="addon-right">USD</span>
+      </VueInput>
     </div>
 
     <div class="mbe4">
