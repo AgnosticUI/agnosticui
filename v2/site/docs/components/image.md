@@ -316,6 +316,30 @@ For deeper customization, the Image component exposes several CSS Parts that all
 }
 ```
 
+## Slots
+
+In Vue, you can use either Vue 3 named `<template #slotname>` slots or direct `slot="slotname"` attributes:
+
+```vue
+<VueImage src="..." alt="...">
+  <template #placeholder>
+    <div>Loading...</div>
+  </template>
+</VueImage>
+
+<VueImage src="broken-image.jpg" alt="...">
+  <template #error>
+    <div>Failed to load image</div>
+  </template>
+</VueImage>
+```
+
+| Slot          | Description                                                     |
+| ------------- | --------------------------------------------------------------- |
+| `placeholder` | Custom placeholder content displayed while the image is loading |
+| `error`       | Custom error content displayed if the image fails to load       |
+| (default)     | Optional caption or overlay content                             |
+
 ## Props
 
 | Prop          | Type                                                       | Default     | Description                                                                                 |
