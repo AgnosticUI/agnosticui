@@ -1,0 +1,139 @@
+import { describe, it, expect, beforeAll } from "vitest";
+import { mount } from "@vue/test-utils";
+import { defineComponent, nextTick } from "vue";
+import VueSidebar from "./VueSidebar.vue";
+import "../core/Sidebar";
+
+describe("VueSidebar", () => {
+  beforeAll(async () => {
+    await customElements.whenDefined("ag-sidebar");
+  });
+
+  it("forwards Vue named #ag-header-start, #ag-header-end, #ag-header-toggle, #ag-toggle-icon, and #ag-footer slots", async () => {
+    const Wrapper = defineComponent({
+      components: { VueSidebar },
+      template: `
+        <VueSidebar :show-mobile-toggle="true">
+          <template #ag-header-start><h2>App Title</h2></template>
+          <template #ag-header-end><button type="button">Settings</button></template>
+          <template #ag-header-toggle><button type="button">Collapse</button></template>
+          <template #ag-toggle-icon>
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 12h18" /></svg>
+          </template>
+          <nav>Main Nav</nav>
+          <template #ag-footer><span>© 2026</span></template>
+        </VueSidebar>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agSidebar = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agSidebar.updateComplete;
+
+    const startWrapper = agSidebar.querySelector('[slot="ag-header-start"]');
+    const endWrapper = agSidebar.querySelector('[slot="ag-header-end"]');
+    const headerToggleWrapper = agSidebar.querySelector('[slot="ag-header-toggle"]');
+    const toggleIconWrapper = agSidebar.querySelector('[slot="ag-toggle-icon"]');
+    const footerWrapper = agSidebar.querySelector('[slot="ag-footer"]');
+
+    expect(startWrapper?.textContent).toContain("App Title");
+    expect(endWrapper?.textContent).toContain("Settings");
+    expect(headerToggleWrapper?.textContent).toContain("Collapse");
+    expect(toggleIconWrapper?.querySelector("svg")).not.toBeNull();
+    expect(footerWrapper?.textContent).toContain("© 2026");
+
+    expect((agSidebar.shadowRoot?.querySelector('slot[name="ag-header-start"]') as HTMLSlotElement).assignedElements()).toContain(startWrapper);
+    expect((agSidebar.shadowRoot?.querySelector('slot[name="ag-header-end"]') as HTMLSlotElement).assignedElements()).toContain(endWrapper);
+    expect((agSidebar.shadowRoot?.querySelector('slot[name="ag-header-toggle"]') as HTMLSlotElement).assignedElements()).toContain(headerToggleWrapper);
+    expect((agSidebar.shadowRoot?.querySelector('slot[name="ag-toggle-icon"]') as HTMLSlotElement).assignedElements()).toContain(toggleIconWrapper);
+    expect((agSidebar.shadowRoot?.querySelector('slot[name="ag-footer"]') as HTMLSlotElement).assignedElements()).toContain(footerWrapper);
+    wrapper.unmount();
+  });
+
+  it("forwards Vue named #ag-header monolithic slot", async () => {
+    const Wrapper = defineComponent({
+      components: { VueSidebar },
+      template: `
+        <VueSidebar>
+          <template #ag-header><div>Custom Header</div></template>
+          <nav>Main Nav</nav>
+        </VueSidebar>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agSidebar = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agSidebar.updateComplete;
+
+    const headerWrapper = agSidebar.querySelector('[slot="ag-header"]');
+    expect(headerWrapper?.textContent).toContain("Custom Header");
+    expect((agSidebar.shadowRoot?.querySelector('slot[name="ag-header"]') as HTMLSlotElement).assignedElements()).toContain(headerWrapper);
+    wrapper.unmount();
+  });
+
+  it("does not render empty [slot='ag-*'] wrappers when named slots are omitted", async () => {
+    const Wrapper = defineComponent({
+      components: { VueSidebar },
+      template: `
+        <VueSidebar>
+          <nav>Only Nav</nav>
+        </VueSidebar>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agSidebar = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agSidebar.updateComplete;
+
+    expect(agSidebar.querySelector('[slot="ag-header"]')).toBeNull();
+    expect(agSidebar.querySelector('[slot="ag-header-start"]')).toBeNull();
+    expect(agSidebar.querySelector('[slot="ag-header-end"]')).toBeNull();
+    expect(agSidebar.querySelector('[slot="ag-header-toggle"]')).toBeNull();
+    expect(agSidebar.querySelector('[slot="ag-toggle-icon"]')).toBeNull();
+    expect(agSidebar.querySelector('[slot="ag-footer"]')).toBeNull();
+    wrapper.unmount();
+  });
+
+  it("supports legacy slot='ag-*' attributes", async () => {
+    const Wrapper = defineComponent({
+      components: { VueSidebar },
+      template: `
+        <VueSidebar>
+          <h2 slot="ag-header-start">Legacy Title</h2>
+          <button slot="ag-header-end" type="button">Legacy Action</button>
+          <nav>Legacy Nav</nav>
+          <div slot="ag-footer">Legacy Footer</div>
+        </VueSidebar>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agSidebar = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agSidebar.updateComplete;
+
+    const legacyStart = agSidebar.querySelector('h2[slot="ag-header-start"]');
+    const legacyEnd = agSidebar.querySelector('button[slot="ag-header-end"]');
+    const legacyFooter = agSidebar.querySelector('div[slot="ag-footer"]');
+
+    expect((agSidebar.shadowRoot?.querySelector('slot[name="ag-header-start"]') as HTMLSlotElement).assignedElements()).toContain(legacyStart);
+    expect((agSidebar.shadowRoot?.querySelector('slot[name="ag-header-end"]') as HTMLSlotElement).assignedElements()).toContain(legacyEnd);
+    expect((agSidebar.shadowRoot?.querySelector('slot[name="ag-footer"]') as HTMLSlotElement).assignedElements()).toContain(legacyFooter);
+    wrapper.unmount();
+  });
+});
