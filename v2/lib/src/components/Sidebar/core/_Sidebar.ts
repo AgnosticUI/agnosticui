@@ -559,7 +559,7 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
 
   private _mainContentRef?: HTMLElement;
   private _toggleIconObserver: MutationObserver | null = null;
-
+  private _themeObserver: MutationObserver | null = null;
 
   /**
    * Checks if the current viewport width is below the mobile breakpoint.
@@ -621,6 +621,9 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
 
   override connectedCallback() {
     super.connectedCallback();
+    if (this.hasUpdated && this.showHeaderToggle) {
+      this._syncHeaderToggleIcon();
+    }
   }
 
   override disconnectedCallback() {
@@ -628,6 +631,8 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
     document.removeEventListener('keydown', this._handleKeydown);
     this._toggleIconObserver?.disconnect();
     this._toggleIconObserver = null;
+    this._themeObserver?.disconnect();
+    this._themeObserver = null;
   }
 
   override willUpdate(changedProperties: PropertyValues) {
@@ -828,9 +833,12 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
 
   private _syncHeaderToggleIcon = () => {
     const iconSlot = this.shadowRoot?.querySelector('slot[name="ag-toggle-icon"]') as HTMLSlotElement | null;
-    const assigned = iconSlot?.assignedElements({ flatten: true }) ?? [];
+    const assigned = (iconSlot?.assignedElements({ flatten: true }) ?? []).filter(
+      (el) => !iconSlot?.contains(el),
+    );
 
     this._toggleIconObserver?.disconnect();
+    this._themeObserver?.disconnect();
     if (assigned.length > 0) {
       this._toggleIconObserver = new MutationObserver(() => {
         this._syncHeaderToggleIcon();
@@ -843,8 +851,19 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
           characterData: true,
         });
       });
+      const themeAttributes = new Set(['class', 'data-theme', 'data-mode', 'data-color-scheme', 'style']);
+      this._themeObserver = new MutationObserver((mutations) => {
+        if (mutations.some((m) => m.attributeName && themeAttributes.has(m.attributeName))) {
+          this._syncHeaderToggleIcon();
+        }
+      });
+      this._themeObserver.observe(document.documentElement, { attributes: true });
+      if (document.body) {
+        this._themeObserver.observe(document.body, { attributes: true });
+      }
     } else {
       this._toggleIconObserver = null;
+      this._themeObserver = null;
     }
 
     const headerToggleBtn = this.shadowRoot?.querySelector('.header-toggle-button');
@@ -864,7 +883,6 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
       fallbackSvg.style.display = '';
     }
   };
-
 
   override render() {
     return html`
