@@ -57,4 +57,4 @@
 
 > Read `v2/lib/docs/NEXT_PROMPT.md` first.
 > Phases 0 (`VuePopover`), 1 (`VueCopyButton`), 2 (`VueTag` & `VueTagFx`), and 3A–3D (`VueHeader`, `VueCollapsible`, `VueImage`, `VueCard`) are complete. Proceed with **Phase 4A: `VueInput` (`addon-left` & `addon-right` slots)** on `fix/542-vue-input-named-slots`.
-> **Rules to follow:** Do not use `<style scoped>` in `v2/lib` `.vue` wrappers, mount attached (`{ attachTo: document.body }`) + `await el.updateComplete` + assert `assignedElements()` in Vitest specs, use `git pull --rebase origin master`, and pause for my HITL verification (`pnpm --filter agnosticui-core build` and `pnpm --filter agnosticui-website docs:dev`) before opening the PR.
+> **Rules to follow:** Do not use `<style scoped>` in `v2/lib` `.vue` wrappers, mounat attached (`{ attachTo: document.body }`) + `await el.updateComplete` + assert `assignedElements()` in Vitest specs, use `git pull --rebase origin master`, and pause for my HITL verification (`pnpm --filter agnosticui-core build` and `pnpm --filter agnosticui-website docs:dev`) before opening the PR.
