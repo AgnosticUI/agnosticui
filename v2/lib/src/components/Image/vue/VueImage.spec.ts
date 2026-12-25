@@ -130,6 +130,21 @@ describe("VueImage", () => {
     expect((placeholderOutlet as HTMLSlotElement).assignedElements()).toContain(
       legacyPlaceholder,
     );
+
+    const img = agImage.shadowRoot?.querySelector("img");
+    expect(img).toBeTruthy();
+    img?.dispatchEvent(new Event("error"));
+    await agImage.updateComplete;
+
+    const legacyError = agImage.querySelector('div[slot="error"]');
+    expect(legacyError?.textContent).toContain("Legacy error");
+
+    const errorOutlet = agImage.shadowRoot?.querySelector('slot[name="error"]');
+    expect(errorOutlet).toBeTruthy();
+    expect((errorOutlet as HTMLSlotElement).assignedElements()).toContain(
+      legacyError,
+    );
     wrapper.unmount();
   });
+
 });
