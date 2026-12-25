@@ -1,6 +1,5 @@
 <template>
   <ag-content-pagination
-    ref="contentPaginationRef"
     :aria-label="ariaLabel"
     .bordered="bordered"
     @navigate="handleNavigate"
@@ -17,26 +16,30 @@
     <span
       v-if="$slots['previous-icon']"
       slot="previous-icon"
+      style="display: contents;"
     > <!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="previous-icon"></slot>
     </span>
     <span
       v-if="$slots['next-icon']"
       slot="next-icon"
+      style="display: contents;"
     > <!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="next-icon"></slot>
     </span>
     <span
       v-if="$slots['parent-icon']"
       slot="parent-icon"
+      style="display: contents;"
     > <!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="parent-icon"></slot>
     </span>
+    <slot />
   </ag-content-pagination>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, useAttrs } from "vue";
+import { computed, useAttrs } from "vue";
 import "../core/ContentPagination"; // Registers the ag-content-pagination web component
 import type {
   ContentPaginationProps,
@@ -86,9 +89,6 @@ const emit = defineEmits<{
   // Custom event - emit detail payload
   navigate: [detail: NavigateEventDetail];
 }>();
-
-// Template ref
-const contentPaginationRef = ref<HTMLElement>();
 
 // Event handler - emit detail payload for custom event
 const handleNavigate = (event: Event) => {
