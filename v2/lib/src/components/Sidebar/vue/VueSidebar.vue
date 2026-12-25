@@ -76,8 +76,10 @@ import {
   ref,
   useSlots,
   type PropType,
-  type VNode,
+  type VNodeArrayChildren,
 } from "vue";
+
+
 // Import for side-effects to register the custom element
 import "../core/Sidebar.js";
 import type {
@@ -103,14 +105,18 @@ const ensureToggleIconDefaultStyles = () => {
   document.head.appendChild(style);
 };
 
-const hasRenderableVNodes = (nodes: VNode[]): boolean =>
+const hasRenderableVNodes = (nodes: VNodeArrayChildren): boolean =>
   nodes.some((node) => {
+    if (node == null || typeof node === "boolean") return false;
+    if (typeof node === "string") return node.trim().length > 0;
+    if (typeof node === "number") return true;
+    if (Array.isArray(node)) return hasRenderableVNodes(node);
     if (node.type === Comment) return false;
     if (node.type === Text) {
       return typeof node.children === "string" && node.children.trim().length > 0;
     }
     if (node.type === Fragment && Array.isArray(node.children)) {
-      return hasRenderableVNodes(node.children as VNode[]);
+      return hasRenderableVNodes(node.children);
     }
     return true;
   });

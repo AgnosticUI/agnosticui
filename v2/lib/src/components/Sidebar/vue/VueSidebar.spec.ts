@@ -200,4 +200,80 @@ describe("VueSidebar", () => {
     wrapper.unmount();
   });
 
+  it("handles boolean and null children inside Fragment named slots without throwing", async () => {
+    const Wrapper = defineComponent({
+      components: { VueSidebar },
+      template: `
+        <VueSidebar>
+          <template #ag-header>
+            <template v-if="false">Hidden</template>
+          </template>
+          <template #ag-footer>
+            <template v-if="true"><span>Visible Footer</span></template>
+          </template>
+          <nav>Nav</nav>
+        </VueSidebar>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agSidebar = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agSidebar.updateComplete;
+
+    expect(agSidebar.querySelector('[slot="ag-header"]')).toBeNull();
+    expect(agSidebar.querySelector('[slot="ag-footer"]')?.textContent).toContain("Visible Footer");
+    wrapper.unmount();
+  });
+
+  it("refreshes the cloned header toggle icon and preserves computed SVG styles when assigned icon mutates", async () => {
+    const styleEl = document.createElement("style");
+    styleEl.textContent = `.styled-toggle-svg path { stroke: rgb(255, 0, 0); }`;
+    document.head.appendChild(styleEl);
+
+    const Wrapper = defineComponent({
+      components: { VueSidebar },
+      data() {
+        return { iconLabel: "first" };
+      },
+      template: `
+        <VueSidebar :show-mobile-toggle="true" :show-header-toggle="true">
+          <template #ag-toggle-icon>
+            <svg class="styled-toggle-svg" :data-icon-state="iconLabel" width="18" height="18" viewBox="0 0 18 18">
+              <path d="M3 9h12" />
+            </svg>
+          </template>
+          <nav>Nav</nav>
+        </VueSidebar>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agSidebar = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agSidebar.updateComplete;
+
+    const headerToggleBtn = agSidebar.shadowRoot?.querySelector(".header-toggle-button");
+    const clonedSvg = headerToggleBtn?.querySelector("[data-cloned-toggle-icon] svg") as SVGElement | null;
+    expect(clonedSvg?.getAttribute("data-icon-state")).toBe("first");
+    const clonedPath = clonedSvg?.querySelector("path") as SVGPathElement | null;
+    expect(clonedPath?.style.stroke).toBe("rgb(255, 0, 0)");
+
+    wrapper.vm.iconLabel = "second";
+    await nextTick();
+    await new Promise((r) => setTimeout(r, 0));
+
+    const updatedClonedSvg = headerToggleBtn?.querySelector("[data-cloned-toggle-icon] svg") as SVGElement | null;
+    expect(updatedClonedSvg?.getAttribute("data-icon-state")).toBe("second");
+
+    styleEl.remove();
+    wrapper.unmount();
+  });
+
 });

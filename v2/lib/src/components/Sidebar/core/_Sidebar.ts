@@ -558,6 +558,8 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
   }
 
   private _mainContentRef?: HTMLElement;
+  private _toggleIconObserver: MutationObserver | null = null;
+
 
   /**
    * Checks if the current viewport width is below the mobile breakpoint.
@@ -624,6 +626,8 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
   override disconnectedCallback() {
     super.disconnectedCallback();
     document.removeEventListener('keydown', this._handleKeydown);
+    this._toggleIconObserver?.disconnect();
+    this._toggleIconObserver = null;
   }
 
   override willUpdate(changedProperties: PropertyValues) {
@@ -784,12 +788,67 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
     `;
   }
 
-  private _syncHeaderToggleIcon = () => {
-    const headerToggleBtn = this.shadowRoot?.querySelector('.header-toggle-button');
-    if (!headerToggleBtn) return;
+  private _cloneIconWithComputedStyles(source: Element): Element {
+    const clone = source.cloneNode(true) as Element;
+    clone.removeAttribute('slot');
 
+    const copyStyles = (srcEl: Element, dstEl: Element) => {
+      if (dstEl instanceof HTMLElement || dstEl instanceof SVGElement) {
+        const computed = window.getComputedStyle(srcEl);
+        const props = [
+          'display',
+          'width',
+          'height',
+          'color',
+          'fill',
+          'stroke',
+          'stroke-width',
+          'stroke-linecap',
+          'stroke-linejoin',
+          'opacity',
+          'transform',
+        ] as const;
+        for (const prop of props) {
+          const val = computed.getPropertyValue(prop);
+          if (val && !dstEl.style.getPropertyValue(prop)) {
+            dstEl.style.setProperty(prop, val);
+          }
+        }
+      }
+      const srcChildren = Array.from(srcEl.children);
+      const dstChildren = Array.from(dstEl.children);
+      for (let i = 0; i < srcChildren.length && i < dstChildren.length; i++) {
+        copyStyles(srcChildren[i], dstChildren[i]);
+      }
+    };
+
+    copyStyles(source, clone);
+    return clone;
+  }
+
+  private _syncHeaderToggleIcon = () => {
     const iconSlot = this.shadowRoot?.querySelector('slot[name="ag-toggle-icon"]') as HTMLSlotElement | null;
     const assigned = iconSlot?.assignedElements({ flatten: true }) ?? [];
+
+    this._toggleIconObserver?.disconnect();
+    if (assigned.length > 0) {
+      this._toggleIconObserver = new MutationObserver(() => {
+        this._syncHeaderToggleIcon();
+      });
+      assigned.forEach((el) => {
+        this._toggleIconObserver?.observe(el, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          characterData: true,
+        });
+      });
+    } else {
+      this._toggleIconObserver = null;
+    }
+
+    const headerToggleBtn = this.shadowRoot?.querySelector('.header-toggle-button');
+    if (!headerToggleBtn) return;
 
     headerToggleBtn.querySelectorAll('[data-cloned-toggle-icon]').forEach((el) => el.remove());
 
@@ -797,8 +856,7 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
     if (assigned.length > 0) {
       if (fallbackSvg) fallbackSvg.style.display = 'none';
       assigned.forEach((el) => {
-        const clone = el.cloneNode(true) as HTMLElement;
-        clone.removeAttribute('slot');
+        const clone = this._cloneIconWithComputedStyles(el);
         clone.setAttribute('data-cloned-toggle-icon', '');
         headerToggleBtn.appendChild(clone);
       });
@@ -806,6 +864,7 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
       fallbackSvg.style.display = '';
     }
   };
+
 
   override render() {
     return html`
