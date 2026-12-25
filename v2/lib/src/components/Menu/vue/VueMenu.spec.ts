@@ -98,8 +98,18 @@ describe("VueMenu", () => {
     await agMenuButton.updateComplete;
 
     const items = agMenuButton.querySelectorAll("ag-menu-item");
+    expect(items[0].getAttribute("role")).toBe("menuitemradio");
+    expect(items[1].getAttribute("role")).toBe("menuitemradio");
     expect(items[0].getAttribute("aria-checked")).toBe("true");
     expect(items[1].getAttribute("aria-checked")).toBe("false");
+
+    (items[1] as HTMLElement).click();
+    await nextTick();
+    await agMenuButton.updateComplete;
+
+    expect(items[0].getAttribute("aria-checked")).toBe("false");
+    expect(items[1].getAttribute("aria-checked")).toBe("true");
     wrapper.unmount();
   });
+ 
 });
