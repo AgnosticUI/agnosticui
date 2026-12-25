@@ -125,15 +125,17 @@ const observeAddonChildren = () => {
   slotObserver = new MutationObserver(() => {
     syncAddonSlotState();
   });
-  [leftAddonRef.value, rightAddonRef.value].forEach((el) => {
-    if (el) {
+  const host = agInputRef.value;
+  if (!host) return;
+  host
+    .querySelectorAll('[slot="addon-left"], [slot="addon-right"]')
+    .forEach((el) => {
       slotObserver?.observe(el, {
         childList: true,
         subtree: true,
         characterData: true,
       });
-    }
-  });
+    });
 };
 
 onMounted(async () => {

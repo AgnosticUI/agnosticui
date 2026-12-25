@@ -852,7 +852,6 @@ export class AgInput extends FaceMixin(LitElement) implements InputProps {
   }
 
   render() {
-    const hasAddons = this._hasLeftAddon || this._hasRightAddon;
     const isHorizontal = isHorizontalLabel(this.labelPosition);
 
     // Build wrapper class list
@@ -863,38 +862,32 @@ export class AgInput extends FaceMixin(LitElement) implements InputProps {
     if (this.underlined) wrapperClasses.push('ag-input--underlined');
     if (this.underlinedWithBackground) wrapperClasses.push('ag-input--underlined-with-background');
 
-    // Render input field (with or without addons)
-    const inputField = hasAddons
-      ? html`
-          <div class="ag-input__field" part="ag-input-field-wrapper">
-            ${this._hasLeftAddon
-              ? html`
-                  <div class="ag-input__addon ag-input__addon--left" part="ag-input-addon-left">
-                    <slot name="addon-left" @slotchange=${this._handleSlotChange}></slot>
-                  </div>
-                `
-              : html`
-                  <slot name="addon-left" @slotchange=${this._handleSlotChange} style="display: none;"></slot>
-                `}
+    // Render input field (keep wrapper stable so toggling addons preserves input focus/state)
+    const inputField = html`
+      <div class="ag-input__field" part="ag-input-field-wrapper">
+        ${this._hasLeftAddon
+          ? html`
+              <div class="ag-input__addon ag-input__addon--left" part="ag-input-addon-left">
+                <slot name="addon-left" @slotchange=${this._handleSlotChange}></slot>
+              </div>
+            `
+          : html`
+              <slot name="addon-left" @slotchange=${this._handleSlotChange} style="display: none;"></slot>
+            `}
 
-            ${this._renderInputElement()}
+        ${this._renderInputElement()}
 
-            ${this._hasRightAddon
-              ? html`
-                  <div class="ag-input__addon ag-input__addon--right" part="ag-input-addon-right">
-                    <slot name="addon-right" @slotchange=${this._handleSlotChange}></slot>
-                  </div>
-                `
-              : html`
-                  <slot name="addon-right" @slotchange=${this._handleSlotChange} style="display: none;"></slot>
-                `}
-          </div>
-        `
-      : html`
-          ${this._renderInputElement()}
-          <slot name="addon-left" @slotchange=${this._handleSlotChange} style="display: none;"></slot>
-          <slot name="addon-right" @slotchange=${this._handleSlotChange} style="display: none;"></slot>
-        `;
+        ${this._hasRightAddon
+          ? html`
+              <div class="ag-input__addon ag-input__addon--right" part="ag-input-addon-right">
+                <slot name="addon-right" @slotchange=${this._handleSlotChange}></slot>
+              </div>
+            `
+          : html`
+              <slot name="addon-right" @slotchange=${this._handleSlotChange} style="display: none;"></slot>
+            `}
+      </div>
+    `;
 
     // For horizontal layout: [Label] [Input] structure with helper/error below
     if (isHorizontal) {

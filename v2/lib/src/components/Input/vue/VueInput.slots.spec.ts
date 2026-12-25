@@ -128,4 +128,80 @@ describe("VueInput named and legacy addon slots", () => {
     expect(agInput.shadowRoot?.querySelector(".ag-input__addon--right")).toBeNull();
     wrapper.unmount();
   });
+
+  it("preserves the inner input element instance and focus when addon presence toggles", async () => {
+    const Wrapper = defineComponent({
+      components: { VueInput },
+      data() {
+        return { showLeft: false };
+      },
+      template: `
+        <VueInput label="Stable Input">
+          <template #addon-left>
+            <span v-if="showLeft">$</span>
+          </template>
+        </VueInput>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agInput = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agInput.updateComplete;
+    await new Promise((r) => setTimeout(r, 0));
+    await agInput.updateComplete;
+
+    const initialInput = agInput.shadowRoot?.querySelector("input") as HTMLInputElement;
+    expect(initialInput).toBeTruthy();
+    initialInput.focus();
+
+    wrapper.vm.showLeft = true;
+    await nextTick();
+    await new Promise((r) => setTimeout(r, 0));
+    await agInput.updateComplete;
+
+    const updatedInput = agInput.shadowRoot?.querySelector("input") as HTMLInputElement;
+    expect(updatedInput).toBe(initialInput);
+    wrapper.unmount();
+  });
+
+  it("recomputes addon presence when legacy slot='addon-*' descendants change dynamically", async () => {
+    const Wrapper = defineComponent({
+      components: { VueInput },
+      data() {
+        return { showLegacyLeft: false };
+      },
+      template: `
+        <VueInput label="Legacy Dynamic">
+          <span slot="addon-left">
+            <strong v-if="showLegacyLeft">$</strong>
+          </span>
+        </VueInput>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agInput = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agInput.updateComplete;
+    await new Promise((r) => setTimeout(r, 0));
+    await agInput.updateComplete;
+
+    expect(agInput.shadowRoot?.querySelector(".ag-input__addon--left")).toBeNull();
+
+    wrapper.vm.showLegacyLeft = true;
+    await nextTick();
+    await new Promise((r) => setTimeout(r, 0));
+    await agInput.updateComplete;
+
+    expect(agInput.shadowRoot?.querySelector(".ag-input__addon--left")).not.toBeNull();
+    wrapper.unmount();
+  });
+
 });
