@@ -10,19 +10,28 @@
     .mediaPosition="mediaPosition"
     v-bind="$attrs"
   >
-    <slot
-      name="media"
+    <span
+      v-if="$slots.media"
       slot="media"
-    />
-    <slot
-      name="header"
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
+      <slot name="media" />
+    </span>
+    <span
+      v-if="$slots.header"
       slot="header"
-    />
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
+      <slot name="header" />
+    </span>
     <slot />
-    <slot
-      name="footer"
+    <span
+      v-if="$slots.footer"
       slot="footer"
-    />
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
+      <slot name="footer" />
+    </span>
   </ag-card>
 </template>
 
@@ -63,27 +72,16 @@ export default defineComponent({
       default: "top" as CardMediaPosition,
     },
   },
-  setup(props) {
+  setup() {
     const agComponent = ref<(HTMLElement & CardProps) | null>(null);
 
     onMounted(async () => {
       // Ensure the web component is defined
       await customElements.whenDefined("ag-card");
-      // TODO: Set up event listeners to emit Vue events if needed
-      // if (agComponent.value) {
-      //   agComponent.value.addEventListener('event-name', (e) => emit('eventName', e.detail));
-      // }
     });
 
     return {
       agComponent,
-      stacked: props.stacked,
-      shadow: props.shadow,
-      animated: props.animated,
-      rounded: props.rounded,
-      variant: props.variant,
-      hasMedia: props.hasMedia,
-      mediaPosition: props.mediaPosition,
     };
   },
 });
