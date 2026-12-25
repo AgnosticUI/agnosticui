@@ -5,7 +5,11 @@
     .contentJustify="contentJustify"
     v-bind="$attrs"
   >
-    <span slot="logo"> <!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
+    <span
+      v-if="$slots.logo"
+      slot="logo"
+      style="display: contents;"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="logo"></slot>
     </span>
     <slot />
@@ -29,7 +33,7 @@ export default defineComponent({
       default: "between" as HeaderContentJustify,
     },
   },
-  setup(props, { emit }) {
+  setup() {
     const agComponent = ref<(HTMLElement & HeaderProps) | null>(null);
 
     onMounted(async () => {
@@ -39,8 +43,6 @@ export default defineComponent({
 
     return {
       agComponent,
-      sticky: props.sticky,
-      contentJustify: props.contentJustify,
     };
   },
 });

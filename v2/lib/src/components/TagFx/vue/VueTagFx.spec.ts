@@ -26,10 +26,14 @@ describe("VueTagFx", () => {
       `,
     });
 
-    const wrapper = mount(Wrapper);
+    const wrapper = mount(Wrapper, { attachTo: document.body });
     await nextTick();
 
-    const agTagFx = wrapper.element as HTMLElement;
+    const agTagFx = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agTagFx.updateComplete;
+
     const closeSlotWrapper = agTagFx.querySelector('[slot="close"]') as HTMLElement | null;
     expect(closeSlotWrapper).not.toBeNull();
     expect(closeSlotWrapper?.classList.contains("ag-vue-tag-close-slot")).toBe(true);
@@ -37,7 +41,7 @@ describe("VueTagFx", () => {
     expect(closeSlotWrapper?.style.cursor).toBe("auto");
 
     const closeOutlet = agTagFx.shadowRoot?.querySelector('slot[name="close"]');
-    expect(closeOutlet).not.toBeNull();
+    expect(closeOutlet).toBeTruthy();
     expect((closeOutlet as HTMLSlotElement).assignedElements()).toContain(closeSlotWrapper);
 
     const btn = closeSlotWrapper?.querySelector("button") as HTMLButtonElement;
@@ -46,6 +50,7 @@ describe("VueTagFx", () => {
     expect(btn.style.cursor).toBe("pointer");
     btn.click();
     expect(onClose).toHaveBeenCalledTimes(1);
+    wrapper.unmount();
   });
 
   it('supports legacy slot="close" attribute', async () => {
@@ -59,15 +64,20 @@ describe("VueTagFx", () => {
       `,
     });
 
-    const wrapper = mount(Wrapper);
+    const wrapper = mount(Wrapper, { attachTo: document.body });
     await nextTick();
 
-    const agTagFx = wrapper.element as HTMLElement;
+    const agTagFx = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agTagFx.updateComplete;
+
     const legacyButton = agTagFx.querySelector('button[slot="close"]');
     expect(legacyButton?.textContent).toContain("✕");
 
     const closeOutlet = agTagFx.shadowRoot?.querySelector('slot[name="close"]');
-    expect(closeOutlet).not.toBeNull();
+    expect(closeOutlet).toBeTruthy();
     expect((closeOutlet as HTMLSlotElement).assignedElements()).toContain(legacyButton);
+    wrapper.unmount();
   });
 });
