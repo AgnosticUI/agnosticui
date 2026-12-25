@@ -136,4 +136,68 @@ describe("VueSidebar", () => {
     expect((agSidebar.shadowRoot?.querySelector('slot[name="ag-footer"]') as HTMLSlotElement).assignedElements()).toContain(legacyFooter);
     wrapper.unmount();
   });
+
+  it("preserves core header and toggle icon fallbacks when supplied named templates render empty", async () => {
+    const Wrapper = defineComponent({
+      components: { VueSidebar },
+      template: `
+        <VueSidebar :show-mobile-toggle="true">
+          <template #ag-header>
+            <!-- empty comment -->
+          </template>
+          <template #ag-header-start>
+            <h2>Fallback Header Start</h2>
+          </template>
+          <template #ag-toggle-icon>
+            <svg v-if="false" viewBox="0 0 24 24"><path d="M3 12h18" /></svg>
+          </template>
+          <nav>Nav</nav>
+        </VueSidebar>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agSidebar = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agSidebar.updateComplete;
+
+    expect(agSidebar.querySelector('[slot="ag-header"]')).toBeNull();
+    expect(agSidebar.querySelector('[slot="ag-toggle-icon"]')).toBeNull();
+    expect(agSidebar.querySelector('[slot="ag-header-start"]')?.textContent).toContain("Fallback Header Start");
+    wrapper.unmount();
+  });
+
+  it("propagates custom #ag-toggle-icon to both the floating toggle and built-in header toggle when showHeaderToggle is true", async () => {
+    const Wrapper = defineComponent({
+      components: { VueSidebar },
+      template: `
+        <VueSidebar :show-mobile-toggle="true" :show-header-toggle="true">
+          <template #ag-toggle-icon>
+            <svg data-testid="custom-toggle-svg" width="18" height="18" viewBox="0 0 18 18">
+              <path d="M3 9h12" />
+            </svg>
+          </template>
+          <nav>Nav</nav>
+        </VueSidebar>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agSidebar = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agSidebar.updateComplete;
+
+    const headerToggleBtn = agSidebar.shadowRoot?.querySelector(".header-toggle-button");
+    expect(headerToggleBtn).toBeTruthy();
+    expect(headerToggleBtn?.querySelector('[data-testid="custom-toggle-svg"]')).not.toBeNull();
+    expect(agSidebar.querySelector('[slot="ag-header-toggle"]')).toBeNull();
+    wrapper.unmount();
+  });
+
 });

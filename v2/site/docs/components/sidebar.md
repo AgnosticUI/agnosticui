@@ -555,9 +555,9 @@ In Vue, you can use either Vue 3 named `<template #slotname>` slots or direct `s
 
 - **`#ag-header-start`**: Left-aligned header content (logo or title)
 - **`#ag-header-end`**: Right-aligned header content (actions, before toggle)
-- **`#ag-header-toggle`**: Custom collapse toggle button (always rightmost)
+- **`#ag-header-toggle`**: Custom collapse toggle button (always rightmost; only rendered when `show-header-toggle` is `false`, since `show-header-toggle` renders the built-in toggle button instead)
 - **`#ag-header`**: Monolithic header slot (legacy, for full custom header)
-- **`#ag-toggle-icon`**: Custom toggle button SVG icon
+- **`#ag-toggle-icon`**: Custom toggle button SVG icon (customizes both the floating mobile toggle button and the built-in header toggle button when `show-header-toggle` is enabled)
 - **Default slot**: Main content area for navigation
 - **`#ag-footer`**: Footer content
 

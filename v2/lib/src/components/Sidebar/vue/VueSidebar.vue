@@ -1,5 +1,6 @@
 <template>
   <ag-sidebar
+    ref="agSidebarRef"
     .open="open"
     .collapsed="collapsed"
     :position="position"
@@ -17,35 +18,36 @@
   >
     <slot />
     <span
-      v-if="$slots['ag-header']"
+      v-if="hasNamedSlot('ag-header')"
       slot="ag-header"
       style="display: contents;"
     ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="ag-header" />
     </span>
     <span
-      v-if="$slots['ag-header-start']"
+      v-if="hasNamedSlot('ag-header-start')"
       slot="ag-header-start"
       style="display: contents;"
     ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="ag-header-start" />
     </span>
     <span
-      v-if="$slots['ag-header-end']"
+      v-if="hasNamedSlot('ag-header-end')"
       slot="ag-header-end"
       style="display: contents;"
     ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="ag-header-end" />
     </span>
     <span
-      v-if="$slots['ag-header-toggle']"
+      v-if="hasNamedSlot('ag-header-toggle') && !showHeaderToggle"
       slot="ag-header-toggle"
       style="display: contents;"
     ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
       <slot name="ag-header-toggle" />
     </span>
     <span
-      v-if="$slots['ag-toggle-icon']"
+      v-if="hasNamedSlot('ag-toggle-icon')"
+      ref="toggleIconSlotRef"
       slot="ag-toggle-icon"
       class="ag-vue-sidebar-toggle-icon-slot"
       style="display: contents;"
@@ -53,7 +55,7 @@
       <slot name="ag-toggle-icon" />
     </span>
     <span
-      v-if="$slots['ag-footer']"
+      v-if="hasNamedSlot('ag-footer')"
       slot="ag-footer"
       style="display: contents;"
     ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
@@ -63,8 +65,19 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted } from "vue";
-import type { PropType } from "vue";
+import {
+  Comment,
+  Fragment,
+  Text,
+  defineComponent,
+  onMounted,
+  onUnmounted,
+  onUpdated,
+  ref,
+  useSlots,
+  type PropType,
+  type VNode,
+} from "vue";
 // Import for side-effects to register the custom element
 import "../core/Sidebar.js";
 import type {
@@ -89,6 +102,18 @@ const ensureToggleIconDefaultStyles = () => {
   `;
   document.head.appendChild(style);
 };
+
+const hasRenderableVNodes = (nodes: VNode[]): boolean =>
+  nodes.some((node) => {
+    if (node.type === Comment) return false;
+    if (node.type === Text) {
+      return typeof node.children === "string" && node.children.trim().length > 0;
+    }
+    if (node.type === Fragment && Array.isArray(node.children)) {
+      return hasRenderableVNodes(node.children as VNode[]);
+    }
+    return true;
+  });
 
 export default defineComponent({
   name: "VueSidebar",
@@ -115,8 +140,51 @@ export default defineComponent({
   },
   emits: ["update:open", "update:collapsed"],
   setup(_, { emit }) {
+    const slots = useSlots();
+    const agSidebarRef = ref<HTMLElement | null>(null);
+    const toggleIconSlotRef = ref<HTMLElement | null>(null);
+    let toggleIconObserver: MutationObserver | null = null;
+
+    const hasNamedSlot = (name: string): boolean => {
+      const slotFn = slots[name];
+      if (!slotFn) return false;
+      return hasRenderableVNodes(slotFn());
+    };
+
+    const syncToggleIconSlot = () => {
+      const slotEl = agSidebarRef.value?.shadowRoot?.querySelector(
+        'slot[name="ag-toggle-icon"]',
+      );
+      slotEl?.dispatchEvent(new Event("slotchange"));
+    };
+
+    const observeToggleIconChildren = () => {
+      toggleIconObserver?.disconnect();
+      if (!toggleIconSlotRef.value) return;
+      toggleIconObserver = new MutationObserver(() => {
+        syncToggleIconSlot();
+      });
+      toggleIconObserver.observe(toggleIconSlotRef.value, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+      });
+    };
+
     onMounted(() => {
       ensureToggleIconDefaultStyles();
+      syncToggleIconSlot();
+      observeToggleIconChildren();
+    });
+
+    onUpdated(() => {
+      syncToggleIconSlot();
+      observeToggleIconChildren();
+    });
+
+    onUnmounted(() => {
+      toggleIconObserver?.disconnect();
+      toggleIconObserver = null;
     });
 
     const onToggle = (event: AgSidebarToggleEvent) => {
@@ -128,6 +196,9 @@ export default defineComponent({
     };
 
     return {
+      agSidebarRef,
+      toggleIconSlotRef,
+      hasNamedSlot,
       onToggle,
       onCollapse,
     };
