@@ -13,7 +13,13 @@
     v-bind="$attrs"
   >
     <slot />
-    <slot name="close" />
+    <span
+      v-if="$slots.close"
+      slot="close"
+      class="ag-vue-tag-close-slot"
+    ><!-- eslint-disable-line vue/no-deprecated-slot-attribute -->
+      <slot name="close" />
+    </span>
   </ag-tag-fx>
 </template>
 
@@ -63,3 +69,23 @@ const handleRemove = (event: Event) => {
   emit("tag-remove", removeEvent.detail);
 };
 </script>
+
+<style scoped>
+.ag-vue-tag-close-slot :deep(button) {
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  line-height: 1;
+}
+
+.ag-vue-tag-close-slot :deep(svg) {
+  width: 1em;
+  height: 1em;
+  display: block;
+}
+</style>

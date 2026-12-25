@@ -48,7 +48,9 @@ The CLI copies source code directly into your project, giving you full visibilit
 <template>
   <VueTag variant="success" shape="pill" :uppercase="true">
     Active Task
-    <button slot="close" @click="handleClose">✕</button>
+    <template #close>
+      <button @click="handleClose" aria-label="close">✕</button>
+    </template>
   </VueTag>
 </template>
 <script lang="ts">
@@ -297,6 +299,14 @@ export class TagExample extends LitElement {
 | `shape`       | `'pill' \| 'round' \| 'circle' \| ''`                            | `''`    | The border-radius shape of the tag.                                                           |
 | `isUppercase` | `boolean`                                                        | `false` | If `true`, transforms the tag text to uppercase with adjusted font sizing and letter spacing. |
 | `removable`   | `boolean`                                                        | `false` | If `true`, shows a remove button (×) that fires the `tag-remove` event when clicked.          |
+
+## Slots
+
+In Vue, you can use either Vue 3 named `<template #close>` slots or direct `slot="close"` attributes:
+
+| Slot | Description |
+| ---- | ----------- |
+| `close` | Custom close button or icon element projected at the end of the tag. |
 
 ## Events
 

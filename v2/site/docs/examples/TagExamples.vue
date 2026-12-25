@@ -81,10 +81,9 @@
           class="mbe2"
         >
           Deletable
-          <button
-            slot="close"
-            aria-label="close"
-          >✕</button>
+          <template #close>
+            <button aria-label="close">✕</button>
+          </template>
         </VueTag>
         <VueTag
           variant="success"
