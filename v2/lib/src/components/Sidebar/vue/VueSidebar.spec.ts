@@ -277,16 +277,11 @@ describe("VueSidebar", () => {
   it("restores toggle-icon MutationObserver when ag-sidebar is detached and reconnected", async () => {
     const Wrapper = defineComponent({
       components: { VueSidebar },
-      data() {
-        return { iconLabel: "before-detach" };
-      },
       template: `
         <VueSidebar :show-mobile-toggle="true" :show-header-toggle="true">
-          <template #ag-toggle-icon>
-            <svg :data-icon-state="iconLabel" width="18" height="18" viewBox="0 0 18 18">
-              <path d="M3 9h12" />
-            </svg>
-          </template>
+          <svg slot="ag-toggle-icon" data-icon-state="before-detach" width="18" height="18" viewBox="0 0 18 18">
+            <path d="M3 9h12" />
+          </svg>
           <nav>Nav</nav>
         </VueSidebar>
       `,
@@ -308,12 +303,13 @@ describe("VueSidebar", () => {
     document.body.appendChild(hostContainer);
     await agSidebar.updateComplete;
 
-    wrapper.vm.iconLabel = "after-reconnect";
-    await nextTick();
-    await new Promise((r) => setTimeout(r, 0));
+    // Mutate the light-DOM SVG attribute directly without triggering a Vue update
+    const lightSvg = agSidebar.querySelector('svg[slot="ag-toggle-icon"]') as SVGElement;
+    lightSvg.setAttribute("data-icon-state", "after-reconnect");
+    await new Promise((r) => setTimeout(r, 10));
 
     const headerToggleBtn = agSidebar.shadowRoot?.querySelector(".header-toggle-button");
-    const clonedSvg = headerToggleBtn?.querySelector("[data-cloned-toggle-icon] svg") as SVGElement | null;
+    const clonedSvg = headerToggleBtn?.querySelector("[data-cloned-toggle-icon]") as SVGElement | null;
     expect(clonedSvg?.getAttribute("data-icon-state")).toBe("after-reconnect");
 
     wrapper.unmount();

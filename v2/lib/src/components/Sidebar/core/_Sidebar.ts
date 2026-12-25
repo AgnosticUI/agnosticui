@@ -832,6 +832,14 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
   }
 
   private _syncHeaderToggleIcon = () => {
+    if (!this.isConnected) {
+      this._toggleIconObserver?.disconnect();
+      this._toggleIconObserver = null;
+      this._themeObserver?.disconnect();
+      this._themeObserver = null;
+      return;
+    }
+
     const iconSlot = this.shadowRoot?.querySelector('slot[name="ag-toggle-icon"]') as HTMLSlotElement | null;
     const assigned = (iconSlot?.assignedElements({ flatten: true }) ?? []).filter(
       (el) => !iconSlot?.contains(el),
@@ -851,15 +859,15 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
           characterData: true,
         });
       });
+
       const themeAttributes = new Set(['class', 'data-theme', 'data-mode', 'data-color-scheme', 'style']);
       this._themeObserver = new MutationObserver((mutations) => {
         if (mutations.some((m) => m.attributeName && themeAttributes.has(m.attributeName))) {
           this._syncHeaderToggleIcon();
         }
       });
-      this._themeObserver.observe(document.documentElement, { attributes: true });
-      if (document.body) {
-        this._themeObserver.observe(document.body, { attributes: true });
+      for (let node: Element | null = this; node; node = node.parentElement) {
+        this._themeObserver.observe(node, { attributes: true });
       }
     } else {
       this._toggleIconObserver = null;
