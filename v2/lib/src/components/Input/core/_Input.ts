@@ -209,6 +209,11 @@ export class AgInput extends FaceMixin(LitElement) implements InputProps {
         align-items: stretch;
       }
 
+      .ag-form-control--horizontal .ag-input__field {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+      }
+
       .ag-input__addon {
         display: flex;
         align-items: center;

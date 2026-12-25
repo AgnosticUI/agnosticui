@@ -204,4 +204,43 @@ describe("VueInput named and legacy addon slots", () => {
     wrapper.unmount();
   });
 
+  it("recomputes addon presence via MutationObserver when a child component mutates without re-rendering VueInput", async () => {
+    const ChildAddon = defineComponent({
+      data() {
+        return { text: "" };
+      },
+      template: `<span>{{ text }}</span>`,
+    });
+
+    const Wrapper = defineComponent({
+      components: { VueInput, ChildAddon },
+      template: `
+        <VueInput label="Child Mutation">
+          <ChildAddon ref="childAddon" slot="addon-left" />
+        </VueInput>
+      `,
+    });
+
+    const wrapper = mount(Wrapper, { attachTo: document.body });
+    await nextTick();
+
+    const agInput = wrapper.element as HTMLElement & {
+      updateComplete?: Promise<boolean>;
+    };
+    await agInput.updateComplete;
+    await new Promise((r) => setTimeout(r, 0));
+    await agInput.updateComplete;
+
+    expect(agInput.shadowRoot?.querySelector(".ag-input__addon--left")).toBeNull();
+
+    const child = wrapper.vm.$refs.childAddon as { text: string };
+    child.text = "$";
+    await nextTick();
+    await new Promise((r) => setTimeout(r, 0));
+    await agInput.updateComplete;
+
+    expect(agInput.shadowRoot?.querySelector(".ag-input__addon--left")).not.toBeNull();
+    wrapper.unmount();
+  });
+
 });
