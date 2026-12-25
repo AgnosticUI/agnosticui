@@ -145,7 +145,8 @@ describe("VueCard", () => {
     expect(agCard.variant).toBe("success");
     wrapper.unmount();
   });
-  it("applies default media styles to img/video inside #media template slot", async () => {
+
+  it("provides overridable zero-specificity default media styles for img/video inside #media template slot", async () => {
     const Wrapper = defineComponent({
       components: { VueCard },
       template: `
@@ -166,12 +167,20 @@ describe("VueCard", () => {
     };
     await agCard.updateComplete;
 
-    const img = agCard.querySelector('[slot="media"] img') as HTMLImageElement;
+    const mediaWrapper = agCard.querySelector('[slot="media"]') as HTMLElement;
+    expect(mediaWrapper).not.toBeNull();
+    expect(mediaWrapper.classList.contains("ag-vue-card-media-slot")).toBe(true);
+
+    const img = mediaWrapper.querySelector("img") as HTMLImageElement;
     expect(img).not.toBeNull();
-    expect(img.style.display).toBe("block");
-    expect(img.style.width).toBe("100%");
-    expect(img.style.height).toBe("auto");
-    expect(img.style.objectFit).toBe("cover");
+    expect(img.getAttribute("style")).toBeNull();
+
+    const styleEl = document.head.querySelector("style[data-ag-vue-card-media]");
+    expect(styleEl).not.toBeNull();
+    expect(styleEl?.textContent).toContain(
+      ":where(.ag-vue-card-media-slot) > :where(img, video)",
+    );
+    expect(styleEl?.textContent).toContain("object-fit: cover");
     wrapper.unmount();
   });
 
