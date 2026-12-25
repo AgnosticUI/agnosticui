@@ -211,6 +211,8 @@ export default function CardExamples() {
 
 ## Slots
 
+In Vue, you can use either Vue 3 named `<template #slotname>` slots or direct `slot="slotname"` attributes:
+
 | Slot      | Description                                                                          |
 | --------- | ------------------------------------------------------------------------------------ |
 | `media`   | Edge-to-edge media content (image/video). Requires `hasMedia` to be `true`           |
