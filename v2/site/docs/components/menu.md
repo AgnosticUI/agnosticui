@@ -666,14 +666,12 @@ The `type` prop on the `<ag-menu>` element controls the selection behavior:
 - Follows WAI-ARIA `menuitemradio` pattern
 
 ```vue
-<VueMenu menu-aria-label="Sort options">
+<VueMenu menu-type="single-select" selected-value="date" menu-aria-label="Sort options">
   Sort by
   <template #menu>
-    <ag-menu type="single-select" selected-value="date">
-      <VueMenuItem value="date">Date</VueMenuItem>
-      <VueMenuItem value="name">Name</VueMenuItem>
-      <VueMenuItem value="size">Size</VueMenuItem>
-    </ag-menu>
+    <VueMenuItem value="date">Date</VueMenuItem>
+    <VueMenuItem value="name">Name</VueMenuItem>
+    <VueMenuItem value="size">Size</VueMenuItem>
   </template>
 </VueMenu>
 ```

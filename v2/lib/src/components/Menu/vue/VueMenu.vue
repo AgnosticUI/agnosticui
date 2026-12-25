@@ -1,6 +1,5 @@
 <template>
   <ag-menu-button
-    ref="menuButtonRef"
     .disabled="disabled"
     .loading="loading"
     .bordered="bordered"
@@ -26,7 +25,6 @@
   >
     <slot />
     <ag-menu
-      ref="menuRef"
       slot="menu"
       .open="open"
       .checkHiddenItems="checkHiddenItems"
@@ -42,7 +40,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
 import type {
   MenuOpenEventDetail,
   MenuCloseEventDetail,
@@ -51,7 +48,7 @@ import type {
 import type { VueMenuProps } from "./index";
 import "../core/Menu";
 
-const props = withDefaults(defineProps<VueMenuProps>(), {
+withDefaults(defineProps<VueMenuProps>(), {
   disabled: false,
   placement: "bottom-start",
   menuAlign: "left",
@@ -71,9 +68,6 @@ const emit = defineEmits<{
   "menu-select": [detail: MenuSelectEventDetail];
   "update:open": [open: boolean];
 }>();
-
-const menuButtonRef = ref<HTMLElement>();
-const menuRef = ref<HTMLElement>();
 
 const handleClick = (event: MouseEvent) => {
   emit("click", event);
