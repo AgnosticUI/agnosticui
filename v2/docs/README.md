@@ -43,7 +43,7 @@ All commands below run from the **repository root** (no `cd` into subfolders nee
    - `agnosticui-cli` → `v2/cli`
    - `@agnosticui/theme-registry` → `v2/theme-registry`
    - `@agnosticui/a2ui-catalog` → `v2/a2ui/catalog`
-3. **No `.tgz` tarballs needed for VitePress:** `v2/site` links directly to `v2/lib` via `"workspace:^"`. Run `pnpm --filter agnosticui-core build` for component changes, and `pnpm --filter agnosticui-website refresh:lib` whenever design tokens in `v2/theme-registry` change.
+3. **No `.tgz` tarballs needed for VitePress:** `v2/site` links directly to `v2/lib` via `"workspace:^"`. Always run `pnpm --filter agnosticui-core build` first (it compiles components, tokens, and `motion-utilities.css`), and follow with `pnpm --filter agnosticui-website refresh:lib` whenever design tokens in `v2/theme-registry` or `v2/lib/src/styles/motion.styles.ts` change.
 
 ### Everyday Commands
 
