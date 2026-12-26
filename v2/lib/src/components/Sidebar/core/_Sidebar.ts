@@ -335,8 +335,6 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
       height: 18px;
       fill: currentColor;
     }
-    
-
 
     .sidebar-content {
       flex: 1;
@@ -560,6 +558,9 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
   }
 
   private _mainContentRef?: HTMLElement;
+  private _toggleIconObserver: MutationObserver | null = null;
+  private _themeObserver: MutationObserver | null = null;
+  private _colorSchemeMedia: MediaQueryList | null = null;
 
   /**
    * Checks if the current viewport width is below the mobile breakpoint.
@@ -602,22 +603,6 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
    * **Resize awareness:**
    * Checks viewport width on each invocation, ensuring correct behavior even
    * after window resizes without requiring resize event listeners.
-   * 
-   * @example
-   * ```html
-   * <ag-sidebar id="sidebar">
-   *   <button slot="header" @click=${() => document.getElementById('sidebar').toggleResponsive()}>
-   *     Toggle
-   *   </button>
-   * </ag-sidebar>
-   * ```
-   * 
-   * @example
-   * ```typescript
-   * // In Lit component
-   * const sidebar = this.shadowRoot.querySelector('ag-sidebar');
-   * sidebar.toggleResponsive();
-   * ```
    */
   public toggleResponsive(): void {
     if (this.disableCompactMode) {
@@ -637,11 +622,15 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
 
   override connectedCallback() {
     super.connectedCallback();
+    if (this.hasUpdated && this.showHeaderToggle) {
+      this._syncHeaderToggleIcon();
+    }
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
     document.removeEventListener('keydown', this._handleKeydown);
+    this._cleanupToggleIconObservers();
   }
 
   override willUpdate(changedProperties: PropertyValues) {
@@ -661,6 +650,24 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
         document.removeEventListener('keydown', this._handleKeydown);
         this._releaseFocus();
       }
+    }
+  }
+
+  override updated(changedProperties: PropertyValues) {
+    super.updated(changedProperties);
+    if (changedProperties.has('showHeaderToggle') && this.showHeaderToggle) {
+      this._syncHeaderToggleIcon();
+    }
+  }
+
+  private _cleanupToggleIconObservers() {
+    this._toggleIconObserver?.disconnect();
+    this._toggleIconObserver = null;
+    this._themeObserver?.disconnect();
+    this._themeObserver = null;
+    if (this._colorSchemeMedia) {
+      this._colorSchemeMedia.removeEventListener('change', this._syncHeaderToggleIcon);
+      this._colorSchemeMedia = null;
     }
   }
 
@@ -778,17 +785,126 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
     }
   }
 
-  private _renderToggleIcon() {
-    // Provide a named slot so consumers can override the floating toggle icon.
-    // Keep the existing SVG as the default fallback.
+  private _renderDefaultToggleSvg() {
     return html`
-      <slot name="ag-toggle-icon">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M13.7314 1.00488C16.109 1.11926 18 2.98393 18 5.2666V12.7334C18 15.0898 15.9853 17 13.5 17H4.5C2.09247 17 0.126505 15.2074 0.00585938 12.9531L0 12.7334V5.2666C3.72355e-05 2.91022 2.01474 1 4.5 1H13.5L13.7314 1.00488ZM4.5 2.33301C2.79139 2.33301 1.40629 3.6466 1.40625 5.2666V12.7334C1.40629 14.3534 2.79139 15.667 4.5 15.667H4.625V2.33301H4.5ZM6.03125 15.667H13.5C15.2086 15.667 16.5937 14.3534 16.5938 12.7334V5.2666C16.5937 3.6466 15.2086 2.33301 13.5 2.33301H6.03125V15.667Z" fill="currentColor"/>
-        </svg>
+      <svg data-default-toggle-icon width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13.7314 1.00488C16.109 1.11926 18 2.98393 18 5.2666V12.7334C18 15.0898 15.9853 17 13.5 17H4.5C2.09247 17 0.126505 15.2074 0.00585938 12.9531L0 12.7334V5.2666C3.72355e-05 2.91022 2.01474 1 4.5 1H13.5L13.7314 1.00488ZM4.5 2.33301C2.79139 2.33301 1.40629 3.6466 1.40625 5.2666V12.7334C1.40629 14.3534 2.79139 15.667 4.5 15.667H4.625V2.33301H4.5ZM6.03125 15.667H13.5C15.2086 15.667 16.5937 14.3534 16.5938 12.7334V5.2666C16.5937 3.6466 15.2086 2.33301 13.5 2.33301H6.03125V15.667Z" fill="currentColor"/>
+      </svg>
+    `;
+  }
+
+  private _renderToggleIcon() {
+    // Single canonical named slot on the floating toggle button; header toggle mirrors assigned content.
+    return html`
+      <slot name="ag-toggle-icon" @slotchange=${this._syncHeaderToggleIcon}>
+        ${this._renderDefaultToggleSvg()}
       </slot>
     `;
   }
+
+  private _cloneIconWithComputedStyles(source: Element): Element {
+    const clone = source.cloneNode(true) as Element;
+    clone.removeAttribute('slot');
+
+    const copyStyles = (srcEl: Element, dstEl: Element) => {
+      if (dstEl instanceof HTMLElement || dstEl instanceof SVGElement) {
+        const computed = window.getComputedStyle(srcEl);
+        const props = [
+          'display',
+          'width',
+          'height',
+          'color',
+          'fill',
+          'stroke',
+          'stroke-width',
+          'stroke-linecap',
+          'stroke-linejoin',
+          'opacity',
+          'transform',
+        ] as const;
+        for (const prop of props) {
+          const val = computed.getPropertyValue(prop);
+          if (val && !dstEl.style.getPropertyValue(prop)) {
+            dstEl.style.setProperty(prop, val);
+          }
+        }
+      }
+      const srcChildren = Array.from(srcEl.children);
+      const dstChildren = Array.from(dstEl.children);
+      for (let i = 0; i < srcChildren.length && i < dstChildren.length; i++) {
+        copyStyles(srcChildren[i], dstChildren[i]);
+      }
+    };
+
+    copyStyles(source, clone);
+    return clone;
+  }
+
+  private _syncHeaderToggleIcon = () => {
+    if (!this.isConnected) {
+      this._cleanupToggleIconObservers();
+      return;
+    }
+
+    const iconSlot = this.shadowRoot?.querySelector('slot[name="ag-toggle-icon"]') as HTMLSlotElement | null;
+    const assigned = (iconSlot?.assignedElements({ flatten: true }) ?? []).filter(
+      (el) => !iconSlot?.contains(el),
+    );
+
+    this._cleanupToggleIconObservers();
+    if (assigned.length > 0) {
+      this._toggleIconObserver = new MutationObserver(() => {
+        this._syncHeaderToggleIcon();
+      });
+      assigned.forEach((el) => {
+        this._toggleIconObserver?.observe(el, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          characterData: true,
+        });
+      });
+
+      const themeAttributes = new Set(['class', 'data-theme', 'data-mode', 'data-color-scheme', 'style']);
+      this._themeObserver = new MutationObserver((mutations) => {
+        if (mutations.some((m) => m.attributeName && themeAttributes.has(m.attributeName))) {
+          this._syncHeaderToggleIcon();
+        }
+      });
+      let node: Element | null = this;
+      while (node) {
+        this._themeObserver.observe(node, { attributes: true });
+        if (node.parentElement) {
+          node = node.parentElement;
+        } else {
+          const root = node.getRootNode();
+          node = root instanceof ShadowRoot ? root.host : null;
+        }
+      }
+
+      if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        this._colorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+        this._colorSchemeMedia.addEventListener('change', this._syncHeaderToggleIcon);
+      }
+    }
+
+    const headerToggleBtn = this.shadowRoot?.querySelector('.header-toggle-button');
+    if (!headerToggleBtn) return;
+
+    headerToggleBtn.querySelectorAll('[data-cloned-toggle-icon]').forEach((el) => el.remove());
+
+    const fallbackSvg = headerToggleBtn.querySelector('svg[data-default-toggle-icon]') as HTMLElement | null;
+    if (assigned.length > 0) {
+      if (fallbackSvg) fallbackSvg.style.display = 'none';
+      assigned.forEach((el) => {
+        const clone = this._cloneIconWithComputedStyles(el);
+        clone.setAttribute('data-cloned-toggle-icon', '');
+        headerToggleBtn.appendChild(clone);
+      });
+    } else if (fallbackSvg) {
+      fallbackSvg.style.display = '';
+    }
+  };
 
   override render() {
     return html`
@@ -827,7 +943,7 @@ export class AgSidebar extends LitElement implements AgSidebarProps {
                 @click=${this._handleHeaderToggleClick}
                 aria-label="${this.collapsed ? 'Expand sidebar' : 'Close sidebar'}"
               >
-                ${this._renderToggleIcon()}
+                ${this._renderDefaultToggleSvg()}
               </button>
             </div>
           ` : html`

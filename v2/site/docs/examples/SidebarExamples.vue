@@ -16,15 +16,14 @@
           @update:open="sidebar1.isOpen = $event"
           @update:collapsed="sidebar1.isCollapsed = $event"
         >
-          <h2
-            slot="ag-header-start"
-            style="margin: 0; font-size: 1.125rem; font-weight: 600;"
-          >
-            Dashboard
-          </h2>
-          <button
-            type="button"
-            slot="ag-header-toggle"
+          <template #ag-header-start>
+            <h2 style="margin: 0; font-size: 1.125rem; font-weight: 600;">
+              Dashboard
+            </h2>
+          </template>
+          <template #ag-header-toggle>
+            <button
+              type="button"
             @click="toggleSidebar1Collapse"
             style="background: none; border: none; padding: 8px 0; cursor: pointer; display: flex; align-items: center; color: inherit;"
             aria-label="Toggle sidebar"
@@ -49,6 +48,7 @@
               <path d="M9 3v18" />
             </svg>
           </button>
+          </template>
 
           <VueSidebarNav>
             <VueSidebarNavItem>
@@ -256,12 +256,11 @@
             </VueSidebarNavItem>
           </VueSidebarNav>
 
-          <div
-            slot="ag-footer"
-            style="font-size: 0.875rem; color: var(--ag-text-secondary);"
-          >
-            © 2024 Company
-          </div>
+          <template #ag-footer>
+            <div style="font-size: 0.875rem; color: var(--ag-text-secondary);">
+              © 2024 Company
+            </div>
+          </template>
         </VueSidebar>
 
         <main style="flex: 1; padding: 2rem; overflow: auto; background: var(--ag-background);">
@@ -288,15 +287,14 @@
           @update:open="sidebar2.isOpen = $event"
           @update:collapsed="sidebar2.isCollapsed = $event"
         >
-          <h2
-            slot="ag-header-start"
-            style="margin: 0; font-size: 1.125rem; font-weight: 600;"
-          >
-            My Application
-          </h2>
-          <button
-            type="button"
-            slot="ag-header-end"
+          <template #ag-header-start>
+            <h2 style="margin: 0; font-size: 1.125rem; font-weight: 600;">
+              My Application
+            </h2>
+          </template>
+          <template #ag-header-end>
+            <button
+              type="button"
             @click="() => {}"
             style="background: none; border: none; padding: 8px; cursor: pointer; display: flex; align-items: center; color: inherit; border-radius: 0.25rem;"
             aria-label="Settings"
@@ -304,9 +302,10 @@
           >
             <Settings :size="20" />
           </button>
-          <button
-            type="button"
-            slot="ag-header-toggle"
+          </template>
+          <template #ag-header-toggle>
+            <button
+              type="button"
             @click="toggleSidebar2Collapse"
             style="background: none; border: none; padding: 8px 0; cursor: pointer; display: flex; align-items: center; color: inherit;"
             aria-label="Toggle sidebar"
@@ -331,6 +330,7 @@
               <path d="M9 3v18" />
             </svg>
           </button>
+          </template>
 
           <VueSidebarNav>
             <VueSidebarNavItem>
@@ -363,12 +363,11 @@
             </VueSidebarNavItem>
           </VueSidebarNav>
 
-          <div
-            slot="ag-footer"
-            style="font-size: 0.875rem; color: var(--ag-text-secondary);"
-          >
-            © 2024 Company
-          </div>
+          <template #ag-footer>
+            <div style="font-size: 0.875rem; color: var(--ag-text-secondary);">
+              © 2024 Company
+            </div>
+          </template>
         </VueSidebar>
 
         <main style="flex: 1; padding: 2rem; overflow: auto; background: var(--ag-background);">
@@ -395,12 +394,11 @@
           @update:open="sidebar3.isOpen = $event"
           @update:collapsed="sidebar3.isCollapsed = $event"
         >
-          <h2
-            slot="ag-header-start"
-            style="margin: 0; font-size: 1.125rem; font-weight: 600;"
-          >
-            Built-in Toggle
-          </h2>
+          <template #ag-header-start>
+            <h2 style="margin: 0; font-size: 1.125rem; font-weight: 600;">
+              Built-in Toggle
+            </h2>
+          </template>
 
           <VueSidebarNav>
             <VueSidebarNavItem>
@@ -433,12 +431,11 @@
             </VueSidebarNavItem>
           </VueSidebarNav>
 
-          <div
-            slot="ag-footer"
-            style="font-size: 0.875rem; color: var(--ag-text-secondary);"
-          >
-            © 2024 Company
-          </div>
+          <template #ag-footer>
+            <div style="font-size: 0.875rem; color: var(--ag-text-secondary);">
+              © 2024 Company
+            </div>
+          </template>
         </VueSidebar>
 
         <main style="flex: 1; padding: 2rem; overflow: auto; background: var(--ag-background);">
@@ -463,21 +460,21 @@
           :show-mobile-toggle="true"
           @update:open="sidebar4.isOpen = $event"
         >
-          <h2
-            slot="ag-header-start"
-            style="margin: 0; font-size: 1.125rem; font-weight: 600;"
-          >
-            AI Studio
-          </h2>
-          <button
-            type="button"
-            slot="ag-header-toggle"
+          <template #ag-header-start>
+            <h2 style="margin: 0; font-size: 1.125rem; font-weight: 600;">
+              AI Studio
+            </h2>
+          </template>
+          <template #ag-header-toggle>
+            <button
+              type="button"
             @click="toggleSidebar4Responsive"
             style="background: none; border: none; padding: 8px 0; cursor: pointer; display: flex; align-items: center; color: inherit;"
             aria-label="Toggle sidebar"
           >
             <Command :size="20" />
           </button>
+          </template>
 
           <VueSidebarNav>
             <VueSidebarNavItem>
@@ -519,12 +516,11 @@
             </VueSidebarNavItem>
           </VueSidebarNav>
 
-          <div
-            slot="ag-footer"
-            style="font-size: 0.875rem; color: var(--ag-text-secondary);"
-          >
-            © 2024 Company
-          </div>
+          <template #ag-footer>
+            <div style="font-size: 0.875rem; color: var(--ag-text-secondary);">
+              © 2024 Company
+            </div>
+          </template>
         </VueSidebar>
 
         <main style="flex: 1; padding: 2rem; overflow: auto; background: var(--ag-background);">
@@ -551,15 +547,14 @@
           @update:open="sidebar5.isOpen = $event"
           @update:collapsed="sidebar5.isCollapsed = $event"
         >
-          <h2
-            slot="ag-header-start"
-            style="margin: 0; font-size: 1.125rem; font-weight: 600;"
-          >
-            Navigation
-          </h2>
-          <button
-            type="button"
-            slot="ag-header-toggle"
+          <template #ag-header-start>
+            <h2 style="margin: 0; font-size: 1.125rem; font-weight: 600;">
+              Navigation
+            </h2>
+          </template>
+          <template #ag-header-toggle>
+            <button
+              type="button"
             @click="toggleSidebar5Collapse"
             style="background: none; border: none; padding: 8px 0; cursor: pointer; display: flex; align-items: center; color: inherit;"
             aria-label="Toggle sidebar"
@@ -584,6 +579,7 @@
               <path d="M9 3v18" />
             </svg>
           </button>
+          </template>
 
           <VueSidebarNav>
             <VueSidebarNavItem>
@@ -805,6 +801,7 @@ export default {
       style.id = styleId;
       style.textContent = `
         /* Overrides VitePress theme - resets .vp-doc h2 styles */
+        ag-sidebar [slot="ag-header-start"] h2,
         ag-sidebar h2[slot="ag-header-start"] {
           border-top: none !important;
           padding-top: 0 !important;

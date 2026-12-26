@@ -56,21 +56,21 @@ The CLI copies source code directly into your project, giving you full visibilit
       @update:open="isOpen = $event"
       @update:collapsed="isCollapsed = $event"
     >
-      <h2
-        slot="ag-header-start"
-        style="margin: 0; font-size: 1.125rem; font-weight: 600;"
-      >
-        Dashboard
-      </h2>
-      <button
-        type="button"
-        slot="ag-header-toggle"
+      <template #ag-header-start>
+        <h2 style="margin: 0; font-size: 1.125rem; font-weight: 600;">
+          Dashboard
+        </h2>
+      </template>
+      <template #ag-header-toggle>
+        <button
+          type="button"
         @click="toggleCollapse"
         style="background: none; border: none; padding: 8px 0; cursor: pointer;"
         aria-label="Toggle sidebar"
       >
         <PanelIcon />
-      </button>
+        </button>
+      </template>
 
       <VueSidebarNav>
         <VueSidebarNavItem>
@@ -141,9 +141,11 @@ The CLI copies source code directly into your project, giving you full visibilit
         </VueSidebarNavItem>
       </VueSidebarNav>
 
-      <div slot="ag-footer" style="font-size: 0.875rem; color: #6b7280;">
-        © 2024 Company
-      </div>
+      <template #ag-footer>
+        <div style="font-size: 0.875rem; color: #6b7280;">
+          © 2024 Company
+        </div>
+      </template>
     </VueSidebar>
 
     <main style="flex: 1; padding: 2rem;">
@@ -549,12 +551,15 @@ The Sidebar uses companion components for navigation:
 
 ### Vue
 
-- **slot="ag-header-start"**: Left-aligned header content (logo or title)
-- **slot="ag-header-end"**: Right-aligned header content (actions, before toggle)
-- **slot="ag-header-toggle"**: Custom collapse toggle button (always rightmost)
-- **slot="ag-header"**: Monolithic header slot (legacy, for full custom header)
+In Vue, you can use either Vue 3 named `<template #slotname>` slots or direct `slot="slotname"` attributes:
+
+- **`#ag-header-start`**: Left-aligned header content (logo or title)
+- **`#ag-header-end`**: Right-aligned header content (actions, before toggle)
+- **`#ag-header-toggle`**: Custom collapse toggle button (always rightmost; only rendered when `show-header-toggle` is `false`, since `show-header-toggle` renders the built-in toggle button instead)
+- **`#ag-header`**: Monolithic header slot (legacy, for full custom header)
+- **`#ag-toggle-icon`**: Custom toggle button SVG icon (customizes both the floating mobile toggle button and the built-in header toggle button when `show-header-toggle` is enabled)
 - **Default slot**: Main content area for navigation
-- **slot="ag-footer"**: Footer content
+- **`#ag-footer`**: Footer content
 
 ### React
 
