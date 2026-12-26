@@ -1,7 +1,7 @@
 # AgnosticUI v2 Development Guide
 
 **Version**: 2.0.0
-**Last Updated**: 2024-11-24
+**Last Updated**: 2026-12-25
 **Status**: Living Document
 
 This is the comprehensive guide for developing components in AgnosticUI v2. It consolidates all architectural patterns, development workflows, and best practices.
@@ -13,19 +13,19 @@ This is the comprehensive guide for developing components in AgnosticUI v2. It c
 **CRITICAL**: When working with AI assistants (Claude Code, etc.):
 
 ### What AI Should NOT Do
-- ❌ **NEVER run `npm run build`** - The developer will handle all builds
-- ❌ **NEVER run `npm run test`** - The developer will run tests
-- ❌ **NEVER run `npm run typecheck`** - The developer will run type checking
-- ❌ **NEVER run `npm run lint`** - The developer will run linting
-- ❌ **NEVER run `npm run pack`** - The developer will create tarballs
-- ❌ **NEVER run `npm install /path/to/tarball.tgz`** - The developer will install packages in examples/vitepress
+- ❌ **NEVER run `pnpm build` / `npm run build`** - The developer will handle all builds
+- ❌ **NEVER run `pnpm test` / `npm run test`** - The developer will run tests
+- ❌ **NEVER run `pnpm typecheck` / `npm run typecheck`** - The developer will run type checking
+- ❌ **NEVER run `pnpm lint` / `npm run lint`** - The developer will run linting
+- ❌ **NEVER run `pnpm --filter agnosticui-core pack` / `npm pack`** - The developer will create tarballs
+- ❌ **NEVER run `npm install /path/to/tarball.tgz`** - The developer will install packages in standalone `v2/examples/*`
 
 ### What AI Should Do
 - ✅ Write code, edit files, create components
 - ✅ Read files and search through code
 - ✅ Provide explanations and suggestions
 - ✅ Help debug issues by analyzing code
-- ✅ **Inform the developer when builds/tests are needed** (e.g., "Please run `npm run build` to test this")
+- ✅ **Inform the developer when builds/tests are needed** (e.g., "Please run `pnpm --filter agnosticui-core build` to test this")
 
 ### Why This Matters
 The developer has their own workflow for building, testing, and iterating. AI interrupting with build commands breaks the flow and wastes time.
@@ -64,7 +64,7 @@ AgnosticUI v2 follows a **minimalist & highly themeable** design philosophy. Com
 
 ### Token Architecture
 
-```
+```text
 theme-registry/tokens/         →  Style Dictionary Build  →  dist/ag-tokens.css
 ├── colors/                                                   dist/ag-tokens-dark.css
 │   ├── light.json
@@ -79,14 +79,14 @@ theme-registry/tokens/         →  Style Dictionary Build  →  dist/ag-tokens.
 ### Build Commands
 
 ```bash
-cd v2/theme-registry
-npm run build       # Build tokens
-npm run rebuild     # Rebuild from scratch
+pnpm --filter @agnosticui/theme-registry build    # Build tokens
+pnpm --filter @agnosticui/theme-registry rebuild  # Rebuild from scratch
 ```
 
 ### Key Token Categories
 
 #### Text Colors (Auto-Adapting)
+
 | Token | Light Mode | Dark Mode | Usage |
 |-------|-----------|-----------|-------|
 | `--ag-text-primary` | `#111827` (dark) | `#F0F6FC` (light) | Primary text, headings |
@@ -94,6 +94,7 @@ npm run rebuild     # Rebuild from scratch
 | `--ag-text-muted` | `#9ca3af` (light) | `#9198A1` (medium) | Placeholders, disabled |
 
 #### Background Colors
+
 | Token | Light Mode | Dark Mode | Usage |
 |-------|-----------|-----------|-------|
 | `--ag-background-primary` | `#ffffff` | `#010409` | Main background |
@@ -101,6 +102,7 @@ npm run rebuild     # Rebuild from scratch
 | `--ag-background-tertiary` | `#e5e7eb` | `#3D444D` | Neutral buttons |
 
 #### Interactive Colors (with Hover States)
+
 | Token | Light Mode | Dark Mode | Hover Token |
 |-------|-----------|-----------|-------------|
 | `--ag-primary` | `#0063a8` | `#077acb` | `--ag-primary-dark` |
@@ -108,12 +110,14 @@ npm run rebuild     # Rebuild from scratch
 | `--ag-warning` | `#bf6804` | `#d97706` | `--ag-warning-dark` |
 
 #### Border System (Two-Tier)
+
 | Token | Light Mode | Dark Mode | Usage |
 |-------|-----------|-----------|-------|
 | `--ag-border` | `#e5e7eb` | `#3D444D` | Structural dividers, prominent borders |
 | `--ag-border-subtle` | `#d1d5db` | `#656C76` | Form inputs, interactive controls |
 
 #### Focus (Accessibility Critical)
+
 | Token | Value | Usage |
 |-------|-------|-------|
 | `--ag-focus` | RGB channels (e.g., `37, 99, 235`) | Focus ring color |
@@ -202,14 +206,13 @@ button:hover {
 
 ### Dark Mode Testing
 
-```bash
-# In browser console
+```javascript
+// In browser console
 document.documentElement.setAttribute('data-theme', 'dark')
 document.documentElement.setAttribute('data-theme', 'light')
 ```
 
 **CRITICAL**: Always test components in both light and dark modes before completion.
-
 ---
 
 ## Component Development Workflow
@@ -217,16 +220,14 @@ document.documentElement.setAttribute('data-theme', 'light')
 ### Phase 1: Scaffolding (Automated)
 
 ```bash
-cd v2/lib
-npm run scaffold -- MyComponent
+pnpm --filter agnosticui-core scaffold MyComponent
 ```
 
 This creates:
-- Core component files in `src/components/MyComponent/`
+- Core component files in `v2/lib/src/components/MyComponent/`
 - React and Vue wrapper skeletons
-- Storybook stories for all three frameworks
-- VitePress documentation pages
-- Updates `package.json` exports
+- VitePress documentation pages and examples
+- Updates `v2/lib/package.json` exports
 - Updates VitePress sidebar navigation
 
 ### Phase 2: Implementation
@@ -337,12 +338,14 @@ export type { MyCustomEvent } from '../core/MyComponent';
 
 #### Vue Wrapper (`VueMyComponent.vue`)
 
-**CRITICAL**: Use `watchEffect` for prop syncing, NOT `watch(props, ...)`:
+**CRITICAL**: Use `watchEffect` for prop syncing (NOT `watch(props, ...)`), guard named slot wrappers with `v-if="$slots.<name>"`, and never use `<style scoped>` inside `v2/lib` `.vue` wrappers (Vite extracts scoped styles into separate unexported `.css` files):
 
 ```vue
 <template>
   <ag-mycomponent ref="agComponent" v-bind="$attrs">
-    <slot name="header" slot="header" />
+    <span v-if="$slots.header" slot="header" style="display: contents;">
+      <slot name="header" />
+    </span>
     <slot />
   </ag-mycomponent>
 </template>
@@ -359,7 +362,7 @@ export default defineComponent({
     propTwo: { type: String, default: '' },
   },
   setup(props) {
-    const agComponent = ref<HTMLElement & MyComponentProps | null>(null);
+    const agComponent = ref<(HTMLElement & MyComponentProps) | null>(null);
 
     const syncProps = () => {
       const webComponent = agComponent.value;
@@ -388,15 +391,23 @@ export default defineComponent({
 </script>
 ```
 
-### Phase 3: Spot-Check in v2/examples
+### Phase 3: Spot-Check in VitePress & Standalone `v2/examples`
 
-After implementing the component, verify it renders correctly in at least one example project:
+- **VitePress (`v2/site`)**: Linked directly to `v2/lib` via `"workspace:^"`. Build `agnosticui-core` and run `docs:dev` from the repository root (run `refresh:lib` if design tokens in `v2/theme-registry` also changed):
 
 ```bash
-cd v2/lib && npm run build && npm pack
-cd ../examples/react-test   # or vue-test / lit-test
-npm install /path/to/v2/lib/agnosticui-core-2.x.x-alpha.x.tgz
-npx agnosticui-cli sync && npx agnosticui-cli add <ComponentName> --force
+pnpm --filter agnosticui-core build
+pnpm --filter agnosticui-website refresh:lib   # Syncs CSS tokens to docs/public & clears VitePress cache
+pnpm --filter agnosticui-website docs:dev
+```
+
+- **Standalone Consumer Projects (`v2/examples/*`)**: Excluded from `pnpm-workspace.yaml` so they behave like real external apps:
+
+```bash
+pnpm --filter agnosticui-core pack --pack-destination v2/lib
+cd v2/examples/react-test   # or vue-test / lit-test
+npm install ../../lib/agnosticui-core-2.x.x-alpha.x.tgz
+npx agnosticui-cli sync --tarball ../../lib/agnosticui-core-2.x.x-alpha.x.tgz && npx agnosticui-cli add <ComponentName> --force
 npm run dev
 ```
 
@@ -631,7 +642,6 @@ errorMessage = '';
 // Vue template uses kebab-case
 <ag-mycomponent :button-text="buttonText" :error-message="errorMessage" />
 ```
-
 ---
 
 ## Testing & Verification
@@ -694,33 +704,34 @@ describe('MyComponent', () => {
 });
 ```
 
-### Build & Verification Workflow
+### Build & Verification Workflow (from Repository Root)
 
 ```bash
-# 1. Build library
-cd v2/lib
-npm run lint && npm run typecheck && npm run test && npm run build
+# 1. Lint, typecheck, test, and build library
+pnpm --filter agnosticui-core lint
+pnpm --filter agnosticui-core typecheck
+pnpm --filter agnosticui-core test
+pnpm --filter agnosticui-core build
 
-# 2. Pack and spot-check in v2/examples
-npm pack
-cd ../examples/react-test   # or vue-test / lit-test
-npm install /path/to/v2/lib/agnosticui-core-2.x.x-alpha.x.tgz
-npx agnosticui-cli sync && npx agnosticui-cli add <ComponentName> --force
+# 2. Verify documentation in VitePress (linked via workspace:^ — syncs tokens & clears cache)
+pnpm --filter agnosticui-website refresh:lib
+pnpm --filter agnosticui-website docs:dev
+
+# 3. Optional: Spot-check CLI ejection in standalone v2/examples/*
+pnpm --filter agnosticui-core pack --pack-destination v2/lib
+cd v2/examples/react-test   # or vue-test / lit-test
+npm install ../../lib/agnosticui-core-2.x.x-alpha.x.tgz
+npx agnosticui-cli sync --tarball ../../lib/agnosticui-core-2.x.x-alpha.x.tgz && npx agnosticui-cli add <ComponentName> --force
 npm run dev
-
-# 3. Verify documentation
-cd ../site
-npm run reinstall:lib
-npm run docs:dev
 ```
 
 ### Pre-Commit Checklist
 
-- [ ] All tests pass (`npm test`)
-- [ ] No lint errors (`npm run lint`)
-- [ ] No TypeScript errors (`npm run typecheck`)
-- [ ] Library builds successfully (`npm run build`)
-- [ ] Component renders correctly in at least one `v2/examples` project
+- [ ] All tests pass (`pnpm test` or `pnpm --filter agnosticui-core test`)
+- [ ] No lint errors (`pnpm lint` or `pnpm --filter agnosticui-core lint`)
+- [ ] No TypeScript errors (`pnpm typecheck` or `pnpm --filter agnosticui-core typecheck`)
+- [ ] Library builds successfully (`pnpm --filter agnosticui-core build`)
+- [ ] Component renders correctly in VitePress (`pnpm --filter agnosticui-website docs:dev`) and/or `v2/examples/*`
 - [ ] **Dark mode tested** (toggle `data-theme="dark"` in browser)
 - [ ] **Text contrast adequate in both modes**
 - [ ] **All visual elements visible in both modes**
@@ -812,6 +823,7 @@ After creating a new component, update `v2/lib/package.json`:
 | Mapping native events in React | Only map custom events |
 | Emitting full event in Vue custom events | Emit `detail` only |
 | Using `watch(props, ...)` in Vue | Use `watchEffect` |
+| Using `<style scoped>` in `v2/lib` `.vue` files | Use Shadow DOM `::slotted()` or JS-injected styles |
 
 ---
 
@@ -889,5 +901,5 @@ render() {
 
 ---
 
-**Last Updated**: 2024-11-25
+**Last Updated**: 2026-12-25
 **Maintainers**: Update this document when discovering new patterns or best practices
