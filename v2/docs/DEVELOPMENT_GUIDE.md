@@ -220,7 +220,7 @@ document.documentElement.setAttribute('data-theme', 'light')
 ### Phase 1: Scaffolding (Automated)
 
 ```bash
-pnpm --filter agnosticui-core scaffold -- MyComponent
+pnpm --filter agnosticui-core scaffold MyComponent
 ```
 
 This creates:
@@ -393,17 +393,18 @@ export default defineComponent({
 
 ### Phase 3: Spot-Check in VitePress & Standalone `v2/examples`
 
-- **VitePress (`v2/site`)**: Linked directly to `v2/lib` via `"workspace:^"`. Build `agnosticui-core` and run `docs:dev` from the repository root (no `.tgz` tarball needed):
+- **VitePress (`v2/site`)**: Linked directly to `v2/lib` via `"workspace:^"`. Build `agnosticui-core` and run `docs:dev` from the repository root (run `refresh:lib` if design tokens in `v2/theme-registry` also changed):
 
 ```bash
 pnpm --filter agnosticui-core build
+pnpm --filter agnosticui-website refresh:lib   # Syncs CSS tokens to docs/public & clears VitePress cache
 pnpm --filter agnosticui-website docs:dev
 ```
 
 - **Standalone Consumer Projects (`v2/examples/*`)**: Excluded from `pnpm-workspace.yaml` so they behave like real external apps:
 
 ```bash
-pnpm --filter agnosticui-core pack
+pnpm --filter agnosticui-core pack --pack-destination v2/lib
 cd v2/examples/react-test   # or vue-test / lit-test
 npm install ../../lib/agnosticui-core-2.x.x-alpha.x.tgz
 npx agnosticui-cli sync --tarball ../../lib/agnosticui-core-2.x.x-alpha.x.tgz && npx agnosticui-cli add <ComponentName> --force
@@ -712,13 +713,12 @@ pnpm --filter agnosticui-core typecheck
 pnpm --filter agnosticui-core test
 pnpm --filter agnosticui-core build
 
-# 2. Verify documentation in VitePress (linked via workspace:^ — no tarball needed)
+# 2. Verify documentation in VitePress (linked via workspace:^ — syncs tokens & clears cache)
+pnpm --filter agnosticui-website refresh:lib
 pnpm --filter agnosticui-website docs:dev
-# If VitePress cached stale exports:
-# pnpm --filter agnosticui-website refresh:lib
 
 # 3. Optional: Spot-check CLI ejection in standalone v2/examples/*
-pnpm --filter agnosticui-core pack
+pnpm --filter agnosticui-core pack --pack-destination v2/lib
 cd v2/examples/react-test   # or vue-test / lit-test
 npm install ../../lib/agnosticui-core-2.x.x-alpha.x.tgz
 npx agnosticui-cli sync --tarball ../../lib/agnosticui-core-2.x.x-alpha.x.tgz && npx agnosticui-cli add <ComponentName> --force

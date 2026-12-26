@@ -51,7 +51,7 @@ Because `agnosticui-cli` ejects files into standalone consumer projects, testing
 1. **Build the `v2/lib` reference tarball first:**
 
    ```bash
-   ./v2/scripts/build-local-tarball.sh
+   (cd v2 && ./scripts/build-local-tarball.sh)
    ```
 
    **Note:** The tarball is written to `v2/dist/agnosticui-local-v{VERSION}.tar.gz` where `VERSION` comes from `v2/lib/package.json`.
@@ -60,7 +60,7 @@ Because `agnosticui-cli` ejects files into standalone consumer projects, testing
 
    ```bash
    pnpm --filter agnosticui-cli build
-   pnpm --filter agnosticui-cli pack
+   pnpm --filter agnosticui-cli pack --pack-destination v2/cli
    # Creates: v2/cli/agnosticui-cli-VERSION.tgz
    ```
 
@@ -159,7 +159,7 @@ ag sync --tarball /path/to/new/agnosticui-local-v0.0.2.tar.gz
 
 ```bash
 # Rebuild the local reference tarball from repository root
-./v2/scripts/build-local-tarball.sh
+(cd v2 && ./scripts/build-local-tarball.sh)
 
 # Sync in your standalone project
 cd /path/to/your-project
@@ -228,7 +228,7 @@ npm pack agnosticui-core@${version}
 
 ```bash
 # Build local tarball first from repository root
-./v2/scripts/build-local-tarball.sh
+(cd v2 && ./scripts/build-local-tarball.sh)
 
 # Use in standalone test project
 npx ag init --framework react --tarball /path/to/agnosticui/v2/dist/agnosticui-local-v2.0.0-alpha.tar.gz
@@ -278,12 +278,12 @@ node v2/cli/dist/cli.js --version  # Verify new version prints cleanly
 
 ```bash
 # Pack core library and inspect contents + manifest
-pnpm --filter agnosticui-core pack
+pnpm --filter agnosticui-core pack --pack-destination v2/lib
 tar -tzf v2/lib/agnosticui-core-*.tgz
 tar -xzf v2/lib/agnosticui-core-*.tgz -O package/package.json | grep -E '"(version|@agnosticui/theme-registry)"'
 
 # Pack CLI and inspect contents
-pnpm --filter agnosticui-cli pack
+pnpm --filter agnosticui-cli pack --pack-destination v2/cli
 tar -tzf v2/cli/agnosticui-cli-*.tgz
 ```
 
@@ -428,8 +428,8 @@ After publishing, verify:
 
 ```bash
 # Build and pack locally (from repository root)
-pnpm --filter agnosticui-core build && pnpm --filter agnosticui-core pack
-pnpm --filter agnosticui-cli build && pnpm --filter agnosticui-cli pack
+pnpm --filter agnosticui-core build && pnpm --filter agnosticui-core pack --pack-destination v2/lib
+pnpm --filter agnosticui-cli build && pnpm --filter agnosticui-cli pack --pack-destination v2/cli
 
 # Publish core library
 LIB_VERSION=$(node -p "require('./v2/lib/package.json').version")

@@ -43,7 +43,7 @@ All commands below run from the **repository root** (no `cd` into subfolders nee
    - `agnosticui-cli` → `v2/cli`
    - `@agnosticui/theme-registry` → `v2/theme-registry`
    - `@agnosticui/a2ui-catalog` → `v2/a2ui/catalog`
-3. **No `.tgz` tarballs needed for VitePress:** `v2/site` links directly to `v2/lib` via `"workspace:^"`. Just run `pnpm --filter agnosticui-core build` and VitePress picks up your changes automatically.
+3. **No `.tgz` tarballs needed for VitePress:** `v2/site` links directly to `v2/lib` via `"workspace:^"`. Run `pnpm --filter agnosticui-core build` for component changes, and `pnpm --filter agnosticui-website refresh:lib` whenever design tokens in `v2/theme-registry` change.
 
 ### Everyday Commands
 
@@ -60,7 +60,7 @@ pnpm --filter agnosticui-core test                # Run Vitest suite
 pnpm --filter agnosticui-core exec vitest run src/components/Button/  # Single component spec
 pnpm --filter agnosticui-core typecheck           # TypeScript check
 pnpm --filter agnosticui-core lint                # ESLint check
-pnpm --filter agnosticui-core scaffold -- MyComp  # Scaffold a new component
+pnpm --filter agnosticui-core scaffold MyComp     # Scaffold a new component
 
 # VitePress documentation site (v2/site -> agnosticui-website)
 pnpm --filter agnosticui-website docs:dev         # Start local docs server (port 8000)

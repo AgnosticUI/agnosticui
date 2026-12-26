@@ -163,7 +163,7 @@ text
 
 - [x] Criterion 5.1: A single root `pnpm install --frozen-lockfile` command installs and links all thirteen canonical v2 workspace packages without name collisions.
 
-- [x] Criterion 5.2: Token updates in the theme registry and component updates in core or Lit renderers propagate automatically through the correct topological build order without manual tarball packing or copying.
+- [ ] Criterion 5.2: Token updates in the theme registry and component updates in core or Lit renderers propagate automatically through the correct topological build order without manual tarball packing or copying *(note: `v2/site` requires `pnpm --filter agnosticui-website sync-tokens` / `refresh:lib` to copy compiled CSS tokens into `docs/public/`)*.
 
 - [x] Criterion 5.3: Publishing workspace packages resolves internal `workspace:^` protocol ranges to valid semantic version ranges, with no unresolved workspace protocols in published package manifests.
 
