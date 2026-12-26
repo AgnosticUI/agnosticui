@@ -360,8 +360,8 @@ npm info agnosticui-core
 npm info agnosticui-cli
 
 # Visit on web
-open https://npmjs.com
-open https://npmjs.com
+open https://www.npmjs.com/package/agnosticui-core # AgnosticUI Core on NPM
+open https://www.npmjs.com/package/agnosticui-cli # CLI on NPM
 ```
 
 ### 8. Test Published Packages
