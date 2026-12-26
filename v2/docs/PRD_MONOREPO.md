@@ -161,16 +161,16 @@ text
 
 ### Phase 5: Final Acceptance Criteria
 
-- [ ]Criterion 5.1: A single root `pnpm install --frozen-lockfile` command installs and links all thirteen canonical v2 workspace packages without name collisions.
+- [x] Criterion 5.1: A single root `pnpm install --frozen-lockfile` command installs and links all thirteen canonical v2 workspace packages without name collisions.
 
-- [ ]Criterion 5.2: Token updates in the theme registry and component updates in core or Lit renderers propagate automatically through the correct topological build order without manual tarball packing or copying.
+- [x] Criterion 5.2: Token updates in the theme registry and component updates in core or Lit renderers propagate automatically through the correct topological build order without manual tarball packing or copying.
 
-- [ ]Criterion 5.3: Publishing workspace packages resolves internal `workspace:^` protocol ranges to valid semantic version ranges, with no unresolved workspace protocols in published package manifests.
+- [x] Criterion 5.3: Publishing workspace packages resolves internal `workspace:^` protocol ranges to valid semantic version ranges, with no unresolved workspace protocols in published package manifests.
 
-- [ ]Criterion 5.4: Cached Turborepo builds finish in under two seconds when no relevant workspace files have changed, with subsequent runs reporting `FULL TURBO`.
+- [x] Criterion 5.4: Cached Turborepo builds finish in under two seconds when no relevant workspace files have changed, with subsequent runs reporting `FULL TURBO`.
 
-- [ ]Criterion 5.5: All migrated CI workflows pass using root dependency installation and targeted workspace filters.
+- [x] Criterion 5.5: All migrated CI workflows pass using root dependency installation and targeted workspace filters.
 
-- [ ]Criterion 5.6: Standalone example and playbook verification scripts pass without regressions, and excluded directories remain independent consumer projects.
+- [x] Criterion 5.6: Standalone example and playbook verification scripts pass without regressions, and excluded directories remain independent consumer projects.
 
-- [ ]Criterion 5.7: Contributor documentation accurately describes Corepack setup, root dependency installation, and Turborepo build commands.
+- [x] Criterion 5.7: Contributor documentation accurately describes Corepack setup, root dependency installation, and Turborepo build commands.

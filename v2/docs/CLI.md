@@ -4,11 +4,27 @@ CLI for AgnosticUI Local - The UI kit that lives in your codebase.
 
 > **See also:** User-facing README at [`v2/cli/README.md`](../cli/README.md)
 
+## Monorepo Context (pnpm + Turborepo)
+
+`agnosticui-cli` (`v2/cli`) and `agnosticui-core` (`v2/lib`) are canonical workspace packages in the root `pnpm-workspace.yaml`.
+
+- **Install dependencies once at the repository root** (`pnpm install`) — never run `npm install` inside `v2/cli` or `v2/lib`.
+- **Run workspace commands from the repository root** using `pnpm --filter agnosticui-cli <script>`.
+- **Standalone consumer test directories** (`v2/examples/*`, `v2/qa_workspace/*`, `/tmp/*`) are intentionally **excluded** from `pnpm-workspace.yaml` so they behave like real external user projects consuming `.tgz` tarballs or published npm packages.
+
 ## Development Setup
+
+### Build & Test the CLI (from Repository Root)
+
+```bash
+pnpm --filter agnosticui-cli build      # Compile TypeScript to v2/cli/dist/
+pnpm --filter agnosticui-cli test       # Run Vitest unit tests
+pnpm --filter agnosticui-cli typecheck  # Run TypeScript type-checking
+```
 
 ### Using the QA Verification Script
 
-The process of creating a consumer test project is encapsulated in the `qa-verify.js` script:
+The process of creating an isolated consumer test project is encapsulated in `qa-verify.js`:
 
 Move the last run if you want to preserve it:
 
@@ -16,72 +32,50 @@ Move the last run if you want to preserve it:
 mv v2/qa_workspace/lit-test v2/qa_workspace/lit-test-v1
 ```
 
-Or completely obliterate the workspace:
+Or remove the workspace completely:
 
 ```shell
 rm -rf v2/qa_workspace/ # Optionally cleanup last run
 ```
 
-Create new consumer test project (for Lit in this case):
+Create a new consumer test project (for Lit in this case):
 
 ```shell
 ./v2/cli/scripts/qa-verify.js --framework lit
 ```
 
-### Build the CLI
+### Test Locally with Tarballs
 
-```bash
-npm install       # Install dependencies (required first!)
-npm run build     # Build TypeScript to dist/
-```
+Because `agnosticui-cli` ejects files into standalone consumer projects, testing end-to-end ejection uses local `.tgz` tarballs:
 
-### Test Locally
-
-The CLI is designed to work with a local tarball for development/dogfooding.
-
-1. **Build the v2/lib library tarball first:**
+1. **Build the `v2/lib` reference tarball first:**
 
    ```bash
-   cd ../../  # Go to v2 root
-   ./scripts/build-local-tarball.sh
+   ./v2/scripts/build-local-tarball.sh
    ```
 
-   **Note:** The tarball name will be `agnosticui-local-v{VERSION}.tar.gz` where VERSION comes from `v2/lib/package.json`.
+   **Note:** The tarball is written to `v2/dist/agnosticui-local-v{VERSION}.tar.gz` where `VERSION` comes from `v2/lib/package.json`.
 
-2. **Package the CLI for local testing:**
+2. **Build and pack the CLI for local testing:**
 
    ```bash
-   cd cli
-   npm install        # Install dependencies (first time only)
-   npm run build      # Build TypeScript to dist/
-   npm pack           # Package it
-   # This creates: agnosticui-cli-VERSION.tgz
+   pnpm --filter agnosticui-cli build
+   pnpm --filter agnosticui-cli pack
+   # Creates: v2/cli/agnosticui-cli-VERSION.tgz
    ```
 
-   Then in your test project:
+   Then in your standalone test project (e.g., `v2/examples/vue-test` or `/tmp/test-app`):
 
    ```bash
    cd /path/to/your/test/project
    npm install /path/to/agnosticui/v2/cli/agnosticui-cli-VERSION.tgz
 
-   # Now you can use the CLI
-   # Note: Replace VERSION with the version from v2/lib/package.json
-   npx ag init --framework vue --tarball /path/to/v2/dist/agnosticui-local-vVERSION.tar.gz
-   # Note: if already initialized, we can also use `sync` to update the reference library
-   # npx ag sync --tarball /path/to/v2/dist/agnosticui-local-vVERSION.tar.gz
+   # Initialize (replace VERSION with the version from v2/lib/package.json)
+   npx ag init --framework vue --tarball /path/to/agnosticui/v2/dist/agnosticui-local-vVERSION.tar.gz
+   # Or, if already initialized, update the reference library:
+   # npx ag sync --tarball /path/to/agnosticui/v2/dist/agnosticui-local-vVERSION.tar.gz
    npx ag add button input
    npx ag list
-   ```
-
-3. **Quick test workflow with pack:**
-
-   ```bash
-   # PREREQUISITES: Build component v2/lib and cli tarball first. See above.
-
-   # In test project
-   npm install /path/to/agnosticui/v2/cli/agnosticui-cli-VERSION.tgz --force
-   # Note: Replace VERSION with the version from v2/lib/package.json
-   npx ag init --framework vue --tarball /path/to/v2/dist/agnosticui-local-vVERSION.tar.gz
    ```
 
 ## Commands
@@ -164,12 +158,11 @@ ag sync --tarball /path/to/new/agnosticui-local-v0.0.2.tar.gz
 **Typical workflow:**
 
 ```bash
-# Rebuild the library
-cd v2
-./scripts/build-local-tarball.sh
+# Rebuild the local reference tarball from repository root
+./v2/scripts/build-local-tarball.sh
 
-# Sync in your project
-cd ../your-project
+# Sync in your standalone project
+cd /path/to/your-project
 npx ag sync
 ```
 
@@ -182,7 +175,7 @@ npx ag sync
 
 ## Project Structure After Init
 
-```
+```text
 your-project/
 ├── agnosticui/                    # Reference library
 │   ├── lib/
@@ -202,7 +195,6 @@ your-project/
 │               └── react/
 └── agnosticui.config.json         # CLI configuration
 ```
-
 ## How Package Resolution Works
 
 The CLI uses a **two-tier resolution strategy** to find the AgnosticUI core library:
@@ -211,7 +203,7 @@ The CLI uses a **two-tier resolution strategy** to find the AgnosticUI core libr
 
 When developing locally, the CLI first checks for a tarball at:
 
-```
+```text
 ../../dist/agnosticui-local-v2.0.0-alpha.tar.gz
 ```
 
@@ -235,12 +227,11 @@ npm pack agnosticui-core@${version}
 **Local Development:**
 
 ```bash
-# Build local tarball first
-cd v2
-./scripts/build-local-tarball.sh
+# Build local tarball first from repository root
+./v2/scripts/build-local-tarball.sh
 
-# Use in test project
-npx ag init --framework react --tarball /path/to/v2/dist/agnosticui-local-v2.0.0-alpha.tar.gz
+# Use in standalone test project
+npx ag init --framework react --tarball /path/to/agnosticui/v2/dist/agnosticui-local-v2.0.0-alpha.tar.gz
 ```
 
 **Production (After Publishing):**
@@ -254,22 +245,139 @@ npx ag init --framework react --version latest
 npx ag init --framework react --version 2.0.0
 ```
 
-## Testing After NPM Publication
+## Publishing New Alpha Releases
 
-**CRITICAL: Follow these steps to verify the published package works correctly**
+> **CRITICAL (`workspace:^` Safety):** Always publish workspace packages using **`pnpm --filter <pkg> publish`**, NEVER raw `npm publish`. `pnpm publish` automatically rewrites internal `"workspace:^"` dependencies into real semantic version ranges in the published `package.json`, whereas `npm publish` would leave invalid `"workspace:^"` strings in the registry manifest.
 
-### Wait for NPM Propagation
+### 1. Bump Version in `package.json` & `src/cli.ts`
+
+```bash
+# Bump alpha prerelease versions in v2/lib/package.json and v2/cli/package.json
+pnpm --filter agnosticui-core exec npm version prerelease --preid=alpha
+pnpm --filter agnosticui-cli exec npm version prerelease --preid=alpha
+
+# IMPORTANT: Also update the hardcoded version string in v2/cli/src/cli.ts to match v2/cli/package.json
+```
+
+### 2. Build and Test Both Packages (from Repository Root)
+
+```bash
+# Build & test core library (automatically builds @agnosticui/theme-registry first via Turborepo)
+pnpm --filter agnosticui-core build
+pnpm --filter agnosticui-core test
+pnpm --filter agnosticui-core typecheck
+
+# Build & test CLI
+pnpm --filter agnosticui-cli build
+pnpm --filter agnosticui-cli test
+pnpm --filter agnosticui-cli typecheck
+node v2/cli/dist/cli.js --version  # Verify new version prints cleanly
+```
+
+### 3. Inspect Packed Tarballs (Verify `workspace:^` Resolution)
+
+```bash
+# Pack core library and inspect contents + manifest
+pnpm --filter agnosticui-core pack
+tar -tzf v2/lib/agnosticui-core-*.tgz
+tar -xzf v2/lib/agnosticui-core-*.tgz -O package/package.json | grep -E '"(version|@agnosticui/theme-registry)"'
+
+# Pack CLI and inspect contents
+pnpm --filter agnosticui-cli pack
+tar -tzf v2/cli/agnosticui-cli-*.tgz
+```
+
+### 4. Verify in Standalone Test Projects
+
+Test in `v2/examples/{lit|react|vue}-test` (these are standalone consumer apps excluded from the pnpm workspace):
+
+```bash
+cd v2/examples/react-test  # or lit-test, vue-test
+npm uninstall agnosticui-cli
+npm install ../../cli/agnosticui-cli-VERSION.tgz
+npx ag sync --tarball ../../lib/agnosticui-core-VERSION.tgz
+npx ag add button --force  # Test component addition
+npm run dev                # Verify it renders cleanly
+```
+
+*(Clean up any generated `.tgz` files in `v2/lib/` and `v2/cli/` before committing.)*
+
+### 5. Commit & Push Version Bump
+
+```bash
+git add v2/lib/package.json v2/cli/package.json v2/cli/src/cli.ts
+git commit -m "chore: bump version to 2.0.0-alpha.X"
+git push origin master
+```
+
+### 6. Publish to npm
+
+**Publish Core Library:**
+
+```bash
+LIB_VERSION=$(node -p "require('./v2/lib/package.json').version")
+echo "Preparing to publish agnosticui-core@$LIB_VERSION"
+
+# Final dry-run check (verifies resolved manifest)
+pnpm --filter agnosticui-core publish --dry-run --tag alpha --no-git-checks
+
+# Publish! (May require npm login first)
+pnpm --filter agnosticui-core publish --tag alpha --no-git-checks
+
+# Point 'latest' dist-tag to this alpha version
+# (Required so users get this version with: npm install agnosticui-core)
+npm dist-tag add agnosticui-core@$LIB_VERSION latest
+
+# Verify dist-tags (may take 1-2 minutes to propagate)
+npm dist-tag ls agnosticui-core
+```
+
+*(Note: `agnosticui-website` links to `agnosticui-core` via `"workspace:^"`, so no version bump is needed in `v2/site/package.json`.)*
+
+**Publish CLI:**
+
+```bash
+CLI_VERSION=$(node -p "require('./v2/cli/package.json').version")
+echo "Preparing to publish agnosticui-cli@$CLI_VERSION"
+
+# Dry-run check
+pnpm --filter agnosticui-cli publish --dry-run --tag alpha --no-git-checks
+
+# Publish!
+pnpm --filter agnosticui-cli publish --tag alpha --no-git-checks
+
+# Point 'latest' dist-tag to this alpha version
+npm dist-tag add agnosticui-cli@$CLI_VERSION latest
+
+# Verify dist-tags
+npm dist-tag ls agnosticui-cli
+```
+
+### 7. Verify Publications
+
+```bash
+npm info agnosticui-core
+npm info agnosticui-cli
+
+# Visit on web
+open https://npmjs.com
+open https://npmjs.com
+```
+
+### 8. Test Published Packages
+
+**CRITICAL: Follow these steps to verify the published package works correctly in a fresh environment**
+
+#### Wait for NPM Propagation
 
 Wait 1-2 minutes for NPM to propagate the package globally.
 
-### Verify in a Fresh Environment
+#### Verify in a Fresh Environment
 
 ```bash
-# Create a completely fresh test directory
-mkdir /tmp/test-agui-npm-$(date +%s)
-cd /tmp/test-agui-npm-$(date +%s)
-
-# Initialize a basic project
+# Create a completely fresh test directory outside the monorepo
+TMP_DIR=$(mktemp -d /tmp/test-agui-npm-XXXXXX)
+cd "$TMP_DIR"
 npm init -y
 
 # Test global installation
@@ -292,12 +400,11 @@ ag add button
 ls -la src/components/ag/Button/
 ```
 
-### Test with npx (No Global Install)
+#### Test with npx (No Global Install)
 
 ```bash
-# Create another fresh test directory
-mkdir /tmp/test-npx-$(date +%s)
-cd /tmp/test-npx-$(date +%s)
+TMP_NPX_DIR=$(mktemp -d /tmp/test-npx-XXXXXX)
+cd "$TMP_NPX_DIR"
 npm init -y
 
 # CRITICAL: This should work without ANY prior installation
@@ -305,7 +412,7 @@ npx agnosticui-cli@alpha init --framework vue
 npx agnosticui-cli@alpha add button input
 ```
 
-### Verification Checklist
+#### Verification Checklist
 
 After publishing, verify:
 
@@ -317,159 +424,27 @@ After publishing, verify:
 - [ ] Components are correctly copied to project
 - [ ] Config file is created properly
 
-## Publishing New Alpha Releases
-
-### 1. Update Version in package.json
-
-```bash
-# Update v2/lib/package.json version to 2.0.0-alpha.X
-# Update v2/cli/package.json version to 2.0.0-alpha.X
-# Also update src/cli.ts with new version number
-```
-
-### 2. Build and Test Both Packages
-
-```bash
-# Build core library
-cd v2/lib
-rm -rf dist/
-npm install
-npm run build
-ls -la dist/  # Verify output
-
-# Build CLI
-cd ../cli
-rm -rf dist/
-npm install
-npm run build
-ls -la dist/  # Verify output
-node dist/cli.js --version  # Should show new version
-```
-
-### 3. Test with Local Tarballs
-
-```bash
-# Test core library
-cd v2/lib
-npm pack --dry-run  # Preview
-npm pack  # Creates: agnosticui-core-VERSION.tgz
-tar -tzf agnosticui-core-VERSION.tgz  # Inspect contents
-
-# Test CLI
-cd ../cli
-npm pack --dry-run
-npm pack  # Creates: agnosticui-cli-VERSION.tgz
-tar -tzf agnosticui-cli-VERSION.tgz
-```
-
-### 4. Verify in Test Projects
-
-Test in `v2/examples/{lit|react|vue}-test`:
-
-```bash
-cd v2/examples/react-test  # or lit-test, vue-test
-npm uninstall agnosticui-cli
-npm i ../../cli/agnosticui-cli-VERSION.tgz
-npx ag sync --tarball ../../lib/agnosticui-core-VERSION.tgz
-npx ag add button --force  # Test component addition
-npm run dev  # Verify it works
-```
-
-### 5. Commit Changes
-
-```bash
-git add v2/lib/package.json v2/cli/package.json v2/cli/src/cli.ts
-git commit -m "chore: bump version to 2.0.0-alpha.X"
-git push origin master
-```
-
-### 6. Publish to npm
-
-
-**Publish Core Library:**
-
-```bash
-cd v2/lib
-
-npm version prerelease --preid=alpha
-# Will bump just the alpha
-# -  "version": "2.0.0-alpha.1",
-# +  "version": "2.0.0-alpha.2",
-
-# 2. Extract the updated version string automatically into a local shell variable
-LIB_VERSION=$(node -p "require('./package.json').version")
-echo "Preparing to publish version: $LIB_VERSION"
-
-# Final dry-run check
-npm publish --dry-run --tag alpha
-
-# Publish!
-npm publish --tag alpha # May require npm login first
-
-# Point 'latest' dist-tag to this alpha version
-# (Required so users get this version with: npm install agnosticui-core)
-npm dist-tag add agnosticui-core@$LIB_VERSION latest
-
-# Verify dist-tags (likely need to wait a few minutes first)
-npm dist-tag ls agnosticui-core
-```
-**Make sure to adjust LIB_VERSION in the v2/site Vitepress v2/site/package.json 'reinstall' script to point to the LIB_VERSION).**
-
-**Publish CLI:**
-
-```bash
-cd v2/cli && npm run build # build CLI
-
-# Dry-run
-npm publish --dry-run --tag alpha
-
-# Publish!
-npm publish --tag alpha
-
-CLI_VERSION=$(node -p "require('./package.json').version")
-
-# Point 'latest' dist-tag to this alpha version
-npm dist-tag add agnosticui-cli@$CLI_VERSION latest
-
-# Verify dist-tags (likely need to wait a few minutes first)
-npm dist-tag ls agnosticui-cli
-```
-
-### 7. Verify Publications
-
-```bash
-npm info agnosticui-core
-npm info agnosticui-cli
-
-# Visit on web
-open https://www.npmjs.com/package/agnosticui-core
-open https://www.npmjs.com/package/agnosticui-cli
-```
-
-### 8. Test Published Packages
-
-Follow the "Testing After NPM Publication" section above.
-
 ## Quick Reference
 
 ```bash
-# Build and test locally
-cd v2/lib && npm install && npm run build && npm pack
-cd v2/cli && npm install && npm run build && npm pack
+# Build and pack locally (from repository root)
+pnpm --filter agnosticui-core build && pnpm --filter agnosticui-core pack
+pnpm --filter agnosticui-cli build && pnpm --filter agnosticui-cli pack
 
 # Publish core library
-cd v2/lib && npm publish --tag alpha
-npm dist-tag add agnosticui-core@VERSION latest
+LIB_VERSION=$(node -p "require('./v2/lib/package.json').version")
+pnpm --filter agnosticui-core publish --tag alpha --no-git-checks
+npm dist-tag add agnosticui-core@$LIB_VERSION latest
 
 # Publish CLI
-cd v2/cli && npm publish --tag alpha
-npm dist-tag add agnosticui-cli@VERSION latest
+CLI_VERSION=$(node -p "require('./v2/cli/package.json').version")
+pnpm --filter agnosticui-cli publish --tag alpha --no-git-checks
+npm dist-tag add agnosticui-cli@$CLI_VERSION latest
 
 # Test in fresh environment
-mkdir /tmp/test && cd /tmp/test && npm init -y
-npm install -g agnosticui-cli@alpha
-ag init --framework vue
-ag add button
+cd "$(mktemp -d /tmp/test-agui-XXXXXX)" && npm init -y
+npx agnosticui-cli@alpha init --framework vue
+npx agnosticui-cli@alpha add button
 ```
 
 ## Troubleshooting
@@ -515,7 +490,7 @@ npm info agnosticui-core
 ## Development Notes
 
 - All file operations preserve the structure: `core/` + `framework/`
-- `npm pack` is more reliable than `npm link` for local testing
-- Remember to rebuild (`npm run build`) and repack after making CLI changes
+- Always run workspace builds/tests from the repository root with `pnpm --filter agnosticui-cli ...`
+- Remember to rebuild (`pnpm --filter agnosticui-cli build`) and repack after making CLI changes
 - The temp download directory `.tmp-ag-download` is automatically cleaned up after init
-- Always update `src/cli.ts` version when bumping package.json versions
+- Always update `v2/cli/src/cli.ts` version when bumping `v2/cli/package.json`
