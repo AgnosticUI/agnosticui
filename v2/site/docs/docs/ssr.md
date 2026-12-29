@@ -37,8 +37,12 @@ export function CategoryField() {
           if (typeof value === "string") setCategory(value);
         }}
       >
-        <option value="all">All categories</option>
-        <option value="books">Books</option>
+        <option value="all" selected={category === "all"}>
+          All categories
+        </option>
+        <option value="books" selected={category === "books"}>
+          Books
+        </option>
       </ReactSelect>
       <p>Current filter: {category}</p>
     </Suspense>
@@ -87,18 +91,23 @@ Put the async Vue wrapper in Nuxt's built-in `ClientOnly` default slot. Use the 
 
 ```vue
 <script setup lang="ts">
-import { defineAsyncComponent } from "vue";
+import { defineAsyncComponent, ref } from "vue";
 
 const VueSelect = defineAsyncComponent(
   () => import("./components/ag/Select/vue/VueSelect.vue"),
 );
+const category = ref("all");
 </script>
 
 <template>
   <ClientOnly>
-    <VueSelect label="Category" name="category">
-      <option value="all">All categories</option>
-      <option value="books">Books</option>
+    <VueSelect
+      label="Category"
+      name="category"
+      @change="(detail) => (category = detail.value)"
+    >
+      <option value="all" :selected="category === 'all'">All categories</option>
+      <option value="books" :selected="category === 'books'">Books</option>
     </VueSelect>
     <template #fallback>
       <p>Loading categories…</p>
