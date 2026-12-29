@@ -361,12 +361,9 @@ Lit uses TypeScript decorators (like `@property`) which require experimental dec
 }
 ```
 
-### Can I use AgnosticUI with SSR/SSG?
+### Can I use AgnosticUI with SSR/SSG meta-frameworks?
 
-Yes, but web components require some consideration:
-- Components must be imported client-side
-- Use dynamic imports in Next.js/Nuxt
-- Hydration works automatically once components load
+Yes. Lit-based Web Components need an explicit client boundary when your server build cannot evaluate their browser-side registration. Keep the server fallback deterministic and verify hydration in a production build. See the [SSR and meta-framework integration guide](/docs/ssr) for TanStack Start, Remix, and Nuxt examples.
 
 ### What browsers are supported?
 

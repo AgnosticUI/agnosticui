@@ -115,6 +115,7 @@ export default defineConfig({
         text: 'Quick Start',
         items: [
           { text: 'Installation', link: '/installation' },
+          { text: 'SSR & Meta-Frameworks', link: '/docs/ssr' },
           { text: 'Theming', link: '/theming' },
           { text: 'Form Association', link: '/docs/form-association' },
         ]
