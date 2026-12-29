@@ -2,6 +2,11 @@
 
 You can server-render or prerender a page and load individual AgnosticUI controls in the browser. During hydration, React or Vue expects the same markup the server sent. Registering a custom element lets the browser upgrade it, but that step alone doesn't hydrate the framework's markup.
 
+## Choose what to render on the server
+
+- **Public pages:** Keep headings, links, and other content you want indexed in the initial HTML. Use native controls for essential forms and load richer widgets in the browser.
+- **SPAs and dashboards:** If the page can wait for JavaScript, consider disabling SSR for that route or the whole app where your framework supports it. For a dashboard alongside public pages, keep the change local to the dashboard.
+
 If a module reads `window` or `customElements` at import time, hiding its output still leaves the server evaluating a static import. Defer the import as well as the render. The examples below assume you've added Select with the CLI. Adjust the paths to your project.
 
 ## Shared React example
